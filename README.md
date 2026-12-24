@@ -23,16 +23,15 @@ Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
 ```sh
 mise install
-mise run generate # generate src/parser.c (about two minutes and 2 GB of memory)
+mise run generate # generate src/parser.c (several minutes and 2 GB of memory)
 mise run test     # generate the parser and run the tests
 mise run verify   # the extra checks CI runs
 mise run lint
 mise run format
 ```
 
-`src/parser.c` is not committed: at about 148 MB it is over GitHub's file size limit. Run `mise run generate` before
-compiling the grammar. `src/grammar.json`, `src/node-types.json` and the scanner are committed, and CI fails when they
-are stale.
+`src/parser.c`, `src/grammar.json`, `src/node-types.json` and the scanner are committed, and CI fails when they are
+stale. The parser is about 90 MB, close to GitHub's 100 MB file size limit.
 
 Change `grammar.js` or `grammar/` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
 pins commits by SHA.

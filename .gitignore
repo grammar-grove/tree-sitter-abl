@@ -12,6 +12,3 @@ __pycache__/
 log.html
 .DS_Store
 /poly.local.toml
-
-# Too large for GitHub (148 MB); generate it with `mise run generate`. ~keep
-/src/parser.c
