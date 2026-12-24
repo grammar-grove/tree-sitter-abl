@@ -8,7 +8,6 @@ PROCEDURE execute:
 //        ^ reference.call
 END PROCEDURE.
 DEFINE TEMP-TABLE tt FIELD id AS INTEGER.
-//                ^ definition.type
+//                ^ definition.class
 FUNCTION pending RETURNS INTEGER () FORWARD.
-//       ^ definition.function
 RUN VALUE("computed.p").

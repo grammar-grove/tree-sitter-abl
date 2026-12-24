@@ -1,29 +1,83 @@
-; Definitions use the enclosing construct as the symbol range.
-(class_definition name: (_) @name) @definition.class
-(interface_definition name: (_) @name) @definition.interface
-(enum_statement name: (_) @name) @definition.type
-(function_definition name: (_) @name) @definition.function
-(function_forward_definition name: (_) @name) @definition.function
-(procedure_definition name: (_) @name) @definition.function
-(method_definition name: (identifier) @name) @definition.method
-(constructor_definition name: (identifier) @name) @definition.method
-(destructor_definition name: (identifier) @name) @definition.method
-(property_definition name: (identifier) @name) @definition.property
-(event_definition name: (identifier) @name) @definition.event
-(temp_table_definition name: (identifier) @name) @definition.type
-(work_table_definition name: (identifier) @name) @definition.type
-(workfile_definition name: (identifier) @name) @definition.type
-(dataset_definition name: (identifier) @name) @definition.type
+; Definitions use the enclosing construct as the symbol range. Adapted from the abl tags query of
+; tree-sitter-language-pack. Properties are fields, events methods, temp-tables, work-tables,
+; workfiles and datasets classes, and enum members constants. A package-qualified type name
+; (`Geometry.Circle`) is tagged by its last identifier. A `FUNCTION ... FORWARD.` prototype is not
+; tagged: the function it announces is tagged where it is defined.
 
-; Static calls only: VALUE(...) and dynamic string targets are runtime values.
-(function_call function: (identifier) @name) @reference.call
-(function_call function: (qualified_name right: (identifier) @name .)) @reference.call
-(function_call function: (scoped_name right: (identifier) @name .)) @reference.call
-(function_call function: (object_access right: (identifier) @name .)) @reference.call
-(function_call function: (object_access member: (identifier) @name .)) @reference.call
-(run_statement procedure: [(identifier) (procedure_name)] @name) @reference.call
-(run_statement procedure: (qualified_name right: (identifier) @name .)) @reference.call
-(class_definition super: (_) @name) @reference.class
-(class_definition interface: (_) @name) @reference.implementation
-(interface_definition super: (_) @name) @reference.implementation
-(new_expression type: (_) @name) @reference.class
+(class_definition
+  name: [(identifier) @name
+         (qualified_name right: (identifier) @name .)]) @definition.class
+
+(interface_definition
+  name: [(identifier) @name
+         (qualified_name right: (identifier) @name .)]) @definition.interface
+
+(enum_statement
+  name: [(identifier) @name
+         (qualified_name right: (identifier) @name .)]) @definition.enum
+
+(enum_statement
+  (member
+    name: (identifier) @name) @definition.constant)
+
+(function_definition
+  name: (_) @name) @definition.function
+
+(procedure_definition
+  name: (_) @name) @definition.function
+
+(method_definition
+  name: (identifier) @name) @definition.method
+
+(constructor_definition
+  name: (identifier) @name) @definition.constructor
+
+(destructor_definition
+  name: (identifier) @name) @definition.method
+
+(property_definition
+  name: (identifier) @name) @definition.field
+
+(event_definition
+  name: (identifier) @name) @definition.method
+
+[(temp_table_definition
+   name: (identifier) @name)
+ (work_table_definition
+   name: (identifier) @name)
+ (workfile_definition
+   name: (identifier) @name)
+ (dataset_definition
+   name: (identifier) @name)] @definition.class
+
+; Static calls only: VALUE(...) and dynamic string targets are runtime values. `add(1, 2)`,
+; `Geometry.Util:Twice(2)` and `hObj:GetValue()` name their last identifier.
+(function_call
+  function: [(identifier) @name
+             (qualified_name right: (identifier) @name .)
+             (scoped_name right: (identifier) @name .)
+             (object_access right: (identifier) @name .)
+             (object_access member: (identifier) @name .)]) @reference.call
+
+; `RUN greet.`, `RUN utils/report.p.` and `RUN Geometry.Report.`
+(run_statement
+  procedure: [(identifier) @name
+              (procedure_name) @name
+              (qualified_name right: (identifier) @name .)]) @reference.call
+
+(class_definition
+  super: [(identifier) @name
+          (qualified_name right: (identifier) @name .)]) @reference.class
+
+(class_definition
+  interface: [(identifier) @name
+              (qualified_name right: (identifier) @name .)]) @reference.implementation
+
+; `INTERFACE IShape INHERITS IDrawable`
+(interface_definition
+  super: [(identifier) @name
+          (qualified_name right: (identifier) @name .)]) @reference.interface
+
+(new_expression
+  type: [(identifier) @name
+         (qualified_name right: (identifier) @name .)]) @reference.class

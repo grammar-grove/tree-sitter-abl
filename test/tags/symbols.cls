@@ -1,11 +1,11 @@
 CLASS Demo.Sample INHERITS Demo.Base IMPLEMENTS Demo.Contract:
-//    ^ definition.class
-//                         ^ reference.class
-//                                              ^ reference.implementation
+//         ^ definition.class
+//                              ^ reference.class
+//                                                   ^ reference.implementation
   DEFINE PUBLIC PROPERTY Name AS CHARACTER NO-UNDO GET. SET.
-//                       ^ definition.property
+//                       ^ definition.field
   CONSTRUCTOR PUBLIC Sample():
-//                   ^ definition.method
+//                   ^ definition.constructor
   END CONSTRUCTOR.
   METHOD PUBLIC VOID Execute():
 //                   ^ definition.method
@@ -15,3 +15,13 @@ CLASS Demo.Sample INHERITS Demo.Base IMPLEMENTS Demo.Contract:
 //      ^ reference.call
   END METHOD.
 END CLASS.
+INTERFACE Demo.Printable INHERITS Demo.Readable:
+//             ^ definition.interface
+//                                     ^ reference.interface
+END INTERFACE.
+ENUM Demo.Shade:
+//        ^ definition.enum
+  DEFINE ENUM Dark Light.
+//            ^ definition.constant
+//                 ^ definition.constant
+END ENUM.
