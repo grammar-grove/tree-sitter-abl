@@ -92277,6 +92277,10 @@
     "named": true
   },
   {
+    "type": "name",
+    "named": false
+  },
+  {
     "type": "nested",
     "named": true
   },

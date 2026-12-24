@@ -53,11 +53,7 @@ export default ({ kw }) => ({
       alias($.__run_handle_method, $.object_access),
     ),
   __run_handle_method: ($) =>
-    seq(
-      field("left", $.system_handle_identifier),
-      $._namecolon,
-      field("right", alias($._identifier_immediate, $.identifier)),
-    ),
+    seq(field("left", $.system_handle_identifier), $._namecolon, field("right", $.identifier)),
   // A procedure reference given as a path, with the .p or .r extension left
   // implicit: RUN Erp\Model\Vente\ErpTrt. Both separators occur in practice.
   __run_procedure_path: ($) =>

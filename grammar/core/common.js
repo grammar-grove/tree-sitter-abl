@@ -452,7 +452,9 @@ export default ({ kw }) => ({
   _parameter_direction: ($) => choice($._kw_input, $._kw_output, $._kw_input_output),
 
   _alert_box_options: ($) =>
-    choice(seq(alias($._alert_type, $.alert_type), optional($._alert_box_after_type)), $._alert_box_after_type),
+    prec.right(
+      choice(seq(alias($._alert_type, $.alert_type), optional($._alert_box_after_type)), $._alert_box_after_type),
+    ),
   _alert_box_after_type: ($) => choice(seq($._alert_buttons_phrase, optional($._alert_box_title)), $._alert_box_title),
   // oxlint-disable-next-line tree-sitter-optimize/shared-keyword-field-inline
   _alert_box_title: ($) => seq($._kw_title, field("title", $._alert_box_title_value)),

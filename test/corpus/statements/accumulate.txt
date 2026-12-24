@@ -108,3 +108,38 @@ END.
             right: (identifier))
           (aggregate_phrase
             operation: (aggregate_operation)))))))
+
+================================================================================
+ACCUMULATE - item names that begin with an operator keyword
+================================================================================
+
+ACCUMULATE Shipment.Weight (TOTAL) Order.Freight (COUNT) Android.Cost (MAXIMUM) Gear.Size (MINIMUM).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (accumulate_statement
+    (accumulate
+      (qualified_name
+        (identifier)
+        (identifier))
+      (aggregate_phrase
+        (aggregate_operation)))
+    (accumulate
+      (qualified_name
+        (identifier)
+        (identifier))
+      (aggregate_phrase
+        (aggregate_operation)))
+    (accumulate
+      (qualified_name
+        (identifier)
+        (identifier))
+      (aggregate_phrase
+        (aggregate_operation)))
+    (accumulate
+      (qualified_name
+        (identifier)
+        (identifier))
+      (aggregate_phrase
+        (aggregate_operation)))))

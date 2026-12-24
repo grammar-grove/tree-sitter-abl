@@ -194,7 +194,7 @@ PARAMETER DEFINITION - NO-UNDO Option
 ================================================================================
 
 DEFINE INPUT PARAMETER pVal AS INTEGER NO-UNDO.
-DEFINE INPUT-OUTPUT PARAMETERpData AS CHARACTER NO-UNDO.
+DEFINE INPUT-OUTPUT PARAMETER pData AS CHARACTER NO-UNDO.
 
 --------------------------------------------------------------------------------
 

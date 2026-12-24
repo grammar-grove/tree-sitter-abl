@@ -48,26 +48,30 @@ export default ({ kw }) => ({
     ),
 
   // oxlint-disable-next-line tree-sitter-optimize/body-extraction
+  // These words are also system_handle_identifier: a call or access on one wins. ~keep
   __widget_system_handle: ($) =>
-    choice(
-      kw("ACTIVE-WINDOW"),
-      $._kw_clipboard,
-      kw("COLOR-TABLE"),
-      kw("COMPILER"),
-      kw("CURRENT-WINDOW"),
-      kw("DEBUGGER"),
-      kw("DEFAULT-WINDOW"),
-      kw("ERROR-STATUS"),
-      kw("FILE-INFO"),
-      $._kw_focus,
-      kw("FONT-TABLE"),
-      kw("LAST-EVENT"),
-      kw("RCODE-INFO"),
-      kw("SELF"),
-      kw("SESSION"),
-      kw("SOURCE-PROCEDURE"),
-      kw("TARGET-PROCEDURE"),
-      kw("THIS-PROCEDURE"),
+    prec(
+      -1,
+      choice(
+        kw("ACTIVE-WINDOW"),
+        $._kw_clipboard,
+        kw("COLOR-TABLE"),
+        kw("COMPILER"),
+        kw("CURRENT-WINDOW"),
+        kw("DEBUGGER"),
+        kw("DEFAULT-WINDOW"),
+        kw("ERROR-STATUS"),
+        kw("FILE-INFO"),
+        $._kw_focus,
+        kw("FONT-TABLE"),
+        kw("LAST-EVENT"),
+        kw("RCODE-INFO"),
+        kw("SELF"),
+        kw("SESSION"),
+        kw("SOURCE-PROCEDURE"),
+        kw("TARGET-PROCEDURE"),
+        kw("THIS-PROCEDURE"),
+      ),
     ),
 
   // VIEW/HIDE-only variant of widget_phrase: a bare name here can be followed

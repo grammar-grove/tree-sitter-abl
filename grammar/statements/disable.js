@@ -23,7 +23,7 @@ export default ({ kw }) => ({
     choice(
       // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
       seq(field("field", $._identifier_or_array_access), optional($._format_phrases), optional($._when_phrase)),
-      seq($._kw_text, "(", token(/[A-Za-z_][A-Za-z0-9_-]*/), optional($._format_phrases), ")"),
+      seq($._kw_text, "(", alias($.identifier, "name"), optional($._format_phrases), ")"),
       seq(field("constant", $.string_literal), optional($._format_phrases)),
       alias($._kw_skip, $.skip),
     ),

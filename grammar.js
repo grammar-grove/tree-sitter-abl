@@ -663,28 +663,16 @@ export default grammar({
       // Preserve a flat tree for chained .NET names such as `Pkg::Type::Member`.
       scoped_name: ($) => prec.left(seq(field("left", $.identifier), $.__scoped_name_tail)),
       __scoped_name_tail: ($) =>
-        prec.right(
-          seq(
-            $._namedoublecolon,
-            field("right", alias($._identifier_immediate, $.identifier)),
-            optional($.__scoped_name_tail),
-          ),
-        ),
+        prec.right(seq($._namedoublecolon, field("right", $.identifier), optional($.__scoped_name_tail))),
 
       qualified_name: ($) => seq(field("left", $._qualified_name_left), $.__qualified_name_tail),
-      __qualified_name_tail: ($) =>
-        seq(
-          $._namedot,
-          field("right", alias($._identifier_immediate, $.identifier)),
-          optional($.__qualified_name_tail),
-        ),
+      __qualified_name_tail: ($) => seq($._namedot, field("right", $.identifier), optional($.__qualified_name_tail)),
       // oxlint-disable-next-line tree-sitter-optimize/single-use-shared-choice-inline, tree-sitter-optimize/shared-symbol-alias-choice-inline
       _qualified_name_left: ($) =>
         choice($.macro_concatenated_name, $.identifier, $.preprocessor_name, alias($._kw_interface, $.identifier)),
 
       nested_type_name: ($) => seq(field("left", $._nested_type_left), $.__nested_type_tail),
-      __nested_type_tail: ($) =>
-        seq($._nameplus, field("right", alias($._identifier_immediate, $.identifier)), optional($.__nested_type_tail)),
+      __nested_type_tail: ($) => seq($._nameplus, field("right", $.identifier), optional($.__nested_type_tail)),
       // oxlint-disable-next-line tree-sitter-optimize/single-use-field-choice, tree-sitter-optimize/single-use-shared-choice-inline
       _nested_type_left: ($) => choice($.qualified_name, $.identifier),
 
@@ -771,7 +759,7 @@ export default grammar({
       // Share the expression '+' token so a+b remains addition in arguments.
       __argument_nested_type: ($) => seq(field("left", $._nested_type_left), $.__argument_nested_type_tail),
       __argument_nested_type_tail: ($) =>
-        seq("+", field("right", alias($._identifier_immediate, $.identifier)), optional($.__argument_nested_type_tail)),
+        seq("+", field("right", $.identifier), optional($.__argument_nested_type_tail)),
       __argument_in_handle: ($) =>
         seq(
           $._kw_in,
@@ -828,10 +816,6 @@ export default grammar({
           $.preprocessor_name,
         ),
 
-      // Identifiers
-      // BE CAREFUL MODIFYING HERE, IDENTIFIER ORDER FOR SOME REASON MATTERS!
-      identifier: ($) => token(/[_A-Za-z][A-Za-z0-9_\-&#%$!]*/),
-
       // Routine names accept initials and operators that remain illegal in data identifiers.
       // oxlint-disable-next-line tree-sitter-optimize/shared-symbol-alias-choice-inline
       _routine_name: ($) =>
@@ -861,16 +845,14 @@ export default grammar({
         ),
       _label: ($) =>
         seq($._label_start, field("label", alias($._label_identifier, $.identifier)), alias($._colon, ":")),
-      // `!` is excluded after `.` and `:` because it is legal only in routine names.
-      _identifier_immediate: ($) => token.immediate(/[_A-Za-z][A-Za-z0-9_\-&#%$]*/),
       _alias_name: ($) => choice($.identifier, $.string_literal, $._value_expression),
       parenthesized_identifier: ($) => seq("(", $.identifier, ")"),
       // oxlint-disable-next-line tree-sitter-optimize/recursive-choice-item-extraction
       _object_access_tail: ($) =>
         seq(
           choice(
-            seq($._object_access_separator, field("right", alias($._identifier_immediate, $.identifier))),
-            seq($._namedoublecolon, field("member", alias($._identifier_immediate, $.identifier))),
+            seq($._object_access_separator, field("right", $.identifier)),
+            seq($._namedoublecolon, field("member", $.identifier)),
           ),
           optional($._object_access_tail),
         ),
@@ -903,6 +885,12 @@ export default grammar({
       // Labels have different keyword restrictions in blocks and EDITING phrases.
       _label_identifier: ($) => label_identifier(),
       _editing_label_identifier: ($) => label_identifier(true),
+
+      // Keyword extraction only considers keyword tokens that win a tie against `identifier`,
+      // which tree-sitter decides by token order: keep it the last token. A second token whose
+      // strings are a subset of it also disables extraction, and keywords then match inside
+      // longer words. ~keep
+      identifier: ($) => token(/[_A-Za-z][A-Za-z0-9_\-&#%$!]*/),
     };
   })(),
 });

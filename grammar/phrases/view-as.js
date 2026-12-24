@@ -16,5 +16,5 @@ export default ({ kw }) => ({
         seq(field("widget", kw("TOGGLE-BOX")), optional($._size_tooltip_tail)),
       ),
     ),
-  __view_as_alert_box: ($) => seq(field("widget", kw("ALERT-BOX")), optional($._alert_box_options)),
+  __view_as_alert_box: ($) => prec.right(seq(field("widget", kw("ALERT-BOX")), optional($._alert_box_options))),
 });
