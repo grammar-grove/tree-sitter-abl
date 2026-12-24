@@ -15,13 +15,15 @@ export default ({ kw }) => ({
         choice(
           seq(
             // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-            alias(kw("TRANSACTION", { offset: 5 }), $.transaction),
+            alias($._transaction_keyword, $.transaction),
             optional($.__do_body_after_first_transaction_wide),
           ),
           $.__do_body_after_first_transaction_wide,
         ),
       ),
     ),
+  // TRANSA and TRANSAC are not abbreviations: accepting them kept them out of keyword extraction. ~keep
+  _transaction_keyword: ($) => choice(kw("TRANS", { alias: false }), kw("TRANSACTION", { offset: 8, alias: false })),
   __do_body_after_first_transaction_wide: ($) =>
     choice(seq($.__do_condition_or_loop_phrase_wide, optional($.__do_body_after_condition_or_loop)), $.__do_block_tail),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice
@@ -30,7 +32,7 @@ export default ({ kw }) => ({
   __do_body_tail: ($) =>
     choice(
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      seq(alias(kw("TRANSACTION", { offset: 5 }), $.transaction), optional($.__do_body_after_first_transaction)),
+      seq(alias($._transaction_keyword, $.transaction), optional($.__do_body_after_first_transaction)),
       $.__do_body_after_first_transaction,
     ),
   __do_body_after_first_transaction: ($) =>
@@ -38,14 +40,14 @@ export default ({ kw }) => ({
   __do_body_after_condition_or_loop: ($) =>
     choice(
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      seq(alias(kw("TRANSACTION", { offset: 5 }), $.transaction), optional($.__do_block_tail)),
+      seq(alias($._transaction_keyword, $.transaction), optional($.__do_block_tail)),
       seq(alias($.__do_while_phrase, $.while_phrase), optional($.__do_block_tail)),
       $.__do_block_tail,
     ),
   __do_block_tail: ($) =>
     choice(
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      seq($._block_options, optional(alias(kw("TRANSACTION", { offset: 5 }), $.transaction)), $.body),
+      seq($._block_options, optional(alias($._transaction_keyword, $.transaction)), $.body),
       $.body,
     ),
 

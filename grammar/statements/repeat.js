@@ -25,11 +25,11 @@ export default ({ kw }) => ({
       seq(
         $.__repeat_condition_phrase,
         // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-        optional(alias(kw("TRANSACTION", { offset: 5 }), $.transaction)),
+        optional(alias($._transaction_keyword, $.transaction)),
       ),
       seq(
         // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-        alias(kw("TRANSACTION", { offset: 5 }), $.transaction),
+        alias($._transaction_keyword, $.transaction),
         optional($.__repeat_condition_phrase),
       ),
     ),

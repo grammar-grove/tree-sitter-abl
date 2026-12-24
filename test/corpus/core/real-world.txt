@@ -1,0 +1,239 @@
+================================================================================
+TRANSACTION abbreviations are whole keywords
+================================================================================
+
+TRANSA: DO: LEAVE TRANSA. END.
+DO TRANS: END.
+DO TRANSACT: END.
+transacx = transactional.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (do_statement
+    (identifier)
+    (body
+      (leave_statement
+        (identifier))))
+  (do_statement
+    (transaction)
+    (body))
+  (do_statement
+    (transaction)
+    (body))
+  (assignment_statement
+    (identifier)
+    (assignment_operator)
+    (identifier)))
+
+================================================================================
+Abbreviated global and scoped definitions
+================================================================================
+
+&GLOB a b
+&SCOP c d
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (global_define_preprocessor_directive
+    (identifier)
+    (preprocessor_value))
+  (scoped_define_preprocessor_directive
+    (identifier)
+    (preprocessor_value)))
+
+================================================================================
+Hexadecimal literals
+================================================================================
+
+x = f(0xFF, -0x1) + 0x10.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    (identifier)
+    (assignment_operator)
+    (binary_expression
+      (function_call
+        (identifier)
+        (arguments
+          (argument
+            (number_literal))
+          (argument
+            (unary_expression
+              (number_literal)))))
+      (number_literal))))
+
+================================================================================
+RUN SUPER
+================================================================================
+
+RUN SUPER.
+RUN SUPER (INPUT a).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    (identifier))
+  (run_statement
+    (identifier)
+    (arguments
+      (argument
+        (identifier)))))
+
+================================================================================
+Title color of a frame
+================================================================================
+
+DISPLAY x WITH TITLE COLOR VALUE(c) " t ".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    (identifier)
+    (frame_phrase
+      (color_phrase
+        (identifier))
+      (string_literal))))
+
+================================================================================
+Preprocessor reference as a SEEK stream
+================================================================================
+
+i = SEEK({&stream}).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    (identifier)
+    (assignment_operator)
+    (seek_expression
+      (identifier)
+      (preprocessor_name
+        (identifier)))))
+
+================================================================================
+Handles held in fields
+================================================================================
+
+CREATE SERVER tt.fld.
+CREATE SOCKET obj.Handle.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    (qualified_name
+      (identifier)
+      (identifier)))
+  (create_socket_statement
+    (qualified_name
+      (identifier)
+      (identifier))))
+
+================================================================================
+Array elements as IMPORT and COLOR targets
+================================================================================
+
+IMPORT STREAM s UNFORMATTED a[1].
+IMPORT a[2] b ^.
+COLOR DISPLAY INPUT a[1] b WITH FRAME f.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (import_statement
+    (identifier)
+    (unformatted_phrase
+      (array_access
+        (identifier)
+        (number_literal))))
+  (import_statement
+    (array_access
+      (identifier)
+      (number_literal))
+    (identifier)
+    (skip_field))
+  (color_statement
+    (display)
+    (color_phrase
+      (identifier))
+    (array_access
+      (identifier)
+      (number_literal))
+    (identifier)
+    (frame_phrase
+      (identifier))))
+
+================================================================================
+PUT SCREEN color after the position
+================================================================================
+
+PUT SCREEN ROW 1 COLUMN 2 COLOR VALUE(c) STRING(x).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (put_screen_statement
+    (number_literal)
+    (number_literal)
+    (color_phrase
+      (function_call
+        (identifier)
+        (arguments
+          (argument
+            (identifier)))))
+    (function_call
+      (identifier)
+      (arguments
+        (argument
+          (identifier))))))
+
+================================================================================
+Abbreviated SIZE-CHARS and STORED-PROCEDURE, button margin
+================================================================================
+
+DEFINE BUTTON b SIZE-CHAR 30 BY 1 MARGIN-EXTRA DEFAULT.
+RUN STORED-PROC db.sp.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    (identifier)
+    (number_literal)
+    (number_literal)
+    (margin_extra)
+    (default))
+  (run_stored_procedure_statement
+    (qualified_name
+      (identifier)
+      (identifier))))
+
+================================================================================
+Array range as a CHOOSE field and preprocessor names in DEFINE BUFFER
+================================================================================
+
+CHOOSE FIELD a[1 FOR 2] WITH FRAME f.
+DEFINE BUFFER {&b} FOR {&f}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (choose_statement
+    (array_access
+      (identifier)
+      (number_literal)
+      (number_literal))
+    (frame_phrase
+      (identifier)))
+  (buffer_definition
+    (preprocessor_name
+      (identifier))
+    (preprocessor_name
+      (identifier))))

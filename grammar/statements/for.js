@@ -13,10 +13,10 @@ export default ({ kw }) => ({
       seq(
         alias($.__do_while_phrase, $.while_phrase),
         // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-        optional(alias(kw("TRANSACTION", { offset: 5 }), $.transaction)),
+        optional(alias($._transaction_keyword, $.transaction)),
       ),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      seq(alias(kw("TRANSACTION", { offset: 5 }), $.transaction), optional($.__for_sort_clauses)),
+      seq(alias($._transaction_keyword, $.transaction), optional($.__for_sort_clauses)),
     ),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice
   __for_sort_clause: ($) =>

@@ -86,6 +86,7 @@ export default ({ kw }) => ({
   // oxlint-disable-next-line tree-sitter-optimize/single-use-shared-choice-inline
   _frame_title_option: ($) =>
     choice(
+      seq($._kw_color, field("title_color", $.__frame_color_value)),
       seq($._kw_bgcolor, field("title_bgcolor", $.__frame_expression)),
       seq($._kw_dcolor, field("title_dcolor", $.__frame_expression)),
       seq($._kw_fgcolor, field("title_fgcolor", $.__frame_expression)),

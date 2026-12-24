@@ -41,6 +41,7 @@ export default ({ kw }) => ({
   _run_target: ($) =>
     choice(
       $._aliased_value_expression,
+      alias(kw("SUPER"), $.identifier),
       alias($.__run_library_member, $.library_member),
       $.procedure_name,
       alias($.__run_procedure_path, $.procedure_name),

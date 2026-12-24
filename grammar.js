@@ -339,9 +339,9 @@ export default grammar({
 
       // Preprocessor
       global_define_preprocessor_directive: ($) =>
-        seq(kw("&GLOBAL-DEFINE", { precedence: "keyword" }), $.__define_preprocessor_body),
+        seq(kw("&GLOBAL-DEFINE", { offset: 5, precedence: "keyword" }), $.__define_preprocessor_body),
       scoped_define_preprocessor_directive: ($) =>
-        seq(kw("&SCOPED-DEFINE", { precedence: "keyword" }), $.__define_preprocessor_body),
+        seq(kw("&SCOPED-DEFINE", { offset: 5, precedence: "keyword" }), $.__define_preprocessor_body),
       __define_preprocessor_body: ($) => seq(field("name", $.identifier), field("value", $.preprocessor_value)),
       if_preprocessor_directive: ($) => seq($.__if_preprocessor_directive_prefix, kw("&ENDIF")),
       __if_preprocessor_directive_prefix: ($) =>
@@ -479,8 +479,9 @@ export default grammar({
       _size_tooltip_tail: ($) => prec.right(choice(seq($.size_phrase, optional($._tooltip_phrase)), $._tooltip_phrase)),
 
       // Literals
-      number_literal: ($) => token(/([0-9]+(\.[0-9]+)?|\.[0-9]+)/),
-      _signed_number_literal: ($) => token(/[+-]([0-9]+(\.[0-9]+)?|\.[0-9]+)/),
+      // Hexadecimal takes a "-" only: "+0xFF" is an identifier.
+      number_literal: ($) => token(/(0[xX][0-9a-fA-F]+|[0-9]+(\.[0-9]+)?|\.[0-9]+)/),
+      _signed_number_literal: ($) => token(/(-0[xX][0-9a-fA-F]+|[+-]([0-9]+(\.[0-9]+)?|\.[0-9]+))/),
       date_literal: ($) => token(/[0-9]{1,2}[./][0-9]{1,2}[./][0-9]{2,4}/),
       null_literal: ($) => token("?"),
       boolean_literal: ($) => choice(kw("TRUE"), kw("FALSE"), kw("YES"), kw("NO")),

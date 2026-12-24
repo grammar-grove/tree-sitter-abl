@@ -15,7 +15,12 @@ export default ({ kw }) => ({
   __color_targets: ($) =>
     prec.right(
       seq(
-        choice($._qualified_identifier, $.scoped_name, $.input_expression),
+        choice(
+          $._qualified_identifier,
+          $.scoped_name,
+          $.input_expression,
+          alias($.__plain_array_element, $.array_access),
+        ),
         optional(choice($.__color_targets, $.frame_phrase)),
       ),
     ),

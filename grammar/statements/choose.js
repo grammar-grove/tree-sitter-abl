@@ -11,7 +11,7 @@ export default ({ kw }) => ({
     ),
   __choose_field_help: ($) =>
     seq(
-      field("field", $._qualified_identifier),
+      field("field", choice($._qualified_identifier, alias($.__plain_array_element, $.array_access))),
       optional(
         // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
         seq($._kw_help, field("help", $.string_literal)),

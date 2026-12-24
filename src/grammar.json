@@ -478,7 +478,7 @@
               "value": 1,
               "content": {
                 "type": "PATTERN",
-                "value": "&GLOBAL-DEFINE",
+                "value": "&GLOB(A(L(-(D(E(F(I(N(E)?)?)?)?)?)?)?)?)?",
                 "flags": "i"
               }
             }
@@ -504,7 +504,7 @@
               "value": 1,
               "content": {
                 "type": "PATTERN",
-                "value": "&SCOPED-DEFINE",
+                "value": "&SCOP(E(D(-(D(E(F(I(N(E)?)?)?)?)?)?)?)?)?",
                 "flags": "i"
               }
             }
@@ -5280,8 +5280,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "preprocessor_name"
+              }
+            ]
           }
         },
         {
@@ -5317,8 +5326,17 @@
           "type": "FIELD",
           "name": "table",
           "content": {
-            "type": "SYMBOL",
-            "name": "_qualified_identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_qualified_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "preprocessor_name"
+              }
+            ]
           }
         },
         {
@@ -5867,6 +5885,24 @@
                 "value": "no_convert_3d_colors"
               },
               {
+                "type": "ALIAS",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "MARGIN-EXTRA",
+                      "flags": "i"
+                    }
+                  },
+                  "named": false,
+                  "value": "MARGIN-EXTRA"
+                },
+                "named": true,
+                "value": "margin_extra"
+              },
+              {
                 "type": "SEQ",
                 "members": [
                   {
@@ -6399,8 +6435,22 @@
           "type": "FIELD",
           "name": "field",
           "content": {
-            "type": "SYMBOL",
-            "name": "_qualified_identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_qualified_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "__plain_array_element"
+                },
+                "named": true,
+                "value": "array_access"
+              }
+            ]
           }
         },
         {
@@ -9081,26 +9131,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_kw_stored_procedure"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "STORED-PROC",
-                  "flags": "i"
-                }
-              },
-              "named": false,
-              "value": "STORED-PROC"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_kw_stored_procedure"
         },
         {
           "type": "FIELD",
@@ -9293,6 +9325,15 @@
               {
                 "type": "SYMBOL",
                 "name": "input_expression"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "__plain_array_element"
+                },
+                "named": true,
+                "value": "array_access"
               }
             ]
           },
@@ -11176,7 +11217,7 @@
           "name": "handle",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_qualified_identifier"
           }
         },
         {
@@ -11495,7 +11536,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_qualified_identifier"
           }
         },
         {
@@ -14686,70 +14727,8 @@
                     {
                       "type": "ALIAS",
                       "content": {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANS",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSA",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSAC",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSACT",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSACTI",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSACTIO",
-                                "flags": "i"
-                              }
-                            },
-                            {
-                              "type": "TOKEN",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "TRANSACTION",
-                                "flags": "i"
-                              }
-                            }
-                          ]
-                        },
-                        "named": false,
-                        "value": "TRANSACTION"
+                        "type": "SYMBOL",
+                        "name": "_transaction_keyword"
                       },
                       "named": true,
                       "value": "transaction"
@@ -14775,6 +14754,27 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "_transaction_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "TRANS",
+            "flags": "i"
+          }
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "TRANSACT(I(O(N)?)?)?",
+            "flags": "i"
+          }
         }
       ]
     },
@@ -14847,70 +14847,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANS",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSA",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSAC",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACT",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTI",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTIO",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTION",
-                        "flags": "i"
-                      }
-                    }
-                  ]
-                },
-                "named": false,
-                "value": "TRANSACTION"
+                "type": "SYMBOL",
+                "name": "_transaction_keyword"
               },
               "named": true,
               "value": "transaction"
@@ -14974,70 +14912,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANS",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSA",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSAC",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACT",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTI",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTIO",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTION",
-                        "flags": "i"
-                      }
-                    }
-                  ]
-                },
-                "named": false,
-                "value": "TRANSACTION"
+                "type": "SYMBOL",
+                "name": "_transaction_keyword"
               },
               "named": true,
               "value": "transaction"
@@ -15104,70 +14980,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANS",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSA",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSAC",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACT",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTI",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTIO",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTION",
-                            "flags": "i"
-                          }
-                        }
-                      ]
-                    },
-                    "named": false,
-                    "value": "TRANSACTION"
+                    "type": "SYMBOL",
+                    "name": "_transaction_keyword"
                   },
                   "named": true,
                   "value": "transaction"
@@ -17218,70 +17032,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANS",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSA",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSAC",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACT",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTI",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTIO",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTION",
-                            "flags": "i"
-                          }
-                        }
-                      ]
-                    },
-                    "named": false,
-                    "value": "TRANSACTION"
+                    "type": "SYMBOL",
+                    "name": "_transaction_keyword"
                   },
                   "named": true,
                   "value": "transaction"
@@ -17299,70 +17051,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANS",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSA",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSAC",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACT",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTI",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTIO",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTION",
-                        "flags": "i"
-                      }
-                    }
-                  ]
-                },
-                "named": false,
-                "value": "TRANSACTION"
+                "type": "SYMBOL",
+                "name": "_transaction_keyword"
               },
               "named": true,
               "value": "transaction"
@@ -21489,34 +21179,38 @@
       ]
     },
     "__import_prefix": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
             "content": {
-              "type": "PATTERN",
-              "value": "IMPORT",
-              "flags": "i"
-            }
-          },
-          "named": false,
-          "value": "IMPORT"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_stream_phrase"
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "IMPORT",
+                "flags": "i"
+              }
             },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
+            "named": false,
+            "value": "IMPORT"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_stream_phrase"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "__import_body": {
       "type": "SEQ",
@@ -21625,6 +21319,15 @@
               {
                 "type": "ALIAS",
                 "content": {
+                  "type": "SYMBOL",
+                  "name": "__plain_array_element"
+                },
+                "named": true,
+                "value": "array_access"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
                   "type": "STRING",
                   "value": "^"
                 },
@@ -21648,6 +21351,35 @@
         ]
       }
     },
+    "__plain_array_element": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "array",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_qualified_identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "FIELD",
+          "name": "index",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_array_subscript"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
+    },
     "__import_unformatted_phrase": {
       "type": "SEQ",
       "members": [
@@ -21659,8 +21391,22 @@
           "type": "FIELD",
           "name": "field",
           "content": {
-            "type": "SYMBOL",
-            "name": "_qualified_identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_qualified_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "__plain_array_element"
+                },
+                "named": true,
+                "value": "array_access"
+              }
+            ]
           }
         }
       ]
@@ -30267,6 +30013,23 @@
                         "type": "SYMBOL",
                         "name": "_expression"
                       }
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "__put_screen_color_phrase"
+                          },
+                          "named": true,
+                          "value": "color_phrase"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -31708,70 +31471,8 @@
                 {
                   "type": "ALIAS",
                   "content": {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANS",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSA",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSAC",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACT",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTI",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTIO",
-                            "flags": "i"
-                          }
-                        },
-                        {
-                          "type": "TOKEN",
-                          "content": {
-                            "type": "PATTERN",
-                            "value": "TRANSACTION",
-                            "flags": "i"
-                          }
-                        }
-                      ]
-                    },
-                    "named": false,
-                    "value": "TRANSACTION"
+                    "type": "SYMBOL",
+                    "name": "_transaction_keyword"
                   },
                   "named": true,
                   "value": "transaction"
@@ -31789,70 +31490,8 @@
             {
               "type": "ALIAS",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANS",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSA",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSAC",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACT",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTI",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTIO",
-                        "flags": "i"
-                      }
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PATTERN",
-                        "value": "TRANSACTION",
-                        "flags": "i"
-                      }
-                    }
-                  ]
-                },
-                "named": false,
-                "value": "TRANSACTION"
+                "type": "SYMBOL",
+                "name": "_transaction_keyword"
               },
               "named": true,
               "value": "transaction"
@@ -32585,6 +32224,24 @@
         {
           "type": "ALIAS",
           "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "SUPER",
+                "flags": "i"
+              }
+            },
+            "named": false,
+            "value": "SUPER"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
             "type": "SYMBOL",
             "name": "__run_library_member"
           },
@@ -32965,8 +32622,17 @@
           "type": "FIELD",
           "name": "procedure",
           "content": {
-            "type": "SYMBOL",
-            "name": "_identifier_or_string_literal"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_identifier_or_string_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "qualified_name"
+              }
+            ]
           }
         },
         {
@@ -34259,8 +33925,17 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "SYMBOL",
-                "name": "identifier"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "preprocessor_name"
+                  }
+                ]
               }
             },
             {
@@ -48975,6 +48650,23 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "_kw_color"
+            },
+            {
+              "type": "FIELD",
+              "name": "title_color",
+              "content": {
+                "type": "SYMBOL",
+                "name": "__frame_color_value"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "_kw_bgcolor"
             },
             {
@@ -52960,14 +52652,14 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "([0-9]+(\\.[0-9]+)?|\\.[0-9]+)"
+        "value": "(0[xX][0-9a-fA-F]+|[0-9]+(\\.[0-9]+)?|\\.[0-9]+)"
       }
     },
     "_signed_number_literal": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[+-]([0-9]+(\\.[0-9]+)?|\\.[0-9]+)"
+        "value": "(-0[xX][0-9a-fA-F]+|[+-]([0-9]+(\\.[0-9]+)?|\\.[0-9]+))"
       }
     },
     "date_literal": {
@@ -54716,7 +54408,7 @@
         "type": "TOKEN",
         "content": {
           "type": "PATTERN",
-          "value": "SIZE-CHARS",
+          "value": "SIZE-C(H(A(R(S)?)?)?)?",
           "flags": "i"
         }
       },
@@ -54729,7 +54421,7 @@
         "type": "TOKEN",
         "content": {
           "type": "PATTERN",
-          "value": "SIZE-PIXELS",
+          "value": "SIZE-P(I(X(E(L(S)?)?)?)?)?",
           "flags": "i"
         }
       },
@@ -54859,7 +54551,7 @@
         "type": "TOKEN",
         "content": {
           "type": "PATTERN",
-          "value": "STORED-PROCEDURE",
+          "value": "STORED-PROC(E(D(U(R(E)?)?)?)?)?",
           "flags": "i"
         }
       },

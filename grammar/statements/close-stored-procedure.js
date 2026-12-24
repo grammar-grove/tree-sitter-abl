@@ -5,7 +5,7 @@ export default ({ kw }) => ({
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
     seq(
       // oxlint-disable-next-line tree-sitter-optimize/leading-keyword-field-boundary
-      choice($._kw_stored_procedure, kw("STORED-PROC")),
+      $._kw_stored_procedure,
       field("procedure", $._qualified_identifier),
       optional($._status),
       optional(

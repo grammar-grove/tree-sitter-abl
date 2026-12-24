@@ -6,11 +6,11 @@ export default ({ kw }) => ({
 
   __buffer_body: ($) =>
     seq(
-      field("name", $.identifier),
+      field("name", choice($.identifier, $.preprocessor_name)),
       $._kw_for,
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
       optional(field("for", kw("TEMP-TABLE"))),
-      field("table", $._qualified_identifier),
+      field("table", choice($._qualified_identifier, $.preprocessor_name)),
       // oxlint-disable-next-line tree-sitter-optimize/recurse
       repeat(
         choice(

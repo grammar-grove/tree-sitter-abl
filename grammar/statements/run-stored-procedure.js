@@ -5,7 +5,7 @@ export default ({ kw }) => ({
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
     seq(
       $._kw_stored_procedure,
-      field("procedure", $._identifier_or_string_literal),
+      field("procedure", choice($._identifier_or_string_literal, $.qualified_name)),
       optional($.__run_stored_procedure_result_no_error),
       optional(alias($.__run_stored_procedure_params, $.parameter_list)),
     ),

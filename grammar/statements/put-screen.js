@@ -12,7 +12,11 @@ export default ({ kw }) => ({
         optional(seq($._kw_row, field("row", $._expression))),
         optional(
           // oxlint-disable-next-line tree-sitter-optimize/shared-choice
-          seq(choice($._kw_column, kw("COL")), field("column", $._expression)),
+          seq(
+            choice($._kw_column, kw("COL")),
+            field("column", $._expression),
+            optional(alias($.__put_screen_color_phrase, $.color_phrase)),
+          ),
         ),
         field("value", $._expression),
       ),

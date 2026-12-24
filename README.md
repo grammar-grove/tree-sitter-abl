@@ -11,6 +11,19 @@ Forked from [usagi-coffee/tree-sitter-abl](https://github.com/usagi-coffee/tree-
 history, which holds a copy of Progress Software's ABL Reference. The tests here are our own. Upstream changes are applied
 by hand, never merged; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
+## Known limitations
+
+The grammar parses source as written; it does not run the preprocessor. These give an error:
+
+- Preprocessor text standing for part of a statement: `&IF` branches that split a statement, a `{&name}`, `{1}` or include
+  in place of options, keywords or a record (`CREATE {1}.`, `FIND {&selector} {&record}.`, `IN {&frame}` in `ON`).
+- Comments built from preprocessor references, such as `/{&enabled}*/`.
+- Backslash-escaped quotes and tildes in strings, which only the Unix compiler accepts.
+- Statements and forms not covered yet: `VMS`, `IMPORT ... UNFORMATTED ^`, and `METHOD` in an include file outside a
+  class. Long option lists of legacy GUI and character-mode statements (`ADE`-era code) are covered only in part.
+
+The cases under `test/corpus/todo/` record the preprocessor and escape forms above.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which

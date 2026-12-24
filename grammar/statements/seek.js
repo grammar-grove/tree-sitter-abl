@@ -15,7 +15,7 @@ export default ({ kw }) => ({
       choice(
         $._kw_input,
         $._kw_output,
-        field("name", $.identifier),
+        field("name", choice($.identifier, $.preprocessor_name)),
         seq($._kw_stream_handle, field("handle", $._qualified_identifier)),
       ),
     ),

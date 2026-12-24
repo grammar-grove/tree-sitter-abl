@@ -8386,6 +8386,28 @@
           }
         ]
       },
+      "title_color": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "INPUT",
+            "named": false
+          },
+          {
+            "type": "MESSAGES",
+            "named": false
+          },
+          {
+            "type": "NORMAL",
+            "named": false
+          },
+          {
+            "type": "color_phrase",
+            "named": true
+          }
+        ]
+      },
       "title_dcolor": {
         "multiple": true,
         "required": false,
@@ -10185,6 +10207,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "preprocessor_name",
+            "named": true
           }
         ]
       },
@@ -10238,6 +10264,10 @@
           },
           {
             "type": "macro_concatenated_name",
+            "named": true
+          },
+          {
+            "type": "preprocessor_name",
             "named": true
           },
           {
@@ -11603,6 +11633,10 @@
         },
         {
           "type": "flat_button",
+          "named": true
+        },
+        {
+          "type": "margin_extra",
           "named": true
         },
         {
@@ -13653,6 +13687,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -15004,6 +15042,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "array_access",
+          "named": true
+        },
         {
           "type": "display",
           "named": true
@@ -23208,6 +23250,14 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro_concatenated_name",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
             "named": true
           }
         ]
@@ -43086,6 +43136,28 @@
           }
         ]
       },
+      "title_color": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "INPUT",
+            "named": false
+          },
+          {
+            "type": "MESSAGES",
+            "named": false
+          },
+          {
+            "type": "NORMAL",
+            "named": false
+          },
+          {
+            "type": "color_phrase",
+            "named": true
+          }
+        ]
+      },
       "title_dcolor": {
         "multiple": true,
         "required": false,
@@ -48376,6 +48448,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "array_access",
+          "named": true
+        },
         {
           "type": "delimiter_phrase",
           "named": true
@@ -63704,7 +63780,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
@@ -68631,6 +68707,10 @@
             "named": true
           },
           {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
             "type": "string_literal",
             "named": true
           }
@@ -69253,6 +69333,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "preprocessor_name",
             "named": true
           }
         ]
@@ -80506,6 +80590,11 @@
     "fields": {}
   },
   {
+    "type": "transaction",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "transaction_mode_statement",
     "named": true,
     "fields": {},
@@ -82941,6 +83030,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "array_access",
+            "named": true
+          },
           {
             "type": "identifier",
             "named": true
@@ -91552,10 +91645,6 @@
     "named": false
   },
   {
-    "type": "STORED-PROC",
-    "named": false
-  },
-  {
     "type": "STORED-PROCEDURE",
     "named": false
   },
@@ -92253,6 +92342,10 @@
     "named": true
   },
   {
+    "type": "margin_extra",
+    "named": true
+  },
+  {
     "type": "maximize",
     "named": true
   },
@@ -92690,10 +92783,6 @@
   },
   {
     "type": "top_only",
-    "named": true
-  },
-  {
-    "type": "transaction",
     "named": true
   },
   {

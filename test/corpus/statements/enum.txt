@@ -148,37 +148,23 @@ END ENUM.
       name: (identifier)
       (number_literal))
     (member
-      name: (identifier))
+      name: (identifier)
+      (number_literal))
     (member
       name: (identifier)
       (number_literal))
     (member
-      name: (identifier))
+      name: (identifier)
+      (number_literal))
     (member
       name: (identifier)
       (number_literal))
     (member
-      name: (identifier))
-    (member
       name: (identifier)
       (number_literal))
     (member
-      name: (identifier))
-    (member
       name: (identifier)
-      (number_literal))
-    (member
-      name: (identifier))
-    (member
-      name: (identifier)
-      (number_literal))
-    (member
-      name: (identifier))
-    (member
-      name: (identifier)
-      (number_literal))
-    (member
-      name: (identifier))))
+      (number_literal))))
 
 ================================================================================
 ENUM - name carrying its package

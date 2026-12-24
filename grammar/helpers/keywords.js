@@ -26,7 +26,6 @@ const sharedAbbreviations = new Set([
   "RCODE-INFORMATION",
   "RECTANGLE",
   "RETURNS",
-  "TRANSACTION",
   "VALIDATE",
   "VARIABLE",
 ]);
