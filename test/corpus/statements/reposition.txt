@@ -1,0 +1,234 @@
+================================================================================
+REPOSITION statement
+================================================================================
+
+REPOSITION qCust TO ROW 5.
+REPOSITION qCust TO ROW 8 - 3.
+REPOSITION qCust FORWARDS 10.
+REPOSITION qCust BACKWARDS 5.
+REPOSITION qCust TO ROWID rCust.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (reposition_statement
+    query: (identifier)
+    row: (number_literal))
+  (reposition_statement
+    query: (identifier)
+    row: (binary_expression
+      (number_literal)
+      (number_literal)))
+  (reposition_statement
+    query: (identifier)
+    (forwards)
+    count: (number_literal))
+  (reposition_statement
+    query: (identifier)
+    (backwards)
+    count: (number_literal))
+  (reposition_statement
+    query: (identifier)
+    rowid: (identifier)))
+
+================================================================================
+REPOSITION - variants
+================================================================================
+
+REPOSITION qCall TO ROWID rPort, rCall, rNote FOR TENANT iFleet NO-ERROR.
+REPOSITION qCall TO RECID rCall NO-ERROR.
+REPOSITION qCall BACKWARD (step - 3).
+REPOSITION qCall FORWARD 12.
+
+DEFINE QUERY q-log FOR Port, Call SCROLLING.
+DEFINE BUTTON btnShut LABEL "Shut".
+DEFINE BUTTON btnAhead LABEL "AHEAD".
+DEFINE BUTTON btnAstern LABEL "ASTERN".
+DEFINE VARIABLE jump AS INTEGER NO-UNDO INITIAL 3.
+FORM btnShut btnAhead btnAstern WITH FRAME fHelm ROW 3.
+OPEN QUERY q-log FOR EACH Port NO-LOCK, EACH Call OF Port NO-LOCK.
+PROCEDURE step-one:
+GET NEXT q-log.
+IF NOT AVAILABLE Port THEN DO:
+REPOSITION q-log BACKWARDS 2.
+GET NEXT q-log.
+END.
+DISPLAY Port.Name SKIP Call.Master Call.Arrived
+WITH FRAME fLeaf CENTERED ROW 8 SIDE-LABELS OVERLAY.
+END PROCEDURE.
+ON CHOOSE OF btnAhead, btnAstern DO:
+PROMPT-FOR jump LABEL "Entries"
+WITH FRAME fJump CENTERED ROW 9 overlay.
+HIDE FRAME fJump NO-PAUSE.
+IF SELF:LABEL = "ASTERN" THEN
+REPOSITION q-log BACKWARDS INPUT jump + 2.
+ELSE
+REPOSITION q-log FORWARDS INPUT jump - 2.
+RUN step-one.
+END.
+ENABLE btnShut btnAhead btnAstern WITH FRAME fHelm.
+WAIT-FOR CHOOSE OF btnShut OR WINDOW-CLOSE OF CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (reposition_statement
+    query: (identifier)
+    rowid: (identifier)
+    rowid: (identifier)
+    rowid: (identifier)
+    tenant: (identifier)
+    (no_error))
+  (reposition_statement
+    query: (identifier)
+    recid: (identifier)
+    (no_error))
+  (reposition_statement
+    query: (identifier)
+    (backwards)
+    count: (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (number_literal))))
+  (reposition_statement
+    query: (identifier)
+    (forwards)
+    count: (number_literal))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      table: (identifier))
+    (scrolling))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (number_literal))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)
+      row: (number_literal)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (record_phrase
+      record: (identifier)
+      of: (identifier)
+      lock: (no_lock)))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (get_statement
+        query: (identifier))
+      (if_statement
+        (unary_expression
+          (available_expression
+            record: (identifier)))
+        then: (do_statement
+          (body
+            (reposition_statement
+              query: (identifier)
+              (backwards)
+              count: (number_literal))
+            (get_statement
+              query: (identifier)))))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          frame: (identifier)
+          (centered)
+          row: (number_literal)
+          (side_labels)
+          (overlay)))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier))
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (prompt_for_statement
+          (field
+            field: (identifier)
+            (format_phrase
+              label: (string_literal)))
+          (frame_phrase
+            frame: (identifier)
+            (centered)
+            row: (number_literal)
+            (overlay)))
+        (hide_statement
+          (widget_phrase
+            frame: (identifier))
+          (no_pause))
+        (if_statement
+          (binary_expression
+            (object_access
+              left: (identifier)
+              right: (identifier))
+            (string_literal))
+          then: (reposition_statement
+            query: (identifier)
+            (backwards)
+            count: (binary_expression
+              (input_expression
+                field: (identifier))
+              (number_literal)))
+          else: (reposition_statement
+            query: (identifier)
+            (forwards)
+            count: (binary_expression
+              (input_expression
+                field: (identifier))
+              (number_literal))))
+        (run_statement
+          procedure: (identifier)))))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (enable_item
+      field: (identifier))
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))

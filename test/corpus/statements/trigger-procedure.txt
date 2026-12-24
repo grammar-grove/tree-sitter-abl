@@ -1,0 +1,76 @@
+================================================================================
+TRIGGER PROCEDURE
+================================================================================
+
+TRIGGER PROCEDURE FOR REPLICATION-CREATE OF Call.
+TRIGGER PROCEDURE FOR ASSIGN NEW VALUE fresh AS CHARACTER FORMAT "x" LABEL "fresh" NO-UNDO OLD VALUE stale AS CHARACTER COLUMN-LABEL "s".
+TRIGGER PROCEDURE FOR ASSIGN NEW VALUE keyed LIKE Port.Name.
+TRIGGER PROCEDURE FOR ASSIGN OF Port.Name.
+TRIGGER PROCEDURE FOR ASSIGN NEW given AS CHARACTER.
+TRIGGER PROCEDURE FOR ASSIGN NEW VALUE given AS CHARACTER.
+TRIGGER PROCEDURE FOR WRITE OF Sailing NEW BUFFER bNext OLD BUFFER bPrior.
+TRIGGER PROCEDURE FOR WRITE OF Sailing.
+TRIGGER PROCEDURE FOR CREATE OF Call.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (trigger_procedure_statement
+    event: (identifier)
+    object: (identifier))
+  (trigger_procedure_statement
+    value: (identifier)
+    data_type: (identifier)
+    format: (string_literal)
+    label: (string_literal)
+    (no_undo)
+    value: (identifier)
+    data_type: (identifier)
+    label: (string_literal))
+  (trigger_procedure_statement
+    value: (identifier)
+    like_field: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (trigger_procedure_statement
+    object: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (trigger_procedure_statement
+    value: (identifier)
+    data_type: (identifier))
+  (trigger_procedure_statement
+    value: (identifier)
+    data_type: (identifier))
+  (trigger_procedure_statement
+    object: (identifier)
+    new_buffer: (identifier)
+    old_buffer: (identifier))
+  (trigger_procedure_statement
+    object: (identifier))
+  (trigger_procedure_statement
+    event: (identifier)
+    object: (identifier)))
+
+================================================================================
+TRIGGER PROCEDURE - optional BUFFER after NEW
+================================================================================
+
+TRIGGER PROCEDURE FOR WRITE OF Grower NEW currentRow.
+TRIGGER PROCEDURE FOR WRITE OF Grower NEW currentRow OLD previousRow.
+TRIGGER PROCEDURE FOR WRITE OF Grower NEW BUFFER currentRow OLD previousRow.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (trigger_procedure_statement
+    object: (identifier)
+    new_buffer: (identifier))
+  (trigger_procedure_statement
+    object: (identifier)
+    new_buffer: (identifier)
+    old_buffer: (identifier))
+  (trigger_procedure_statement
+    object: (identifier)
+    new_buffer: (identifier)
+    old_buffer: (identifier)))

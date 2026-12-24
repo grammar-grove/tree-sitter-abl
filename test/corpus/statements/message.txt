@@ -1,0 +1,615 @@
+================================================================================
+MESSAGE basic
+================================================================================
+
+MESSAGE "Sown".
+MESSAGE "Water the seedlings!".
+MESSAGE trayCount.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal))
+  (message_statement
+    (string_literal))
+  (message_statement
+    (identifier)))
+
+================================================================================
+MESSAGE with MENU keyword as value
+================================================================================
+
+MESSAGE MENU.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (identifier)))
+
+================================================================================
+MESSAGE with SKIP
+================================================================================
+
+MESSAGE "Line 1" SKIP "Line 2".
+MESSAGE "Hello" SKIP(2) "World".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (skip)
+    (string_literal))
+  (message_statement
+    (string_literal)
+    (skip
+      count: (number_literal))
+    (string_literal)))
+
+================================================================================
+MESSAGE VIEW-AS ALERT-BOX
+================================================================================
+
+MESSAGE "Simple" SKIP VIEW-AS ALERT-BOX QUESTION.
+MESSAGE "Info" VIEW-AS ALERT-BOX INFORMATION.
+MESSAGE "Short" VIEW-AS ALERT-BOX INFO.
+MESSAGE "Warn" VIEW-AS ALERT-BOX WARNING.
+MESSAGE "Err" VIEW-AS ALERT-BOX ERROR.
+MESSAGE "Msg" VIEW-AS ALERT-BOX MESSAGE.
+MESSAGE "Done" VIEW-AS ALERT-BOX INFO BUTTONS OK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (skip)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type))))
+
+================================================================================
+MESSAGE with BUTTONS
+================================================================================
+
+MESSAGE "Continue?" VIEW-AS ALERT-BOX BUTTONS YES-NO.
+MESSAGE "Confirm" VIEW-AS ALERT-BOX BUTTONS YES-NO-CANCEL.
+MESSAGE "Done" VIEW-AS ALERT-BOX BUTTONS OK.
+MESSAGE "Proceed?" VIEW-AS ALERT-BOX BUTTONS OK-CANCEL.
+MESSAGE "Retry?" VIEW-AS ALERT-BOX BUTTONS RETRY-CANCEL.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase))
+  (message_statement
+    (string_literal)
+    (view_as_phrase))
+  (message_statement
+    (string_literal)
+    (view_as_phrase))
+  (message_statement
+    (string_literal)
+    (view_as_phrase))
+  (message_statement
+    (string_literal)
+    (view_as_phrase)))
+
+================================================================================
+MESSAGE with TITLE
+================================================================================
+
+MESSAGE "Content" VIEW-AS ALERT-BOX TITLE "My Title".
+MESSAGE "Msg" VIEW-AS ALERT-BOX INFORMATION TITLE "Info".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      title: (string_literal)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)
+      title: (string_literal))))
+
+================================================================================
+MESSAGE with UPDATE
+================================================================================
+
+MESSAGE "Alert" VIEW-AS ALERT-BOX BUTTONS OK-CANCEL UPDATE okFlag AS LOGICAL.
+MESSAGE "Input" VIEW-AS ALERT-BOX UPDATE response AS CHARACTER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase)
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase)
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier))))
+
+================================================================================
+MESSAGE with COLOR
+================================================================================
+
+MESSAGE COLOR NORMAL "Export done: " + fileName.
+MESSAGE COLOR INPUT "Enter value".
+MESSAGE COLOR MESSAGES "Status message".
+MESSAGE COLOR "FF" "Hex message".
+MESSAGE COLOR RED "Color message".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (binary_expression
+      (string_literal)
+      (identifier)))
+  (message_statement
+    (string_literal))
+  (message_statement
+    (string_literal))
+  (message_statement
+    color: (color_phrase
+      (string_literal))
+    (string_literal))
+  (message_statement
+    color: (color_phrase
+      (identifier))
+    (string_literal)))
+
+================================================================================
+MESSAGE with IN WINDOW
+================================================================================
+
+MESSAGE "Hello" IN WINDOW hWin.
+MESSAGE "World" VIEW-AS ALERT-BOX IN WINDOW hMainWindow.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (in_window_phrase
+      window: (identifier)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase)
+    (in_window_phrase
+      window: (identifier))))
+
+================================================================================
+MESSAGE complex example
+================================================================================
+
+MESSAGE COLOR NORMAL "Export done: " + fileName SKIP(2) VIEW-AS ALERT-BOX INFORMATION BUTTONS OK-CANCEL TITLE "Alert" UPDATE okFlag AS LOGICAL AUTO-RETURN IN WINDOW hWin.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (binary_expression
+      (string_literal)
+      (identifier))
+    (skip
+      count: (number_literal))
+    (view_as_phrase
+      (alert_type)
+      title: (string_literal))
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier)
+      (auto_return))
+    (in_window_phrase
+      window: (identifier))))
+
+================================================================================
+MESSAGE with expressions
+================================================================================
+
+MESSAGE "Total: " + STRING(amount).
+MESSAGE "Count: " numRecords.
+MESSAGE Grower.Name " - " Grower.Stock.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (binary_expression
+      (string_literal)
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))))
+  (message_statement
+    (string_literal)
+    (identifier))
+  (message_statement
+    (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (string_literal)
+    (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+MESSAGE with SET clause
+================================================================================
+
+MESSAGE "Enter name:" SET cName AS CHARACTER.
+MESSAGE "Value?" SET iValue AS INTEGER FORMAT ">>9".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier)))
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier)
+      format: (string_literal))))
+
+================================================================================
+MESSAGE SET - ordered options
+================================================================================
+
+MESSAGE "Choice" SET selection AS CHARACTER FORMAT "x(10)" VIEW-AS TOGGLE-BOX AUTO-RETURN.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      type: (identifier)
+      format: (string_literal)
+      (view_as_phrase)
+      (auto_return))))
+
+================================================================================
+MESSAGE with LIKE clause
+================================================================================
+
+MESSAGE "Enter grower:" UPDATE cNum LIKE Grower.GrowerNum.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      like: (qualified_name
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+MESSAGE
+================================================================================
+
+DEFINE VARIABLE berth-picker AS CHARACTER NO-UNDO
+  VIEW-AS SELECTION-LIST SINGLE SIZE 24 BY 5 LABEL "Berths".
+FORM berth-picker WITH FRAME fBerths.
+ON DEFAULT-ACTION OF berth-picker DO:
+  MESSAGE "Release berth" berth-picker:SCREEN-VALUE SKIP(1)
+    "for the night ferry?"
+    VIEW-AS ALERT-BOX QUESTION BUTTONS YES-NO-CANCEL
+    TITLE "Berth" UPDATE release-it AS LOGICAL.
+  CASE release-it:
+    WHEN FALSE THEN DO:
+      MESSAGE "Berth kept." VIEW-AS ALERT-BOX INFORMATION BUTTONS OK.
+      RETURN NO-APPLY.
+    END.
+    WHEN TRUE THEN DO:
+      FIND Berth WHERE Berth.Label = berth-picker:SCREEN-VALUE EXCLUSIVE-LOCK.
+      DELETE Berth.
+    END.
+    OTHERWISE STOP.
+  END CASE.
+END.
+
+REPEAT:
+  PROMPT-FOR Berth.BerthNum.
+  FIND Berth USING Berth.BerthNum NO-ERROR.
+  IF NOT AVAILABLE Berth THEN DO:
+    MESSAGE "Berth " INPUT Berth.BerthNum " is not on the chart".
+    UNDO, RETRY.
+  END.
+  ELSE
+    DISPLAY Berth.Label.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (view_as_phrase
+      (selection_list_phrase
+        (size_phrase
+          width: (number_literal)
+          height: (number_literal))))
+    label: (string_literal))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (message_statement
+          (string_literal)
+          (object_access
+            left: (identifier)
+            right: (identifier))
+          (skip
+            count: (number_literal))
+          (string_literal)
+          (view_as_phrase
+            (alert_type)
+            title: (string_literal))
+          (set_update_phrase
+            field: (identifier)
+            type: (identifier)))
+        (case_statement
+          (identifier)
+          (case_when_phrase
+            condition: (boolean_literal)
+            (do_statement
+              (body
+                (message_statement
+                  (string_literal)
+                  (view_as_phrase
+                    (alert_type)))
+                (return_statement
+                  (no_apply)))))
+          (case_when_phrase
+            condition: (boolean_literal)
+            (do_statement
+              (body
+                (find_statement
+                  table: (identifier)
+                  (where_phrase
+                    where: (binary_expression
+                      (qualified_name
+                        left: (identifier)
+                        right: (identifier))
+                      (object_access
+                        left: (identifier)
+                        right: (identifier))))
+                  (exclusive_lock))
+                (delete_statement
+                  record: (identifier)))))
+          (case_otherwise_phrase
+            (stop_statement))))))
+  (repeat_statement
+    (body
+      (prompt_for_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))))
+      (find_statement
+        table: (identifier)
+        values: (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (no_error))
+      (if_statement
+        (unary_expression
+          (available_expression
+            record: (identifier)))
+        then: (do_statement
+          (body
+            (message_statement
+              (string_literal)
+              (input_expression
+                field: (qualified_name
+                  left: (identifier)
+                  right: (identifier)))
+              (string_literal))
+            (undo_statement)))
+        else: (display_statement
+          record: (qualified_name
+            left: (identifier)
+            right: (identifier)))))))
+
+================================================================================
+MESSAGE SET/UPDATE - VIEW-AS phrase
+================================================================================
+
+MESSAGE "Select" VIEW-AS ALERT-BOX SET flag VIEW-AS TOGGLE-BOX.
+MESSAGE "Select" VIEW-AS ALERT-BOX SET flag VIEW-AS ALERT-BOX QUESTION BUTTONS YES-NO TITLE "Confirm".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase)
+    (set_update_phrase
+      field: (identifier)
+      (view_as_phrase)))
+  (message_statement
+    (string_literal)
+    (view_as_phrase)
+    (set_update_phrase
+      field: (identifier)
+      (view_as_phrase
+        (view_as_phrase
+          (alert_type)
+          title: (string_literal))))))
+
+================================================================================
+MESSAGE - alert box title from a variable
+================================================================================
+
+MESSAGE "x" VIEW-AS ALERT-BOX TITLE cTitle.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      title: (identifier))))
+
+================================================================================
+MESSAGE - IN WINDOW with a system handle
+================================================================================
+
+MESSAGE "x" VIEW-AS ALERT-BOX INFORMATION BUTTONS OK IN WINDOW CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type))
+    (in_window_phrase
+      window: (identifier))))
+
+================================================================================
+MESSAGE - alert box titled by a function call
+================================================================================
+
+MESSAGE wMsg VIEW-AS ALERT-BOX ERROR BUTTONS OK TITLE Translate("Converted",-2,"").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (identifier)
+    (view_as_phrase
+      (alert_type)
+      title: (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (string_literal))
+          (argument
+            name: (unary_expression
+              (number_literal)))
+          (argument
+            name: (string_literal)))))))
+
+================================================================================
+MESSAGE - alert box title built from several pieces
+================================================================================
+
+MESSAGE m VIEW-AS ALERT-BOX QUESTION BUTTONS YES-NO
+  TITLE Translate("Modified",-2,"") + " " + CAPS(tabName)
+  UPDATE vwrkf.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (identifier)
+    (view_as_phrase
+      (alert_type)
+      title: (binary_expression
+        (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (string_literal))
+            (argument
+              name: (unary_expression
+                (number_literal)))
+            (argument
+              name: (string_literal))))
+        (string_literal)
+        (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))))))
+    (set_update_phrase
+      field: (identifier))))
+
+================================================================================
+MESSAGE SET/UPDATE - independent type and formatting tails
+================================================================================
+
+MESSAGE "Plain" SET answer.
+MESSAGE "Type" UPDATE answer LIKE otherValue.
+MESSAGE "Format" SET answer FORMAT "x(10)".
+MESSAGE "Both" UPDATE answer LIKE otherValue FORMAT "x(10)".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)))
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      like: (identifier)))
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      format: (string_literal)))
+  (message_statement
+    (string_literal)
+    (set_update_phrase
+      field: (identifier)
+      like: (identifier)
+      format: (string_literal))))

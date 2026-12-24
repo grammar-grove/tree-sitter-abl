@@ -1,0 +1,94 @@
+================================================================================
+OS-COPY statement
+================================================================================
+
+OS-COPY "source.txt" "target.txt".
+OS-COPY cSource cTarget.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_copy_statement
+    source: (string_literal)
+    target: (string_literal))
+  (os_copy_statement
+    source: (identifier)
+    target: (identifier)))
+
+================================================================================
+OS-COPY - VALUE
+================================================================================
+
+ON CHOOSE OF btnDupe DO:
+  SYSTEM-DIALOG GET-FILE chart TITLE "Chart to duplicate" MUST-EXIST USE-FILENAME UPDATE agreed.
+  IF NOT agreed THEN RETURN NO-APPLY.
+  OS-COPY VALUE(chart) VALUE(spare).
+END.
+OS-COPY "tide.tbl" VALUE("tide.sav").
+OS-COPY VALUE("fares.tbl") "fares.sav".
+DEFINE VARIABLE chart AS CHARACTER NO-UNDO.
+DEFINE VARIABLE agreed AS LOGICAL NO-UNDO.
+DEFINE VARIABLE spare AS CHARACTER NO-UNDO VIEW-AS FILL-IN FORMAT "x(28)".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (system_dialog_get_file_statement
+          variable: (identifier)
+          title: (string_literal)
+          (must_exist)
+          (use_filename)
+          (update_phrase
+            update: (identifier)))
+        (if_statement
+          (unary_expression
+            (identifier))
+          then: (return_statement
+            (no_apply)))
+        (os_copy_statement
+          source: (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier))))
+          target: (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier))))))))
+  (os_copy_statement
+    source: (string_literal)
+    target: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)))))
+  (os_copy_statement
+    source: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    target: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (view_as_phrase)
+    (format_phrase
+      format: (string_literal))))

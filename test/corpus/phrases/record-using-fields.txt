@@ -1,0 +1,63 @@
+================================================================================
+RECORD USING - fields retain individual frame selectors
+================================================================================
+
+FOR EACH Grower USING Name AND Village NO-LOCK: END.
+FOR EACH Grower USING FRAME f Name AND FRAME g Village AND Stock NO-LOCK: END.
+PRESELECT EACH Grower USING FRAME f Grower.Name AND Village NO-LOCK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      field: (identifier)
+      field: (identifier)
+      (no_lock))
+    (body))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      frame: (identifier)
+      field: (identifier)
+      frame: (identifier)
+      field: (identifier)
+      field: (identifier)
+      (no_lock))
+    (body))
+  (preselect_statement
+    (preselect_record_list
+      (preselect_record
+        (record_phrase
+          record: (identifier)
+          frame: (identifier)
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          field: (identifier)
+          (no_lock))))))
+
+================================================================================
+RECORD USING - reject a frame selector without its first field
+:error
+================================================================================
+
+FOR EACH Grower USING FRAME f : END.
+DISPLAY nextValue.
+
+--------------------------------------------------------------------------------
+
+(source_code)
+
+================================================================================
+RECORD USING - reject an AND continuation without its field
+:error
+================================================================================
+
+FOR EACH Grower USING Name AND FRAME f : END.
+DISPLAY nextValue.
+
+--------------------------------------------------------------------------------
+
+(source_code)

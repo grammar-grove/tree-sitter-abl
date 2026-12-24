@@ -1,0 +1,94 @@
+================================================================================
+STATUS statement
+================================================================================
+
+STATUS DEFAULT "Processing...".
+STATUS INPUT "Enter data".
+STATUS INPUT OFF.
+STATUS DEFAULT.
+
+
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (status_statement
+    message: (string_literal))
+  (status_statement
+    message: (string_literal))
+  (status_statement)
+  (status_statement))
+
+================================================================================
+STATUS
+================================================================================
+
+STATUS INPUT OFF IN WINDOW wBridge.
+STATUS DEFAULT "Alongside" IN WINDOW wBridge.
+STATUS INPUT "Log the call, " + KBLABEL("END-ERROR") + " abandons it".
+STATUS DEFAULT "Skerry Harbour Office".
+FOR EACH Port:
+FOR EACH Call OF Port:
+UPDATE Call.Master Call.Arrived Call.Sailed Call.Dues.
+END.
+DISPLAY Port.Name.
+UPDATE Port.Pilotage.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (status_statement
+    (in_window_phrase
+      window: (identifier)))
+  (status_statement
+    message: (string_literal)
+    (in_window_phrase
+      window: (identifier)))
+  (status_statement
+    message: (binary_expression
+      (binary_expression
+        (string_literal)
+        (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (string_literal)))))
+      (string_literal)))
+  (status_statement
+    message: (string_literal))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (body
+      (for_statement
+        (record_phrase
+          record: (identifier)
+          of: (identifier))
+        (body
+          (update_statement
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier))))))
+      (display_statement
+        record: (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (update_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))))))

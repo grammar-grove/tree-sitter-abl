@@ -1,0 +1,123 @@
+===============================================================================
+QUIT statement
+===============================================================================
+
+QUIT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (quit_statement))
+
+===============================================================================
+QUIT
+===============================================================================
+
+ASSIGN
+CURRENT-WINDOW:VISIBLE = TRUE
+CURRENT-WINDOW:MENUBAR = MENU dockBar:HANDLE.
+DEFINE SUB-MENU mDock
+MENU-ITEM miMoor LABEL "Moor"
+MENU-ITEM miFuel LABEL "Re&fuel"
+MENU-ITEM miStow LABEL "Stow ramp"
+MENU-ITEM miLog LABEL "Write log"
+MENU-ITEM miAshore LABEL "Go &ashore".
+DEFINE MENU dockBar MENUBAR
+SUB-MENU mDock LABEL "Dock".
+ON CHOOSE OF MENU-ITEM miAshore
+QUIT.
+ON CHOOSE OF MENU-ITEM miMoor
+RUN moor.p.
+ON CHOOSE OF MENU-ITEM miFuel
+RUN refuel.p.
+ON CHOOSE OF MENU-ITEM miStow
+RUN stow.p.
+ON CHOOSE OF MENU-ITEM miLog
+RUN wrlog.p.
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assign_statement
+    (assign_phrase
+      (assign_pair
+        left: (object_access
+          left: (identifier)
+          right: (identifier))
+        right: (boolean_literal))
+      (assign_pair
+        left: (object_access
+          left: (identifier)
+          right: (identifier))
+        right: (object_access
+          widget: (identifier)
+          left: (identifier)
+          right: (identifier)))))
+  (submenu_definition
+    name: (identifier)
+    (menu_element
+      (menu_item
+        name: (identifier)
+        label: (string_literal)))
+    (menu_element
+      (menu_item
+        name: (identifier)
+        label: (string_literal)))
+    (menu_element
+      (menu_item
+        name: (identifier)
+        label: (string_literal)))
+    (menu_element
+      (menu_item
+        name: (identifier)
+        label: (string_literal)))
+    (menu_element
+      (menu_item
+        name: (identifier)
+        label: (string_literal))))
+  (menu_definition
+    name: (identifier)
+    (menubar)
+    (submenu_item
+      name: (identifier)
+      label: (string_literal)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier)))
+    (quit_statement))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier)))
+    (run_statement
+      procedure: (procedure_name)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier)))
+    (run_statement
+      procedure: (procedure_name)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier)))
+    (run_statement
+      procedure: (procedure_name)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier)))
+    (run_statement
+      procedure: (procedure_name)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))

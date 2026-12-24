@@ -1,0 +1,276 @@
+================================================================================
+DELETE basic
+================================================================================
+
+DELETE SeedLot.
+DELETE Delivery.
+DELETE ttTray.
+DELETE SeedLot VALIDATE (SeedLot.Packets = 0, "Packets remain") NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_statement
+    record: (identifier))
+  (delete_statement
+    record: (identifier))
+  (delete_statement
+    record: (identifier))
+  (delete_statement
+    record: (identifier)
+    condition: (binary_expression
+      (qualified_name
+        left: (identifier)
+        right: (identifier))
+      (number_literal))
+    message: (string_literal)
+    (no_error)))
+
+================================================================================
+DELETE with qualified name
+================================================================================
+
+DELETE nursery.Grower.
+DELETE db.TableName.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_statement
+    record: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (delete_statement
+    record: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+DELETE OBJECT
+================================================================================
+
+DELETE OBJECT hFeed.
+DELETE OBJECT hLotQuery.
+DELETE OBJECT oBasket.
+DELETE OBJECT hFeed NO-ERROR.
+DELETE OBJECT(hSpare).
+DELETE WIDGET hLeft, hRight NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_object_statement
+    name: (identifier))
+  (delete_object_statement
+    name: (identifier))
+  (delete_object_statement
+    name: (identifier))
+  (delete_object_statement
+    name: (identifier)
+    (no_error))
+  (delete_object_statement
+    name: (parenthesized_expression
+      (identifier)))
+  (delete_widget_statement
+    widget: (identifier)
+    widget: (identifier)
+    (no_error)))
+
+================================================================================
+DELETE in FOR EACH loop
+================================================================================
+
+FOR EACH SeedLot WHERE SeedLot.Packets < 1 EXCLUSIVE-LOCK:
+  DELETE SeedLot.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal))
+      (exclusive_lock))
+    (body
+      (delete_statement
+        record: (identifier)))))
+
+================================================================================
+DELETE in transaction
+================================================================================
+
+DO TRANSACTION:
+  FIND SeedLot WHERE SeedLot.LotNum = 88 EXCLUSIVE-LOCK.
+  DELETE SeedLot.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (do_statement
+    (transaction)
+    (body
+      (find_statement
+        table: (identifier)
+        (where_phrase
+          where: (binary_expression
+            (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (number_literal)))
+        (exclusive_lock))
+      (delete_statement
+        record: (identifier)))))
+
+================================================================================
+DELETE ALIAS / WIDGET-POOL
+================================================================================
+
+DELETE ALIAS myalias NO-ERROR.
+DELETE WIDGET-POOL wp.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_alias_statement
+    alias: (identifier)
+    (no_error))
+  (delete_widget_pool_statement
+    pool: (identifier)))
+
+================================================================================
+DELETE
+================================================================================
+
+FOR EACH Grower:
+  DELETE Grower.
+END.
+
+DELETE Bed VALIDATE(NOT(CAN-FIND(FIRST Planting OF Bed)),
+"Clear the bed before removing it.").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (body
+      (delete_statement
+        record: (identifier))))
+  (delete_statement
+    record: (identifier)
+    condition: (unary_expression
+      (parenthesized_expression
+        (can_find_expression
+          table: (identifier)
+          (of_phrase
+            record: (identifier)))))
+    message: (string_literal)))
+
+================================================================================
+DELETE OBJECT - handle held in an array
+================================================================================
+
+DELETE OBJECT hb[vii].
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_object_statement
+    name: (array_access
+      array: (identifier)
+      index: (identifier))))
+
+================================================================================
+DELETE OBJECT - object attribute
+================================================================================
+
+DELETE OBJECT THIS-OBJECT:gData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_object_statement
+    name: (object_access
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+DELETE WIDGET-POOL - named pool with NO-ERROR
+================================================================================
+
+DELETE WIDGET-POOL POOL NO-ERROR.
+DELETE WIDGET-POOL "mypool" NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_widget_pool_statement
+    pool: (identifier)
+    (no_error))
+  (delete_widget_pool_statement
+    pool: (string_literal)
+    (no_error)))
+
+================================================================================
+DELETE OBJECT - member reached with a double colon
+================================================================================
+
+IF VALID-OBJECT(pBufTT::ListeParamPxRvtSocDep) THEN DELETE OBJECT pBufTT::ListeParamPxRvtSocDep.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (if_statement
+    (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (scoped_name
+            left: (identifier)
+            right: (identifier)))))
+    then: (delete_object_statement
+      name: (scoped_name
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+DELETE OBJECT - a handle produced by a call
+================================================================================
+
+DELETE OBJECT WIDGET-HANDLE (ENTRY (i, listeHe)).
+DELETE OBJECT h:BUFFER-FIELD("nom").
+DELETE OBJECT h NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (delete_object_statement
+    name: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier))
+              (argument
+                name: (identifier))))))))
+  (delete_object_statement
+    name: (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (string_literal)))))
+  (delete_object_statement
+    name: (identifier)
+    (no_error)))

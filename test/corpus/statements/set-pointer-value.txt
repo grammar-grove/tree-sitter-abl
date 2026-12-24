@@ -1,0 +1,101 @@
+================================================================================
+SET-POINTER-VALUE
+================================================================================
+
+SET-POINTER-VALUE(pData) = 0.
+SET-POINTER-VALUE(pBuffer) = GET-POINTER-VALUE(pSource).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (set_pointer_value_statement
+    target: (identifier)
+    value: (number_literal))
+  (set_pointer_value_statement
+    target: (identifier)
+    value: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier))))))
+
+================================================================================
+SET-POINTER-VALUE - object access target
+================================================================================
+
+SET-POINTER-VALUE(hBuf:HANDLE) = pOther.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (set_pointer_value_statement
+    target: (object_access
+      left: (identifier)
+      right: (identifier))
+    value: (identifier)))
+
+================================================================================
+SET-POINTER-VALUE
+================================================================================
+
+PROCEDURE sonar_ping EXTERNAL "sonar.dll" PERSISTENT:
+DEFINE OUTPUT PARAMETER echo-block AS MEMPTR.
+END PROCEDURE.
+DEFINE VARIABLE echo-block AS MEMPTR NO-UNDO.
+DEFINE VARIABLE seabed AS MEMPTR NO-UNDO.
+SET-SIZE(echo-block) = 24.
+RUN sonar_ping (OUTPUT echo-block).
+SET-POINTER-VALUE(seabed) = GET-LONG(echo-block,13).
+DISPLAY GET-STRING(seabed,1) FORMAT "x(20)".
+SET-SIZE(echo-block) = 0.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (persistent)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (set_size_statement
+    buffer: (identifier)
+    size: (number_literal))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))))
+  (set_pointer_value_statement
+    target: (identifier)
+    value: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier))
+        (argument
+          name: (number_literal)))))
+  (display_statement
+    (field
+      field: (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))
+          (argument
+            name: (number_literal)))))
+    (format_phrase
+      format: (string_literal)))
+  (set_size_statement
+    buffer: (identifier)
+    size: (number_literal)))

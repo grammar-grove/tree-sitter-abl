@@ -1,0 +1,272 @@
+================================================================================
+DDE
+================================================================================
+
+DDE ADVISE 1 START ITEM "x" TIME 5 NO-ERROR.
+DDE EXECUTE 1 COMMAND "x" TIME 5 NO-ERROR.
+DDE GET 1 TARGET fld ITEM "x" TIME 5 NO-ERROR.
+DDE INITIATE 1 FRAME f APPLICATION "app" TOPIC "topic" NO-ERROR.
+DDE REQUEST 1 TARGET fld ITEM "x" TIME 5 NO-ERROR.
+DDE SEND 1 SOURCE "data" ITEM "x" TIME 5 NO-ERROR.
+DDE TERMINATE 1 NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    mode: (identifier)
+    item: (string_literal)
+    time: (number_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    command: (string_literal)
+    time: (number_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    target: (identifier)
+    item: (string_literal)
+    time: (number_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    frame: (identifier)
+    application: (string_literal)
+    topic: (string_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    target: (identifier)
+    item: (string_literal)
+    time: (number_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    source: (string_literal)
+    item: (string_literal)
+    time: (number_literal)
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (number_literal)
+    (no_error)))
+
+================================================================================
+DDE - GET and REQUEST without optional TIME or NO-ERROR
+================================================================================
+
+DDE GET channel TARGET result ITEM "first".
+DDE REQUEST channel TARGET result ITEM "second".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    target: (identifier)
+    item: (string_literal))
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    target: (identifier)
+    item: (string_literal)))
+
+================================================================================
+DDE - GET and REQUEST expression boundaries
+================================================================================
+
+DDE GET getChannel() TARGET obj:value ITEM itemName TIME waitTime + 1 NO-ERROR.
+DDE REQUEST obj:channel TARGET results[i + 1] ITEM "first" + suffix TIME (waitTime + 1).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (function_call
+      function: (identifier)
+      (arguments))
+    target: (object_access
+      left: (identifier)
+      right: (identifier))
+    item: (identifier)
+    time: (binary_expression
+      (identifier)
+      (number_literal))
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (object_access
+      left: (identifier)
+      right: (identifier))
+    target: (array_access
+      array: (identifier)
+      index: (binary_expression
+        (identifier)
+        (number_literal)))
+    item: (binary_expression
+      (string_literal)
+      (identifier))
+    time: (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (number_literal)))))
+
+================================================================================
+DDE - ADVISE and SEND without optional suffixes
+================================================================================
+
+DDE ADVISE channel START ITEM "first".
+DDE ADVISE channel STOP ITEM "second".
+DDE SEND channel SOURCE content ITEM "third".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    mode: (identifier)
+    item: (string_literal))
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    mode: (identifier)
+    item: (string_literal))
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    source: (identifier)
+    item: (string_literal)))
+
+================================================================================
+DDE - ADVISE and SEND expression boundaries
+================================================================================
+
+DDE ADVISE getChannel() START ITEM itemName TIME waitTime + 1 NO-ERROR.
+DDE SEND obj:channel SOURCE content + suffix ITEM "joined" TIME (waitTime + 1).
+DDE SEND channel SOURCE IF ready THEN first ELSE second ITEM "conditional" NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (function_call
+      function: (identifier)
+      (arguments))
+    mode: (identifier)
+    item: (identifier)
+    time: (binary_expression
+      (identifier)
+      (number_literal))
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (object_access
+      left: (identifier)
+      right: (identifier))
+    source: (binary_expression
+      (identifier)
+      (identifier))
+    item: (string_literal)
+    time: (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (number_literal))))
+  (dde_statement
+    action: (identifier)
+    ddeid: (identifier)
+    source: (conditional_expression
+      (identifier)
+      (identifier)
+      (identifier))
+    item: (string_literal)
+    (no_error)))
+
+================================================================================
+DDE - EXECUTE and TERMINATE expression boundaries
+================================================================================
+
+DDE EXECUTE getChannel() COMMAND commandText + suffix TIME waitTime + 1 NO-ERROR.
+DDE EXECUTE obj:channel COMMAND IF ready THEN first ELSE second.
+DDE TERMINATE obj:channel.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (function_call
+      function: (identifier)
+      (arguments))
+    command: (binary_expression
+      (identifier)
+      (identifier))
+    time: (binary_expression
+      (identifier)
+      (number_literal))
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (object_access
+      left: (identifier)
+      right: (identifier))
+    command: (conditional_expression
+      (identifier)
+      (identifier)
+      (identifier)))
+  (dde_statement
+    action: (identifier)
+    ddeid: (object_access
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+DDE - INITIATE expression boundaries
+================================================================================
+
+DDE INITIATE getChannel() FRAM 2a APPLICATION app + suffix TOPIC topics[i + 1] NO-ERROR.
+DDE INITIATE context:channel FRAME inbox APPLICATION IF ready THEN live ELSE fallback TOPIC (title + suffix).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dde_statement
+    action: (identifier)
+    ddeid: (function_call
+      function: (identifier)
+      (arguments))
+    frame: (identifier)
+    application: (binary_expression
+      (identifier)
+      (identifier))
+    topic: (array_access
+      array: (identifier)
+      index: (binary_expression
+        (identifier)
+        (number_literal)))
+    (no_error))
+  (dde_statement
+    action: (identifier)
+    ddeid: (object_access
+      left: (identifier)
+      right: (identifier))
+    frame: (identifier)
+    application: (conditional_expression
+      (identifier)
+      (identifier)
+      (identifier))
+    topic: (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (identifier)))))

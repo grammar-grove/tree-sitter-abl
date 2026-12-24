@@ -1,0 +1,62 @@
+================================================================================
+UNSUBSCRIBE statement
+================================================================================
+
+UNSUBSCRIBE TO "MyEvent".
+UNSUBSCRIBE ALL.
+UNSUBSCRIBE TO "MyEvent" IN hPub.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unsubscribe_statement
+    event: (string_literal))
+  (unsubscribe_statement
+    (all))
+  (unsubscribe_statement
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier))))
+
+================================================================================
+UNSUBSCRIBE - variants
+================================================================================
+
+UNSUBSCRIBE ALL IN hTower.
+UNSUBSCRIBE PROCEDURE hLamps TO cBell.
+UNSUBSCRIBE PROCEDURE hLamps TO "Bell" IN hTower.
+
+PROCEDURE Bell:
+DEFINE INPUT PARAMETER strokes AS CHARACTER NO-UNDO.
+UNSUBSCRIBE TO ALL.
+MESSAGE "Rung" strokes VIEW-AS ALERT-BOX.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unsubscribe_statement
+    (all)
+    (in_phrase
+      publisher: (identifier)))
+  (unsubscribe_statement
+    subscriber: (identifier)
+    event: (identifier))
+  (unsubscribe_statement
+    subscriber: (identifier)
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier)))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (unsubscribe_statement
+        (all))
+      (message_statement
+        (string_literal)
+        (identifier)
+        (view_as_phrase)))))

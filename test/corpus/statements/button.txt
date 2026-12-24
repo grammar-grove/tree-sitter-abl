@@ -1,0 +1,503 @@
+================================================================================
+BUTTON DEFINITION
+================================================================================
+
+DEFINE BUTTON btnTestButton LABEL "Click Me".
+DEF BUTTON btnLike LIKE btnTestButton.
+DEFINE BUTTON btnOptions AUTO-GO DEFAULT BGCOLOR 1 FGCOLOR 2 DCOLOR 3 PFCOLOR 4 FONT 5 CONTEXT-HELP-ID 77 MOUSE-POINTER "arrow" LABEL "Go".
+DEFINE PRIVATE BUTTON btnImages IMAGE FILE "ok.png" IMAGE-SIZE 10 BY 5 FROM ROW 2 COLUMN 3 IMAGE-DOWN FILE "ok-down.png" IMAGE-SIZE-PIXELS 8 BY 6 FROM X 1 Y 2 IMAGE-INSENSITIVE FILE "ok-off.png" SIZE-PIXELS 20 BY 6 NO-FOCUS FLAT-BUTTON NO-CONVERT-3D-COLORS TOOLTIP "OK" DROP-TARGET.
+DEF BUTTON btnEnd AUTO-ENDKEY LIKE btnTestButton.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    like: (identifier))
+  (button_definition
+    name: (identifier)
+    (auto_go)
+    (default)
+    bgcolor: (number_literal)
+    fgcolor: (number_literal)
+    dcolor: (number_literal)
+    pfcolor: (number_literal)
+    font: (number_literal)
+    context_help_id: (number_literal)
+    mouse_pointer: (string_literal)
+    label: (string_literal))
+  (button_definition
+    (access_modifier)
+    name: (identifier)
+    image: (image_phrase
+      file: (string_literal)
+      width: (number_literal)
+      height: (number_literal)
+      row: (number_literal)
+      column: (number_literal))
+    image_down: (image_phrase
+      file: (string_literal)
+      width: (number_literal)
+      height: (number_literal)
+      x: (number_literal)
+      y: (number_literal))
+    image_insensitive: (image_phrase
+      file: (string_literal))
+    width: (number_literal)
+    height: (number_literal)
+    (no_focus)
+    (flat_button)
+    (no_convert_3d_colors)
+    tooltip: (string_literal)
+    (drop_target))
+  (button_definition
+    name: (identifier)
+    (auto_endkey)
+    like: (identifier)))
+
+================================================================================
+BUTTON - AUTO-GO Only
+================================================================================
+
+DEFINE BUTTON btnAuto AUTO-GO.
+DEF BUTTON btnAuto2 AUTO-GO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (auto_go))
+  (button_definition
+    name: (identifier)
+    (auto_go)))
+
+================================================================================
+BUTTON - AUTO-ENDKEY Only
+================================================================================
+
+DEFINE BUTTON btnEndKey AUTO-ENDKEY.
+DEF BUTTON btnEK AUTO-ENDKEY.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (auto_endkey))
+  (button_definition
+    name: (identifier)
+    (auto_endkey)))
+
+================================================================================
+BUTTON - DEFAULT Only
+================================================================================
+
+DEFINE BUTTON btnDefault DEFAULT.
+DEF BUTTON btnDef DEFAULT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (default))
+  (button_definition
+    name: (identifier)
+    (default)))
+
+================================================================================
+BUTTON - LABEL Only
+================================================================================
+
+DEFINE BUTTON btnLabel LABEL "Submit".
+DEF BUTTON btnLbl LABEL btnLbl.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (identifier)))
+
+================================================================================
+BUTTON - SIZE Only
+================================================================================
+
+DEFINE BUTTON btnSize SIZE 10 BY 20.
+DEF BUTTON btnSz SIZE-CHARS 15 BY 25.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    width: (number_literal)
+    height: (number_literal))
+  (button_definition
+    name: (identifier)
+    width: (number_literal)
+    height: (number_literal)))
+
+================================================================================
+BUTTON - IMAGE Only
+================================================================================
+
+DEFINE BUTTON btnImg IMAGE FILE "up.png".
+DEF BUTTON btnImg2 IMAGE-UP FILE "up.png".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    image: (image_phrase
+      file: (string_literal)))
+  (button_definition
+    name: (identifier)
+    image_up: (image_phrase
+      file: (string_literal))))
+
+================================================================================
+BUTTON - IMAGE-DOWN Only
+================================================================================
+
+DEFINE BUTTON btnDown IMAGE-DOWN FILE "down.png".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    image_down: (image_phrase
+      file: (string_literal))))
+
+================================================================================
+BUTTON - IMAGE-INSENSITIVE Only
+================================================================================
+
+DEFINE BUTTON btnIns IMAGE-INSENSITIVE FILE "ins.png".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    image_insensitive: (image_phrase
+      file: (string_literal))))
+
+================================================================================
+BUTTON - NO-FOCUS Only
+================================================================================
+
+DEFINE BUTTON btnNoFocus NO-FOCUS.
+DEF BUTTON btnNF NO-FOCUS FLAT-BUTTON.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (no_focus))
+  (button_definition
+    name: (identifier)
+    (no_focus)
+    (flat_button)))
+
+================================================================================
+BUTTON - DROP-TARGET Only
+================================================================================
+
+DEFINE BUTTON btnDrop DROP-TARGET.
+DEF BUTTON btnDT DROP-TARGET.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (drop_target))
+  (button_definition
+    name: (identifier)
+    (drop_target)))
+
+================================================================================
+BUTTON - NO-CONVERT-3D-COLORS Only
+================================================================================
+
+DEFINE BUTTON btnNoConvert NO-CONVERT-3D-COLORS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (no_convert_3d_colors)))
+
+================================================================================
+BUTTON - TOOLTIP Only
+================================================================================
+
+DEFINE BUTTON btnTool TOOLTIP "Button tooltip".
+DEF BUTTON btnTT TOOLTIP text.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    tooltip: (string_literal))
+  (button_definition
+    name: (identifier)
+    tooltip: (identifier)))
+
+================================================================================
+BUTTON - PRIVATE Modifier
+================================================================================
+
+DEFINE PRIVATE BUTTON btnPriv LABEL "Private".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    (access_modifier)
+    name: (identifier)
+    label: (string_literal)))
+
+================================================================================
+BUTTON - All Color Options
+================================================================================
+
+DEFINE BUTTON btnColors BGCOLOR 1 FGCOLOR 2 DCOLOR 3 PFCOLOR 4.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    bgcolor: (number_literal)
+    fgcolor: (number_literal)
+    dcolor: (number_literal)
+    pfcolor: (number_literal)))
+
+================================================================================
+BUTTON - FONT Only
+================================================================================
+
+DEFINE BUTTON btnFont FONT 2.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    font: (number_literal)))
+
+================================================================================
+BUTTON - CONTEXT-HELP-ID Only
+================================================================================
+
+DEFINE BUTTON btnContext CONTEXT-HELP-ID 100.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    context_help_id: (number_literal)))
+
+================================================================================
+BUTTON - MOUSE-POINTER Only
+================================================================================
+
+DEFINE BUTTON btnPointer MOUSE-POINTER "hand".
+DEF BUTTON btnMP MOUSE-POINTER "default".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    mouse_pointer: (string_literal))
+  (button_definition
+    name: (identifier)
+    mouse_pointer: (string_literal)))
+
+================================================================================
+BUTTON - LIKE Only
+================================================================================
+
+DEFINE BUTTON btnLike2 LIKE otherBtn.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    like: (identifier)))
+
+================================================================================
+BUTTON - IMAGE with FROM X Y
+================================================================================
+
+DEFINE BUTTON btnImgXY IMAGE FILE "img.png" IMAGE-SIZE 50 BY 50 FROM X 10 Y 20.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    image: (image_phrase
+      file: (string_literal)
+      width: (number_literal)
+      height: (number_literal)
+      x: (number_literal)
+      y: (number_literal))))
+
+================================================================================
+BUTTON - IMAGE with FROM ROW COLUMN
+================================================================================
+
+DEFINE BUTTON btnImgRC IMAGE FILE "img.png" FROM ROW 5 COLUMN 10.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    image: (image_phrase
+      file: (string_literal)
+      row: (number_literal)
+      column: (number_literal))))
+
+================================================================================
+BUTTON - Minimal
+================================================================================
+
+DEFINE BUTTON b.
+def button btn.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier))
+  (button_definition
+    name: (identifier)))
+
+================================================================================
+BUTTON - Complete Combination
+================================================================================
+
+DEFINE BUTTON btnCompost
+  NO-CONVERT-3D-COLORS
+  AUTO-GO
+  DEFAULT
+  FONT 6
+  BGCOLOR 2
+  FGCOLOR 14
+  DCOLOR 7
+  PFCOLOR 1
+  CONTEXT-HELP-ID 4210
+  MOUSE-POINTER "cross"
+  LABEL "Turn heap"
+  IMAGE FILE "heap.ico" IMAGE-SIZE 24 BY 24
+  IMAGE-DOWN FILE "heap-turned.ico" IMAGE-SIZE 24 BY 24
+  SIZE-PIXELS 64 BY 28
+  NO-FOCUS
+  TOOLTIP "Record a compost turn"
+  DROP-TARGET.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (no_convert_3d_colors)
+    (auto_go)
+    (default)
+    font: (number_literal)
+    bgcolor: (number_literal)
+    fgcolor: (number_literal)
+    dcolor: (number_literal)
+    pfcolor: (number_literal)
+    context_help_id: (number_literal)
+    mouse_pointer: (string_literal)
+    label: (string_literal)
+    image: (image_phrase
+      file: (string_literal)
+      width: (number_literal)
+      height: (number_literal))
+    image_down: (image_phrase
+      file: (string_literal)
+      width: (number_literal)
+      height: (number_literal))
+    width: (number_literal)
+    height: (number_literal)
+    (no_focus)
+    tooltip: (string_literal)
+    (drop_target)))
+
+================================================================================
+BUTTON
+================================================================================
+
+DEFINE BUTTON btnSow LABEL "Sow".
+DEFINE BUTTON btnThin LABEL "Thin".
+DEFINE BUTTON btnBasket LABEL "Basket" DROP-TARGET.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal)
+    (drop_target)))
+
+================================================================================
+DEFINE BUTTON - BUTTONS keyword alias
+================================================================================
+
+DEFINE BUTTONS btn1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)))
+
+================================================================================
+BUTTON DEFINITION - AUTO-END-KEY spelling
+================================================================================
+
+DEFINE BUTTON Bretour AUTO-END-KEY LABEL "Retour" SIZE 5 BY 1.
+
+DEFINE BUTTON BtnCancel AUTO-END-KEY DEFAULT LABEL "Annuler".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    (auto_endkey)
+    label: (string_literal)
+    width: (number_literal)
+    height: (number_literal))
+  (button_definition
+    name: (identifier)
+    (auto_endkey)
+    (default)
+    label: (string_literal)))

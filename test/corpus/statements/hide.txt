@@ -1,0 +1,172 @@
+================================================================================
+HIDE statement
+================================================================================
+
+HIDE.
+HIDE FRAME fBed.
+HIDE MESSAGE.
+HIDE ALL.
+HIDE ALL NO-PAUSE.
+HIDE STREAM sLog.
+HIDE STREAM-HANDLE hLog FRAME fBed NO-PAUSE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (hide_statement)
+  (hide_statement
+    (widget_phrase
+      frame: (identifier)))
+  (hide_statement
+    (message))
+  (hide_statement
+    (all))
+  (hide_statement
+    (all)
+    (no_pause))
+  (hide_statement
+    stream: (identifier))
+  (hide_statement
+    stream: (identifier)
+    (widget_phrase
+      frame: (identifier))
+    (no_pause)))
+
+================================================================================
+HIDE
+================================================================================
+
+VIEW FRAME fAsk.
+DISPLAY "Sowing calendar" WITH FRAME cal ROW 2 COLUMN 48.
+DISPLAY "Harvest tally" WITH FRAME tally ROW 12 COLUMN 6 3 DOWN.
+MESSAGE "Which panel should close?".
+UPDATE "Panel: " panel VALIDATE(0 < panel AND panel < 5,
+  "Choose 1 to 4") AUTO-RETURN WITH FRAME fAsk.
+IF panel = 1 THEN HIDE FRAME cal.
+ELSE IF panel = 2 THEN HIDE FRAME tally.
+ELSE IF panel = 3 THEN HIDE ALL.
+ELSE IF panel = 4 THEN HIDE FRAME fAsk.
+
+HIDE MESSAGE.
+HIDE ALL NO-PAUSE IN WINDOW wShed.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (view_statement
+    (widget_phrase
+      frame: (identifier)))
+  (display_statement
+    (field
+      field: (string_literal))
+    (frame_phrase
+      frame: (identifier)
+      row: (number_literal)
+      column: (number_literal)))
+  (display_statement
+    (field
+      field: (string_literal))
+    (frame_phrase
+      frame: (identifier)
+      row: (number_literal)
+      column: (number_literal)
+      (down
+        value: (number_literal))))
+  (message_statement
+    (string_literal))
+  (update_statement
+    (field
+      constant: (string_literal))
+    (field
+      field: (identifier)
+      (format_phrase
+        condition: (binary_expression
+          (binary_expression
+            (number_literal)
+            (identifier))
+          (binary_expression
+            (identifier)
+            (number_literal)))
+        message: (string_literal)))
+    (frame_phrase
+      frame: (identifier)))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (number_literal))
+    then: (hide_statement
+      (widget_phrase
+        frame: (identifier)))
+    else: (if_statement
+      (binary_expression
+        (identifier)
+        (number_literal))
+      then: (hide_statement
+        (widget_phrase
+          frame: (identifier)))
+      else: (if_statement
+        (binary_expression
+          (identifier)
+          (number_literal))
+        then: (hide_statement
+          (all))
+        else: (if_statement
+          (binary_expression
+            (identifier)
+            (number_literal))
+          then: (hide_statement
+            (widget_phrase
+              frame: (identifier)))))))
+  (hide_statement
+    (message))
+  (hide_statement
+    (all)
+    (no_pause)
+    (in_window_phrase
+      window: (identifier))))
+
+================================================================================
+HIDE - several widgets
+================================================================================
+
+HIDE FRAME f1 FRAME f2.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (hide_statement
+    (widget_phrase
+      frame: (identifier))
+    (widget_phrase
+      frame: (identifier))))
+
+================================================================================
+HIDE - widget list qualified by a frame
+================================================================================
+
+HIDE select-1 select-2 IN FRAME f1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (hide_statement
+    (widget_phrase
+      handle: (identifier))
+    (widget_phrase
+      field: (identifier)
+      frame: (identifier))))
+
+================================================================================
+HIDE - a bare widget name IN WINDOW
+================================================================================
+
+HIDE c-win IN WINDOW w1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (hide_statement
+    (widget_phrase
+      handle: (identifier))
+    (in_window_phrase
+      window: (identifier))))

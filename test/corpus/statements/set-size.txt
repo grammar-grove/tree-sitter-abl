@@ -1,0 +1,88 @@
+================================================================================
+SET-SIZE
+================================================================================
+
+SET-SIZE(bufData) = 16.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (set_size_statement
+    buffer: (identifier)
+    size: (number_literal)))
+
+================================================================================
+SET-SIZE
+================================================================================
+
+DEFINE VARIABLE waypoint AS MEMPTR NO-UNDO.
+ASSIGN
+PUT-SHORT(waypoint, 5) = 57
+SET-SIZE(waypoint) = 10
+PUT-SHORT(waypoint, 1) = 4
+PUT-SHORT(waypoint, 9) = 900.
+SET-SIZE(waypoint) = 0.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (assign_statement
+    (assign_phrase
+      (assign_pair
+        left: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))
+            (argument
+              name: (number_literal))))
+        right: (number_literal))
+      (assign_pair
+        left: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))))
+        right: (number_literal))
+      (assign_pair
+        left: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))
+            (argument
+              name: (number_literal))))
+        right: (number_literal))
+      (assign_pair
+        left: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))
+            (argument
+              name: (number_literal))))
+        right: (number_literal))))
+  (set_size_statement
+    buffer: (identifier)
+    size: (number_literal)))
+
+================================================================================
+SET-SIZE - expression size
+================================================================================
+
+SET-SIZE(bufData) = LENGTH(cData).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (set_size_statement
+    buffer: (identifier)
+    size: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier))))))

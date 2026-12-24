@@ -1,0 +1,157 @@
+===============================================================================
+USING
+===============================================================================
+
+USING Progress.Lang.*.
+USING Hilltop.Garden.SeedLot.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (using_statement)
+  (using_statement))
+
+===============================================================================
+USING with multiple types
+===============================================================================
+
+USING Domains.Vacation.Vacation, Progress.Json.ObjectModel.JsonObject.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (using_statement))
+
+===============================================================================
+USING with different patterns
+===============================================================================
+
+USING Progress.Json.*.
+USING Progress.Json.ObjectModel.JsonObject.
+USING System.Drawing.Printing.*.
+USING Hilltop.Garden.*.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (using_statement)
+  (using_statement)
+  (using_statement)
+  (using_statement))
+
+===============================================================================
+USING and FROM options
+===============================================================================
+
+USING Harbour.Fleet.* FROM PROPATH.
+
+USING System.Net.Sockets.*.
+USING System.Collections.Generic.Stack<Label>.
+USING System.Collections.Concurrent.*.
+DEFINE VARIABLE oLabels AS CLASS Stack<Label> NO-UNDO.
+DEFINE VARIABLE oCounts AS CLASS SortedSet<INTEGER> NO-UNDO.
+
+USING Charts.Sea.*.
+DEFINE VARIABLE oChart AS CLASS Sounding.
+oChart = NEW Sounding().
+
+USING System.Media.* FROM ASSEMBLY.
+DEFINE VARIABLE oHorn AS CLASS SoundPlayer.
+DEFINE VARIABLE oRows AS CLASS ListView+ListViewItemCollection.
+
+USING Harbour.Fleet.Vessel.
+DEFINE VARIABLE oTug AS CLASS Vessel.
+DEFINE VARIABLE oBarge AS CLASS Harbour.Fleet.Vessel.
+
+USING Harbour.Fleet.*.
+DEFINE VARIABLE oTug AS CLASS Vessel.
+DEFINE VARIABLE oBarge AS CLASS Harbour.Fleet.Vessel.
+
+-------------------------------------------------------------------------------
+
+(source_code
+  (using_statement
+    (from_clause))
+  (using_statement)
+  (using_statement)
+  (using_statement)
+  (variable_definition
+    name: (identifier)
+    type: (generic_type
+      (identifier)
+      (identifier))
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (generic_type
+      (identifier)
+      (identifier))
+    (no_undo))
+  (using_statement)
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (new_expression
+      type: (identifier)
+      (arguments)))
+  (using_statement
+    (from_clause))
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (nested_type_name
+      left: (identifier)
+      right: (identifier)))
+  (using_statement)
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier)))
+  (using_statement)
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))))
+
+================================================================================
+USING - generic with several type arguments
+================================================================================
+
+USING "System.Collections.Generic.Dictionary<LOGICAL, CHARACTER>":U FROM ASSEMBLY.
+
+DEFINE VARIABLE v AS System.Collections.Generic.Dictionary<CHARACTER, System.Object> NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (using_statement
+    (string_literal)
+    (from_clause))
+  (variable_definition
+    name: (identifier)
+    type: (generic_type
+      (qualified_name
+        left: (identifier)
+        right: (identifier)
+        right: (identifier)
+        right: (identifier))
+      (identifier)
+      (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (no_undo)))

@@ -1,0 +1,94 @@
+================================================================================
+OS-RENAME statement
+================================================================================
+
+OS-RENAME "old.txt" "new.txt".
+OS-RENAME cOld cNew.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_rename_statement
+    source: (string_literal)
+    target: (string_literal))
+  (os_rename_statement
+    source: (identifier)
+    target: (identifier)))
+
+================================================================================
+OS-RENAME - VALUE
+================================================================================
+
+FUNCTION publishDraft RETURNS LOGICAL ():
+  SYSTEM-DIALOG GET-FILE draft TITLE "Draft timetable to publish" MUST-EXIST USE-FILENAME UPDATE sure.
+  IF sure THEN DO:
+    OS-RENAME VALUE(draft) VALUE(final-name).
+  END.
+  RETURN sure.
+END FUNCTION.
+OS-RENAME "am.lst" VALUE("morning.lst").
+OS-RENAME VALUE("pm.lst") "evening.lst".
+DEFINE VARIABLE draft AS CHARACTER NO-UNDO.
+DEFINE VARIABLE sure AS LOGICAL NO-UNDO.
+DEFINE VARIABLE final-name AS CHARACTER NO-UNDO VIEW-AS FILL-IN FORMAT "x(28)".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (function_definition
+    name: (identifier)
+    type: (identifier)
+    (parameters)
+    (system_dialog_get_file_statement
+      variable: (identifier)
+      title: (string_literal)
+      (must_exist)
+      (use_filename)
+      (update_phrase
+        update: (identifier)))
+    (if_statement
+      (identifier)
+      then: (do_statement
+        (body
+          (os_rename_statement
+            source: (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (identifier))))
+            target: (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (identifier))))))))
+    (return_statement
+      value: (identifier)))
+  (os_rename_statement
+    source: (string_literal)
+    target: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)))))
+  (os_rename_statement
+    source: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    target: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (view_as_phrase)
+    (format_phrase
+      format: (string_literal))))

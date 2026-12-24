@@ -1,0 +1,121 @@
+===============================================================================
+PROMSGS statement
+===============================================================================
+
+PROMSGS = "C:/msgfile.dat".
+PROMSGS = cMsgFile.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (promsgs_statement
+    value: (string_literal))
+  (promsgs_statement
+    value: (identifier)))
+
+===============================================================================
+PROMSGS statement with different expression types
+===============================================================================
+
+PROMSGS = "promsgs".
+PROMSGS = cMsgBuffer.
+PROMSGS = cPath + "/" + cFile.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (promsgs_statement
+    value: (string_literal))
+  (promsgs_statement
+    value: (identifier))
+  (promsgs_statement
+    value: (binary_expression
+      (binary_expression
+        (identifier)
+        (string_literal))
+      (identifier))))
+
+===============================================================================
+PROMSGS
+===============================================================================
+
+DEFINE VARIABLE locale-pick AS CHARACTER NO-UNDO FORMAT "x(10)" LABEL "Locale".
+SET locale-pick HELP "Language for gate staff.".
+msg-base = "prolang/promsgs." + LC(SUBSTRING(locale-pick, 1, 3)).
+IF SEARCH(msg-base) = ? THEN DO:
+UNDO, RETRY.
+MESSAGE "Missing catalogue" msg-base.
+END.
+ELSE DO:
+PROMSGS = msg-base.
+MESSAGE "Using" PROMSGS.
+END.
+IF locale-pick = "" THEN msg-base = "promsgs".
+ELSE msg-base = locale-pick.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal))
+    label: (string_literal))
+  (set_statement
+    (field
+      field: (identifier)
+      (format_phrase
+        help: (string_literal))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (string_literal)
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (identifier))
+                (argument
+                  name: (number_literal))
+                (argument
+                  name: (number_literal)))))))))
+  (if_statement
+    (binary_expression
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))
+      (null_literal))
+    then: (do_statement
+      (body
+        (undo_statement)
+        (message_statement
+          (string_literal)
+          (identifier))))
+    else: (do_statement
+      (body
+        (promsgs_statement
+          value: (identifier))
+        (message_statement
+          (string_literal)
+          (identifier)))))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (string_literal))
+    then: (assignment_statement
+      left: (identifier)
+      operator: (assignment_operator)
+      right: (string_literal))
+    else: (assignment_statement
+      left: (identifier)
+      operator: (assignment_operator)
+      right: (identifier))))

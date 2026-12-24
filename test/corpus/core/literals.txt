@@ -1,0 +1,58 @@
+================================================================================
+CONSTANT
+================================================================================
+
+{&VAR1}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (constant
+    (identifier))
+  (empty_statement))
+
+================================================================================
+BOOLEAN LITERAL
+================================================================================
+
+TRUE.
+FALSE.
+YES.
+NO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (expression_statement
+    (boolean_literal))
+  (expression_statement
+    (boolean_literal))
+  (expression_statement
+    (boolean_literal))
+  (expression_statement
+    (boolean_literal)))
+
+================================================================================
+IDENTIFIER - exclamation mark inside a name
+================================================================================
+
+RUN !SelCrit(hSC, 1, "P:").
+
+n!FIN = 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (string_literal))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (number_literal)))

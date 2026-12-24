@@ -1,0 +1,85 @@
+================================================================================
+DISCONNECT statement
+================================================================================
+
+DISCONNECT nursery.
+DISCONNECT nursery NO-ERROR.
+DISCONNECT VALUE(cWeatherDb).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (disconnect_statement
+    database: (identifier))
+  (disconnect_statement
+    database: (identifier)
+    (no_error))
+  (disconnect_statement
+    database: (identifier)))
+
+================================================================================
+DISCONNECT - VALUE with NO-ERROR
+================================================================================
+
+DISCONNECT VALUE(cDb) NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (disconnect_statement
+    database: (identifier)
+    (no_error)))
+
+================================================================================
+DISCONNECT
+================================================================================
+
+DISCONNECT weather.
+DISCONNECT VALUE("weather") NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (disconnect_statement
+    database: (identifier))
+  (disconnect_statement
+    database: (string_literal)
+    (no_error)))
+
+================================================================================
+DISCONNECT - a quoted logical name
+================================================================================
+
+IF CONNECTED ("c") THEN DISCONNECT "c".
+DISCONNECT mydb NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (if_statement
+    (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    then: (disconnect_statement
+      database: (string_literal)))
+  (disconnect_statement
+    database: (identifier)
+    (no_error)))
+
+================================================================================
+DISCONNECT - abbreviated keyword
+================================================================================
+
+DISCON mydb.
+DISCONN mydb NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (disconnect_statement
+    database: (identifier))
+  (disconnect_statement
+    database: (identifier)
+    (no_error)))

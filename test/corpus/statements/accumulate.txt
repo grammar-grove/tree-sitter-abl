@@ -1,0 +1,110 @@
+================================================================================
+ACCUMULATE
+================================================================================
+
+FOR EACH Sailing BREAK BY Sailing.Route BY Sailing.Deck:
+  ACCUMULATE Sailing.Fare * Sailing.Seats (SUB-COUNT SUB-TOTAL SUB-AVERAGE).
+  ACCUMULATE Sailing.Cars (MAXIMUM BY Sailing.Deck).
+  ACCUMULATE Sailing.Fare (TOTAL BY Sailing.Route BY Sailing.Deck)
+             Sailing.Vans (AVERAGE COUNT MAXIMUM).
+END.
+
+FOR EACH Ticket NO-LOCK:
+  DISPLAY Ticket.Kind (MINIMUM MAXIMUM COUNT TOTAL AVERAGE) Ticket.Price.
+  ACCUMULATE Ticket.Price (TOTAL) Ticket.Kind (COUNT).
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (break_by
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body
+      (accumulate_statement
+        (accumulate
+          target: (binary_expression
+            (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (qualified_name
+              left: (identifier)
+              right: (identifier)))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)
+            operation: (aggregate_operation))))
+      (accumulate_statement
+        (accumulate
+          target: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            (by_phrase
+              group: (qualified_name
+                left: (identifier)
+                right: (identifier))))))
+      (accumulate_statement
+        (accumulate
+          target: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            (by_phrase
+              group: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (by_phrase
+              group: (qualified_name
+                left: (identifier)
+                right: (identifier)))))
+        (accumulate
+          target: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)
+            operation: (aggregate_operation))))))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (body
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)
+            operation: (aggregate_operation)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))))
+      (accumulate_statement
+        (accumulate
+          target: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)))
+        (accumulate
+          target: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (aggregate_phrase
+            operation: (aggregate_operation)))))))

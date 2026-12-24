@@ -1,0 +1,209 @@
+================================================================================
+UNIX statement
+================================================================================
+
+UNIX.
+UNIX SILENT.
+UNIX VALUE("ls -la").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unix_statement)
+  (unix_statement
+    (silent))
+  (unix_statement
+    command: (string_literal)))
+
+================================================================================
+UNIX
+================================================================================
+
+UNIX VALUE("rm spool/horn.").
+
+DEFINE VARIABLE task-name AS CHARACTER NO-UNDO FORMAT "x(20)".
+REPEAT:
+SET task-name LABEL "Utility" WITH ROW 6 CENTERED FRAME fRunIt.
+DISPLAY "l lists the spool" WITH ROW 2 CENTERED FRAME fHint.
+IF task-name = "l" THEN
+IF OPSYS = "WIN32" then DOS type.
+ELSE IF OPSYS = "UNIX" THEN UNIX cat.
+ELSE display "No listing under" OPSYS.
+ELSE DO:
+HIDE FRAME fHint.
+RUN VALUE(task-name).
+HIDE FRAME fRunIt.
+END.
+END.
+
+IF OPSYS = "WIN32" THEN DOS tree.
+ELSE IF OPSYS = "UNIX" THEN UNIX uptime.
+ELSE DISPLAY "Unrecognised system" OPSYS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unix_statement
+    command: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (repeat_statement
+    (body
+      (set_statement
+        (field
+          field: (identifier)
+          (format_phrase
+            label: (string_literal)))
+        (frame_phrase
+          row: (number_literal)
+          (centered)
+          frame: (identifier)))
+      (display_statement
+        (field
+          field: (string_literal))
+        (frame_phrase
+          row: (number_literal)
+          (centered)
+          frame: (identifier)))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (string_literal))
+        then: (if_statement
+          (binary_expression
+            (identifier)
+            (string_literal))
+          then: (dos_statement
+            command_token: (identifier))
+          else: (if_statement
+            (binary_expression
+              (identifier)
+              (string_literal))
+            then: (unix_statement
+              command_token: (identifier))
+            else: (display_statement
+              (field
+                field: (string_literal))
+              (field
+                field: (identifier)))))
+        else: (do_statement
+          (body
+            (hide_statement
+              (widget_phrase
+                frame: (identifier)))
+            (run_statement
+              procedure: (value_expression
+                value: (identifier)))
+            (hide_statement
+              (widget_phrase
+                frame: (identifier))))))))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (string_literal))
+    then: (dos_statement
+      command_token: (identifier))
+    else: (if_statement
+      (binary_expression
+        (identifier)
+        (string_literal))
+      then: (unix_statement
+        command_token: (identifier))
+      else: (display_statement
+        (field
+          field: (string_literal))
+        (field
+          field: (identifier))))))
+
+================================================================================
+UNIX SILENT with shell flags and output redirect
+================================================================================
+
+UNIX SILENT unix2dos -q VALUE(cFile).
+UNIX SILENT VALUE(SEARCH("quoter")) data > out.q.
+UNIX SILENT sort -k 2 data 2> err.log.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unix_statement
+    (silent)
+    command_token: (identifier)
+    command_token: (shell_token)
+    command: (identifier))
+  (unix_statement
+    (silent)
+    command: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    command_token: (identifier)
+    command_token: (shell_token)
+    command_token: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (unix_statement
+    (silent)
+    command_token: (identifier)
+    command_token: (shell_token)
+    command_token: (number_literal)
+    command_token: (identifier)
+    command_token: (shell_token)
+    command_token: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+UNIX with absolute paths and comma separator
+================================================================================
+
+UNIX SILENT rm /tmp/app/report.p.
+UNIX VALUE(SEARCH("quoter")) -d , /tmp/app/DATA.DAT > out.q.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unix_statement
+    (silent)
+    command_token: (identifier)
+    command_token: (opsys_file))
+  (unix_statement
+    command: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    command_token: (shell_token)
+    command_token: (shell_token)
+    command_token: (opsys_file)
+    command_token: (shell_token)
+    command_token: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+UNIX with relative parent path
+================================================================================
+
+UNIX SILENT VALUE(SEARCH("quoter")) ../data/input.txt > out.q.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (unix_statement
+    (silent)
+    command: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    command_token: (opsys_file)
+    command_token: (shell_token)
+    command_token: (qualified_name
+      left: (identifier)
+      right: (identifier))))

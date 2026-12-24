@@ -1,0 +1,30 @@
+================================================================================
+FOR - Left-recursive records preserve selectors and sort boundaries
+================================================================================
+
+FOR EACH Grower, FIRST Harvest, LAST Seed BY Grower.Name: END.
+FOR EACH Grower BY Grower.Name: END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body)))

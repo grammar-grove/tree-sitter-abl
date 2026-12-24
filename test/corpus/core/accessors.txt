@@ -1,0 +1,507 @@
+================================================================================
+ACCESSORS
+================================================================================
+
+table.field.
+Type::Member.
+obj?:prop.
+obj:method(1, 2).
+Func().
+some_object:root.
+some_object :root.
+some_object:chained_property:chained_another:method().
+oObject:Length -= String(pcMessage):Size.
+new MyClass():Size.
+SESSION:NUMERIC-FORMAT = 'EUROPEAN'.
+THIS-PROCEDURE:PRIVATE-DATA.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (expression_statement
+    (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (scoped_name
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (object_access
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (number_literal))
+        (argument
+          name: (number_literal)))))
+  (expression_statement
+    (function_call
+      function: (identifier)
+      (arguments)))
+  (expression_statement
+    (object_access
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (object_access
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier)
+        right: (identifier)
+        right: (identifier))
+      (arguments)))
+  (assignment_statement
+    left: (object_access
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (object_access
+      left: (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))
+      right: (identifier)))
+  (expression_statement
+    (object_access
+      left: (new_expression
+        type: (identifier)
+        (arguments))
+      right: (identifier)))
+  (assignment_statement
+    left: (object_access
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (string_literal))
+  (expression_statement
+    (object_access
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+ACCESSORS - assignment variants
+================================================================================
+
+hUS::SessionStatus = "Active".
+zmd_key1:label = getTermLabel("X",15).
+HTT = TEMP-TABLE ttPH:HANDLE.
+HB = BUFFER bCust:HANDLE.
+HS = STREAM s:HANDLE.
+interface = zmd_wkfl.zmd_chr02.
+object :property = 5.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (scoped_name
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (string_literal))
+  (assignment_statement
+    left: (object_access
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))
+        (argument
+          name: (number_literal)))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      handle: (identifier)
+      name: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      handle: (identifier)
+      name: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      handle: (identifier)
+      name: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (object_access
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (number_literal)))
+
+================================================================================
+ACCESSORS - COM method with omitted arguments
+================================================================================
+
+chImglist:ImageList:listImages:ADD(1,,bufcomh[1]).
+
+arbo:nodes:ADD(,,"A" + numof, 1).
+
+doc = cc:Documents:Open(Pdoc,,,).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (expression_statement
+    (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier)
+        right: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (number_literal))
+        (argument
+          name: (array_access
+            array: (identifier)
+            index: (number_literal))))))
+  (expression_statement
+    (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (binary_expression
+            (string_literal)
+            (identifier)))
+        (argument
+          name: (number_literal)))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (identifier))))))
+
+================================================================================
+ACCESSORS - widget qualifier named by a macro
+================================================================================
+
+SELF:BGCOLOR = brlib:BGCOLOR IN FRAME {&FRAME-NAME}.
+
+x = mm1:SCREEN-VALUE IN FRAME {&FRAME-NAME}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (object_access
+      left: (identifier)
+      right: (identifier))
+    operator: (assignment_operator)
+    right: (widget_qualified_name
+      target: (object_access
+        left: (identifier)
+        right: (identifier))
+      widget: (preprocessor_name
+        (identifier))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (widget_qualified_name
+      target: (object_access
+        left: (identifier)
+        right: (identifier))
+      widget: (preprocessor_name
+        (identifier)))))
+
+================================================================================
+A buffer method called inside an argument list
+================================================================================
+
+val = STRING(BUFFER bufParam:BUFFER-FIELD("x")).
+RUN buildBuffer (BUFFER ttOpt:HANDLE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments
+              (argument
+                name: (string_literal))))))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (object_access
+          left: (identifier)
+          right: (identifier))))))
+
+================================================================================
+A scoped member reached off a subscript or an attribute chain
+================================================================================
+
+x = a::c.
+x = a::b::c.
+x = pEntity:hBuf::ledger.
+x = pHandles[1]::growernum.
+FOR EACH v WHERE v.a = pH[1]::a NO-LOCK: END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (scoped_name
+      left: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (scoped_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      left: (identifier)
+      right: (identifier)
+      member: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      left: (array_access
+        array: (identifier)
+        index: (number_literal))
+      member: (identifier)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (object_access
+          left: (array_access
+            array: (identifier)
+            index: (number_literal))
+          member: (identifier)))
+      (no_lock))
+    (body)))
+
+================================================================================
+A data source named by its keyword
+================================================================================
+
+BUFFER b:ATTACH-DATA-SOURCE (DATA-SOURCE src:HANDLE, ?, ?).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (expression_statement
+    (function_call
+      function: (object_access
+        handle: (identifier)
+        name: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (object_access
+            handle: (identifier)
+            name: (identifier)
+            right: (identifier)))
+        (argument
+          name: (null_literal))
+        (argument
+          name: (null_literal))))))
+
+================================================================================
+A buffer reference as an operand inside an argument list
+================================================================================
+
+x = STRING(BUFFER b:NAME + "y").
+x = STRING(BUFFER b:HANDLE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (binary_expression
+            (object_access
+              left: (identifier)
+              right: (identifier))
+            (string_literal))))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (object_access
+            left: (identifier)
+            right: (identifier)))))))
+
+================================================================================
+An IN handle that is more than a bare name
+================================================================================
+
+x = DYNAMIC-FUNCTION("f" IN h:PARENT).
+x = DYNAMIC-FUNCTION("f" IN pH[1]).
+x = DYNAMIC-FUNCTION(pNom IN h).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)
+          in_handle: (object_access
+            left: (identifier)
+            right: (identifier))))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)
+          in_handle: (array_access
+            array: (identifier)
+            index: (number_literal))))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier)
+          in_handle: (identifier))))))
+
+================================================================================
+An IN handle that is a system handle
+================================================================================
+
+x = DYNAMIC-FUNCTION("f" IN THIS-PROCEDURE).
+x = DYNAMIC-FUNCTION("f" IN SESSION).
+x = DYNAMIC-FUNCTION("f" IN h).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)
+          in_handle: (identifier)))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)
+          in_handle: (identifier)))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal)
+          in_handle: (identifier))))))
+
+================================================================================
+BUFFER and TABLE-HANDLE as plain identifiers (not reserved words)
+================================================================================
+
+x = Buffer.
+y = Buffer:SomeProp.
+z = Table-Handle.
+IF VALID-OBJECT(Buffer) THEN x = 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (identifier))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      left: (identifier)
+      right: (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (identifier))
+  (if_statement
+    (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier))))
+    then: (assignment_statement
+      left: (identifier)
+      operator: (assignment_operator)
+      right: (number_literal))))

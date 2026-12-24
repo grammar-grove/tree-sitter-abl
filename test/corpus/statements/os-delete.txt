@@ -1,0 +1,88 @@
+================================================================================
+OS-DELETE
+================================================================================
+
+OS-DELETE VALUE(filePath).
+OS-DELETE tmpFile tmpDir RECURSIVE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_delete_statement
+    value: (identifier))
+  (os_delete_statement
+    (identifier)
+    (identifier)
+    (recursive)))
+
+================================================================================
+OS-DELETE and RECURSIVE
+================================================================================
+
+PROCEDURE purgeNotice:
+  SYSTEM-DIALOG GET-FILE doomed TITLE "Expired notice to remove" MUST-EXIST USE-FILENAME UPDATE go-ahead.
+  IF NOT go-ahead THEN RETURN.
+  ELSE OS-DELETE VALUE(doomed).
+END PROCEDURE.
+OS-DELETE VALUE("oldcharts") RECURSIVE.
+DEFINE VARIABLE doomed AS CHARACTER NO-UNDO.
+DEFINE VARIABLE go-ahead AS LOGICAL NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (system_dialog_get_file_statement
+        variable: (identifier)
+        title: (string_literal)
+        (must_exist)
+        (use_filename)
+        (update_phrase
+          update: (identifier)))
+      (if_statement
+        (unary_expression
+          (identifier))
+        then: (return_statement)
+        else: (os_delete_statement
+          value: (identifier)))))
+  (os_delete_statement
+    value: (string_literal)
+    (recursive))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)))
+
+================================================================================
+OS-DELETE - multiple targets with RECURSIVE
+================================================================================
+
+OS-DELETE VALUE(cPath) "tmp" RECURSIVE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_delete_statement
+    value: (identifier)
+    (string_literal)
+    (recursive)))
+
+================================================================================
+OS-DELETE - VALUE with an expression
+================================================================================
+
+OS-DELETE VALUE(cPath + "x").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_delete_statement
+    value: (binary_expression
+      (identifier)
+      (string_literal))))

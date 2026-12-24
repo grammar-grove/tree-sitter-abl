@@ -1,0 +1,85 @@
+===============================================================================
+PAGE statement
+===============================================================================
+
+PAGE.
+PAGE STREAM sOut.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (page_statement)
+  (page_statement
+    stream: (identifier)))
+
+===============================================================================
+PAGE statement with STREAM-HANDLE
+===============================================================================
+
+PAGE STREAM-HANDLE hStream.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (page_statement
+    stream: (identifier)))
+
+===============================================================================
+PAGE
+===============================================================================
+
+OUTPUT TO PRINTER.
+DEFINE VARIABLE shown-route AS CHARACTER NO-UNDO.
+FOR EACH Sailing NO-LOCK BY Sailing.Route:
+IF Sailing.Route <> shown-route THEN DO:
+IF shown-route > "" THEN PAGE.
+shown-route = Sailing.Route.
+END.
+DISPLAY Sailing.Departs Sailing.Seats.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (output_statement)
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body
+      (if_statement
+        (binary_expression
+          (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (identifier))
+        then: (do_statement
+          (body
+            (if_statement
+              (binary_expression
+                (identifier)
+                (string_literal))
+              then: (page_statement))
+            (assignment_statement
+              left: (identifier)
+              operator: (assignment_operator)
+              right: (qualified_name
+                left: (identifier)
+                right: (identifier))))))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))))))

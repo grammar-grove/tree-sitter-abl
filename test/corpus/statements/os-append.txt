@@ -1,0 +1,84 @@
+================================================================================
+OS-APPEND statement
+================================================================================
+
+OS-APPEND "source.txt" "target.txt".
+OS-APPEND cSource cTarget.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_append_statement
+    source: (string_literal)
+    target: (string_literal))
+  (os_append_statement
+    source: (identifier)
+    target: (identifier)))
+
+================================================================================
+OS-APPEND
+================================================================================
+
+DEFINE VARIABLE confirmed AS LOGICAL NO-UNDO INITIAL TRUE.
+Binding:
+DO WHILE confirmed ON ENDKEY UNDO, LEAVE:
+  SYSTEM-DIALOG GET-FILE page-file TITLE "Log page to bind" MUST-EXIST USE-FILENAME UPDATE confirmed.
+  OS-APPEND VALUE(page-file) VALUE(binder).
+  IF NOT confirmed THEN LEAVE Binding.
+END.
+UPDATE binder WITH FRAME fBind.
+DEFINE VARIABLE page-file AS CHARACTER NO-UNDO.
+DEFINE VARIABLE binder AS CHARACTER NO-UNDO VIEW-AS FILL-IN FORMAT "x(28)".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (boolean_literal))
+  (do_statement
+    label: (identifier)
+    condition: (identifier)
+    (on_endkey_phrase)
+    (body
+      (system_dialog_get_file_statement
+        variable: (identifier)
+        title: (string_literal)
+        (must_exist)
+        (use_filename)
+        (update_phrase
+          update: (identifier)))
+      (os_append_statement
+        source: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))))
+        target: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier)))))
+      (if_statement
+        (unary_expression
+          (identifier))
+        then: (leave_statement
+          label: (identifier)))))
+  (update_statement
+    (field
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (view_as_phrase)
+    (format_phrase
+      format: (string_literal))))

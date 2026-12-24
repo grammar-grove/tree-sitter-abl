@@ -1,0 +1,114 @@
+================================================================================
+PROPATH
+================================================================================
+
+PROPATH = "/app/src".
+PROPATH += "/app/lib".
+PROPATH = cPath + "," + cOtherPath.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (propath_statement
+    value: (string_literal))
+  (propath_statement
+    value: (string_literal))
+  (propath_statement
+    value: (binary_expression
+      (binary_expression
+        (identifier)
+        (string_literal))
+      (identifier))))
+
+================================================================================
+PROPATH
+================================================================================
+
+PROPATH += ",/opt/quay,/opt/tide".
+PROPATH = ENTRY(1,PROPATH) + ",/opt/harbour,/opt/harbour/gui".
+DISPLAY PROPATH.
+
+DEFINE VARIABLE menu AS CHARACTER NO-UNDO EXTENT 2 FORMAT "X(12)"
+INITIAL ["Board","Alight"].
+DEFINE VARIABLE targets AS CHARACTER NO-UNDO EXTENT 2 FORMAT "X(9)"
+INITIAL ["board.p","alight.p"].
+DEFINE VARIABLE roots AS CHARACTER NO-UNDO EXTENT 2
+INITIAL ["quay/in",","] .
+REPEAT:
+  DISPLAY menu WITH TITLE "Gangway" 1 COLUMN 1 DOWN NO-LABELS ROW 3.
+  CHOOSE FIELD menu AUTO-RETURN.
+  PROPATH = roots[FRAME-INDEX].
+  HIDE.
+  RUN VALUE(targets[FRAME-INDEX]).
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (propath_statement
+    value: (string_literal))
+  (propath_statement
+    value: (binary_expression
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (number_literal))
+          (argument
+            name: (identifier))))
+      (string_literal)))
+  (display_statement
+    record: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (extent_phrase
+      size: (number_literal))
+    (format_phrase
+      format: (string_literal))
+    initial: (string_literal)
+    initial: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (extent_phrase
+      size: (number_literal))
+    (format_phrase
+      format: (string_literal))
+    initial: (string_literal)
+    initial: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (extent_phrase
+      size: (number_literal))
+    initial: (string_literal)
+    initial: (string_literal))
+  (repeat_statement
+    (body
+      (display_statement
+        (field
+          field: (identifier))
+        (frame_phrase
+          title: (string_literal)
+          column: (number_literal)
+          (down
+            value: (number_literal))
+          (no_labels)
+          row: (number_literal)))
+      (choose_statement
+        field: (identifier)
+        (auto_return))
+      (propath_statement
+        value: (array_access
+          array: (identifier)
+          index: (identifier)))
+      (hide_statement)
+      (run_statement
+        procedure: (value_expression
+          value: (array_access
+            array: (identifier)
+            index: (identifier)))))))

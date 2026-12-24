@@ -1,0 +1,376 @@
+================================================================================
+FIND basic
+================================================================================
+
+FIND Grower.
+FIND Grower NO-LOCK.
+FIND Grower EXCLUSIVE-LOCK.
+FIND Grower SHARE-LOCK.
+FIND Grower EXCLUSIVE.
+FIND Grower SHARE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    table: (identifier))
+  (find_statement
+    table: (identifier)
+    (no_lock))
+  (find_statement
+    table: (identifier)
+    (exclusive_lock))
+  (find_statement
+    table: (identifier)
+    (share_lock))
+  (find_statement
+    table: (identifier)
+    (exclusive))
+  (find_statement
+    table: (identifier)
+    (share)))
+
+================================================================================
+FIND with WHERE clause
+================================================================================
+
+FIND grower WHERE grower.id = 2 NO-LOCK.
+FIND Grower WHERE Grower.Name = "John" AND Grower.Stock > 0.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))
+    (no_lock))
+  (find_statement
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (binary_expression
+          (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (string_literal))
+        (binary_expression
+          (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (number_literal))))))
+
+================================================================================
+FIND FIRST/LAST
+================================================================================
+
+FIND FIRST SeedLot NO-LOCK.
+FIND LAST Delivery NO-LOCK.
+FIND FIRST PlotTenant WHERE PlotTenant.Code = cPlotCode NO-LOCK NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (first)
+    table: (identifier)
+    (no_lock))
+  (find_statement
+    (last)
+    table: (identifier)
+    (no_lock))
+  (find_statement
+    (first)
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (identifier)))
+    (no_lock)
+    (no_error)))
+
+================================================================================
+FIND CURRENT
+================================================================================
+
+FIND CURRENT Delivery NO-ERROR.
+FIND CURRENT SeedLot EXCLUSIVE-LOCK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (current)
+    table: (identifier)
+    (no_error))
+  (find_statement
+    (current)
+    table: (identifier)
+    (exclusive_lock)))
+
+================================================================================
+FIND with OF clause
+================================================================================
+
+FIND Contact OF Address EXCLUSIVE-LOCK NO-ERROR NO-WAIT.
+FIND Harvest OF Grower NO-LOCK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    table: (identifier)
+    (of_phrase
+      record: (identifier))
+    (exclusive_lock)
+    (no_error)
+    (no_wait))
+  (find_statement
+    table: (identifier)
+    (of_phrase
+      record: (identifier))
+    (no_lock)))
+
+================================================================================
+FIND with USE-INDEX
+================================================================================
+
+FIND FIRST det WHERE det.id = 1 USE-INDEX idx_id NO-LOCK NO-ERROR.
+FIND Grower USE-INDEX GrowerNum.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (first)
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))
+    index: (identifier)
+    (no_lock)
+    (no_error))
+  (find_statement
+    table: (identifier)
+    index: (identifier)))
+
+================================================================================
+FIND with NO-PREFETCH
+================================================================================
+
+FIND FIRST Grower NO-LOCK NO-PREFETCH.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (first)
+    table: (identifier)
+    (no_lock)
+    (no_prefetch)))
+
+================================================================================
+FIND with USING clause
+================================================================================
+
+FIND SeedLot USING SeedLot.LotNum NO-ERROR.
+FIND Delivery USING Delivery.DeliveryNum EXCLUSIVE-LOCK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    table: (identifier)
+    values: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (no_error))
+  (find_statement
+    table: (identifier)
+    values: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (exclusive_lock)))
+
+================================================================================
+FIND with qualified table name
+================================================================================
+
+FIND nursery.Grower NO-LOCK.
+FIND db.tablename WHERE tablename.field = 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (no_lock))
+  (find_statement
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))))
+
+================================================================================
+FIND with multiple options combined
+================================================================================
+
+FIND FIRST Grower WHERE Grower.Stock > 1000 USE-INDEX Stock NO-LOCK NO-ERROR NO-WAIT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (first)
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))
+    index: (identifier)
+    (no_lock)
+    (no_error)
+    (no_wait)))
+
+================================================================================
+FIND
+================================================================================
+
+DEFINE VARIABLE wantRoute LIKE Sailing.Route NO-UNDO.
+REPEAT:
+  SET wantRoute.
+  FIND FIRST Sailing WHERE Sailing.Route >= wantRoute.
+  DISPLAY Sailing.Departs.
+  FIND NEXT Sailing USE-INDEX route.
+END.
+
+FIND Vessel 7.
+
+REPEAT:
+  PROMPT-FOR Vessel.Callsign.
+  FIND Vessel USING Vessel.Callsign.
+  REPEAT:
+    FIND NEXT Sailing OF Vessel.
+    FIND Berth OF Sailing.
+    FIND Crew WHERE Crew.Watch = Sailing.Watch.
+    DISPLAY Crew.Surname Sailing.Seats (TOTAL).
+  END.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (no_undo))
+  (repeat_statement
+    (body
+      (set_statement
+        (field
+          field: (identifier)))
+      (find_statement
+        (first)
+        table: (identifier)
+        (where_phrase
+          where: (binary_expression
+            (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (identifier))))
+      (display_statement
+        record: (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (find_statement
+        (next)
+        table: (identifier)
+        index: (identifier))))
+  (find_statement
+    table: (identifier)
+    constant: (number_literal))
+  (repeat_statement
+    (body
+      (prompt_for_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))))
+      (find_statement
+        table: (identifier)
+        values: (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (repeat_statement
+        (body
+          (find_statement
+            (next)
+            table: (identifier)
+            (of_phrase
+              record: (identifier)))
+          (find_statement
+            table: (identifier)
+            (of_phrase
+              record: (identifier)))
+          (find_statement
+            table: (identifier)
+            (where_phrase
+              where: (binary_expression
+                (qualified_name
+                  left: (identifier)
+                  right: (identifier))
+                (qualified_name
+                  left: (identifier)
+                  right: (identifier)))))
+          (display_statement
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier))
+              (aggregate_phrase
+                operation: (aggregate_operation)))))))))
+
+================================================================================
+FIND - a table named INTERFACE
+================================================================================
+
+FIND FIRST interface WHERE interface.ndos = 0 NO-LOCK NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (find_statement
+    (first)
+    table: (identifier)
+    (where_phrase
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))
+    (no_lock)
+    (no_error)))

@@ -1,0 +1,80 @@
+================================================================================
+CONNECT statement
+================================================================================
+
+CONNECT mydb NO-ERROR.
+CONNECT VALUE("-db mydb -H localhost").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (connect_statement
+    database: (identifier)
+    (no_error))
+  (connect_statement
+    database: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))))
+
+================================================================================
+CONNECT with connection options
+================================================================================
+
+CONNECT -db nursery -H potting-shed -S 4620 -U keeper -P compost NO-ERROR.
+CONNECT -db nursery -H potting-shed.
+CONNECT seeds -1 -db weather -1 NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (connect_statement
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    value: (number_literal)
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    value: (identifier)
+    (no_error))
+  (connect_statement
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    value: (identifier))
+  (connect_statement
+    database: (identifier)
+    parameter: (identifier)
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    (no_error)))
+
+================================================================================
+CONNECT
+================================================================================
+
+CONNECT seeds -1 -db weather -1 NO-ERROR.
+CONNECT VALUE("-db D:\\garden\\data\\nursery -H potting-shed -S 4620") NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (connect_statement
+    database: (identifier)
+    parameter: (identifier)
+    parameter: (identifier)
+    value: (identifier)
+    parameter: (identifier)
+    (no_error))
+  (connect_statement
+    database: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    (no_error)))

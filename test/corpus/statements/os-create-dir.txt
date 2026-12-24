@@ -1,0 +1,71 @@
+================================================================================
+OS-CREATE-DIR statement
+================================================================================
+
+OS-CREATE-DIR "mydir".
+OS-CREATE-DIR cDirName.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_create_dir_statement
+    directory: (string_literal))
+  (os_create_dir_statement
+    directory: (identifier)))
+
+================================================================================
+OS-CREATE-DIR - VALUE
+================================================================================
+
+DEFINE VARIABLE rc AS INTEGER NO-UNDO.
+DEFINE VARIABLE season-folder AS CHARACTER NO-UNDO FORMAT "x(40)"
+LABEL "Folder for this season's photos".
+UPDATE season-folder.
+OS-CREATE-DIR VALUE(season-folder).
+rc = OS-ERROR.
+IF rc NE 0 THEN
+MESSAGE "Could not make the folder, code" rc.
+
+OS-CREATE-DIR VALUE("photos") "spring".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal))
+    label: (string_literal))
+  (update_statement
+    (field
+      field: (identifier)))
+  (os_create_dir_statement
+    directory: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier)))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (identifier))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (number_literal))
+    then: (message_statement
+      (string_literal)
+      (identifier)))
+  (os_create_dir_statement
+    directory: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (string_literal))))
+    directory: (string_literal)))

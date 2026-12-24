@@ -1,0 +1,396 @@
+================================================================================
+VAR statement
+================================================================================
+
+/* quartet of labels, nothing assigned */
+VAR CHAR bed1, bed2, bed3, bed4.
+
+/* tallies */
+/* only weeds gets a starting value */
+VAR INT seeds, sprouts, weeds = 9.
+
+/* key dates */
+VAR DATE sown, lifted = 3/15/2026, checked = TODAY.
+
+/* subclass-visible */
+VAR PROTECTED DATE sown, lifted = 3/15/2026.
+
+/* shared by all instances */
+VAR STATIC INT nextTag.
+
+/* goes along with the object */
+VAR SERIALIZABLE INT lastTag.
+
+/* fixed rows of four */
+/* short lists are padded */
+VAR INT[4] rowA = [6, 7], rowB, rowC = [10, 20, 30, 40].
+
+/* sizes left open */
+VAR INT[] picks, plots = [4,5,6,7].
+
+/* a .NET collection by quoted name */
+VAR "System.Collections.Generic.Stack<int>" heap.
+
+/* ABL objects by package */
+VAR garden.tools.spade spade1, spade2, spade3.
+
+/* CLASS keyword spelled out */
+VAR CLASS garden.tools.spade spade1.
+
+/* pair of references */
+VAR hoe[4] hoeRack.
+
+/* constructed on declaration */
+VAR Barrow barrow = NEW Barrow().
+VAR Barrow barrow = NEW Barrow("oak", 90,?).
+
+/* several constructed together */
+VAR Barrow left = NEW Barrow("tin"),
+            mid = NEW Barrow("zinc"),
+            right = NEW Barrow("elm").
+
+/* held through the parent type */
+VAR Tool tool1 = NEW Rake(), tool2 = NEW Hoe("long").
+
+/* held through an interface */
+VAR ISharpen edge1 = NEW Scythe("BENT"), edge2 = NEW Shears("SPRUNG").
+
+/* array filled with new objects */
+VAR CropClass[2] sownCrops = [NEW CropClass("pea"), NEW CropClass("bean")].
+
+/* same, size inferred */
+VAR CropClass[] spareCrops = [NEW CropClass("kale"), NEW CropClass("leek")].
+
+/* values from arithmetic */
+VAR INT wide = m + n , narrow = m - n, gap = wide - narrow.
+
+/* calls and sums in a list */
+VAR INT[ ] mix = [count( ), m + n].
+
+/* typed collection */
+var Stack<Crate> CratePile.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)
+      initializer: (number_literal)))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)
+      initializer: (date_literal))
+    (variable
+      name: (identifier)
+      initializer: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    (access_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)
+      initializer: (date_literal)))
+  (comment
+    (block_comment))
+  (var_statement
+    (static_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    (serialization_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    extent: (number_literal)
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (number_literal)
+        (number_literal)))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (number_literal)
+        (number_literal)
+        (number_literal)
+        (number_literal))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (number_literal)
+        (number_literal)
+        (number_literal)
+        (number_literal))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (string_literal)
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier))
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    extent: (number_literal)
+    (variable
+      name: (identifier)))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments))))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal))
+          (argument
+            name: (number_literal))
+          (argument
+            name: (null_literal))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal)))))
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal)))))
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments)))
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal)))))
+    (variable
+      name: (identifier)
+      initializer: (new_expression
+        type: (identifier)
+        (arguments
+          (argument
+            name: (string_literal))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    extent: (number_literal)
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (new_expression
+          type: (identifier)
+          (arguments
+            (argument
+              name: (string_literal))))
+        (new_expression
+          type: (identifier)
+          (arguments
+            (argument
+              name: (string_literal)))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (new_expression
+          type: (identifier)
+          (arguments
+            (argument
+              name: (string_literal))))
+        (new_expression
+          type: (identifier)
+          (arguments
+            (argument
+              name: (string_literal)))))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (binary_expression
+        (identifier)
+        (identifier)))
+    (variable
+      name: (identifier)
+      initializer: (binary_expression
+        (identifier)
+        (identifier)))
+    (variable
+      name: (identifier)
+      initializer: (binary_expression
+        (identifier)
+        (identifier))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (identifier)
+    (variable
+      name: (identifier)
+      initializer: (array_initializer
+        (function_call
+          function: (identifier)
+          (arguments))
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (comment
+    (block_comment))
+  (var_statement
+    type: (generic_type
+      (identifier)
+      (identifier))
+    (variable
+      name: (identifier))))
+
+================================================================================
+VAR statement - additional access/serialization variants
+================================================================================
+
+VAR PACKAGE-PRIVATE INT p1.
+VAR PACKAGE-PROTECTED INT p2.
+VAR NON-SERIALIZABLE INT n1.
+VAR CLASS mypackage.subdir.myclass myobj4.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (var_statement
+    (access_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier)))
+  (var_statement
+    (access_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier)))
+  (var_statement
+    (serialization_modifier)
+    type: (identifier)
+    (variable
+      name: (identifier)))
+  (var_statement
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (variable
+      name: (identifier))))

@@ -1,0 +1,192 @@
+================================================================================
+RELEASE
+================================================================================
+
+RELEASE cust NO-ERROR.
+RELEASE order_hdr.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (release_statement
+    record: (identifier)
+    (no_error))
+  (release_statement
+    record: (identifier)))
+
+================================================================================
+RELEASE
+================================================================================
+
+RELEASE harbour.Call NO-ERROR.
+DEFINE BUTTON close-book LABEL "Shut".
+DEFINE BUTTON amend-call LABEL "Amend".
+DEFINE QUERY call-walk FOR call.
+DEFINE BROWSE call-grid QUERY call-walk
+DISPLAY Call.Master Call.Arrived WITH 4 DOWN.
+DEFINE VARIABLE picked-row AS ROWID NO-UNDO.
+DEFINE VARIABLE redrawn AS LOGICAL NO-UNDO.
+FORM
+close-book amend-call SKIP(3)
+call-grid
+WITH FRAME fBook.
+FORM Call EXCEPT Call.Notes WITH FRAME fSide COLUMN 48.
+ON CHOOSE OF amend-call DO:
+FIND Call WHERE ROWID(Call) = picked-row EXCLUSIVE-LOCK.
+UPDATE Call WITH FRAME fAmend VIEW-AS DIALOG-BOX
+TITLE "Amend Call".
+RELEASE Call.
+redrawn = call-grid:REFRESH().
+END.
+ON VALUE-CHANGED OF call-grid DO:
+picked-row = ROWID(Call).
+DISPLAY Call EXCEPT Call.Notes WITH FRAME fSide SIDE-LABELS.
+END.
+OPEN QUERY call-walk FOR EACH Call.
+ENABLE ALL WITH FRAME fBook.
+PAUSE 0 BEFORE-HIDE.
+APPLY "VALUE-CHANGED" TO call-grid.
+WAIT-FOR CHOOSE OF close-book OR WINDOW-CLOSE OF DEFAULT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (release_statement
+    record: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (no_error))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (browse_definition
+    name: (identifier)
+    query: (identifier)
+    (column
+      column: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (column
+      column: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    down: (number_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      skip: (number_literal))
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)
+      column: (number_literal)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (find_statement
+          table: (identifier)
+          (where_phrase
+            where: (binary_expression
+              (function_call
+                function: (identifier)
+                (arguments
+                  (argument
+                    name: (identifier))))
+              (identifier)))
+          (exclusive_lock))
+        (update_statement
+          (field
+            field: (identifier))
+          (frame_phrase
+            frame: (identifier)
+            title: (string_literal)))
+        (release_statement
+          record: (identifier))
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments))))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier)))))
+        (display_statement
+          record: (identifier)
+          except: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (frame_phrase
+            frame: (identifier)
+            (side_labels))))))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)))
+  (enable_statement
+    (all)
+    (frame_phrase
+      frame: (identifier)))
+  (pause_statement
+    duration: (number_literal)
+    (before_hide))
+  (apply_statement
+    event: (string_literal)
+    to: (widget
+      handle: (identifier)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))

@@ -1,0 +1,77 @@
+===============================================================================
+BELL statement
+===============================================================================
+
+BELL.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (bell_statement))
+
+===============================================================================
+BELL
+===============================================================================
+
+awaitName:
+DO ON ERROR UNDO, RETRY:
+  IF SEARCH(manifestPath) <> ? THEN DO:
+    BELL.
+    MESSAGE "Manifest already filed:" manifestPath.
+    UNDO awaitName, RETRY awaitName.
+  END.
+END.
+OUTPUT TO VALUE(manifestPath).
+DEFINE VARIABLE manifestPath AS CHARACTER NO-UNDO LABEL "Manifest" FORMAT "x(24)".
+SET manifestPath WITH SIDE-LABELS.
+FOR EACH Ticket NO-LOCK:
+DISPLAY Ticket.Kind.
+END.
+
+-------------------------------------------------------------------------------
+
+(source_code
+  (do_statement
+    label: (identifier)
+    (on_error_phrase)
+    (body
+      (if_statement
+        (binary_expression
+          (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier))))
+          (null_literal))
+        then: (do_statement
+          (body
+            (bell_statement)
+            (message_statement
+              (string_literal)
+              (identifier))
+            (undo_statement
+              undo_label: (identifier)
+              retry_label: (identifier)))))))
+  (output_statement
+    value: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    label: (string_literal)
+    (format_phrase
+      format: (string_literal)))
+  (set_statement
+    (field
+      field: (identifier))
+    (frame_phrase
+      (side_labels)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (body
+      (display_statement
+        record: (qualified_name
+          left: (identifier)
+          right: (identifier))))))

@@ -1,0 +1,38 @@
+================================================================================
+CLEAR statement
+================================================================================
+
+CLEAR.
+CLEAR FRAME fBed.
+CLEAR FRAME fBed NO-PAUSE.
+CLEAR ALL.
+CLEAR FRAME fShed ALL NO-PAUSE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (clear_statement)
+  (clear_statement
+    frame: (identifier))
+  (clear_statement
+    frame: (identifier)
+    (no_pause))
+  (clear_statement
+    (all))
+  (clear_statement
+    frame: (identifier)
+    (all)
+    (no_pause)))
+
+================================================================================
+CLEAR
+================================================================================
+
+CLEAR FRAME fBed NO-PAUSE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (clear_statement
+    frame: (identifier)
+    (no_pause)))

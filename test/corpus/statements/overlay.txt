@@ -1,0 +1,244 @@
+================================================================================
+OVERLAY
+================================================================================
+
+OVERLAY(cTarget, 1) = "X".
+OVERLAY(cString, 5, 3) = "ABC".
+OVERLAY(cData, 1, 10, CHARACTER) = cValue.
+OVERLAY(mBuffer, 5, 4, RAW) = mSource.
+OVERLAY(cLine, iPos, iLen, COLUMN) = "Hello".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    value: (string_literal))
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    length: (number_literal)
+    value: (string_literal))
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    length: (number_literal)
+    type: (identifier)
+    value: (identifier))
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    length: (number_literal)
+    type: (identifier)
+    value: (identifier))
+  (overlay_statement
+    target: (identifier)
+    position: (identifier)
+    length: (identifier)
+    type: (identifier)
+    value: (string_literal)))
+
+================================================================================
+OVERLAY - variants
+================================================================================
+
+OVERLAY(cBoard, 6, 2, "COLUMN") = "PM".
+OVERLAY(cStub, 2, -1, "RAW") = cSeal.
+
+DEFINE VARIABLE banner AS CHARACTER NO-UNDO FORMAT "x(40)" EXTENT 2
+INITIAL ["The last boat leaves at dusk,",
+"mind the gap on the ramp." ].
+DEFINE VARIABLE at-pos AS INTEGER NO-UNDO.
+DEFINE VARIABLE span AS INTEGER NO-UNDO.
+DISPLAY banner WITH CENTERED FRAME fSign NO-LABELS
+TITLE "Quay Sign" ROW 2.
+REPEAT:
+SET old-word LABEL "Replace" new-word LABEL "With"
+WITH FRAME fEdit SIDE-LABELS CENTERED.
+span = MAXIMUM(LENGTH(old-word), LENGTH(new-word)).
+DO line-no = 1 TO 2:
+DO at-pos = 1 TO LENGTH(banner[line-no]):
+found = INDEX(SUBSTRING(banner[line-no], at-pos), old-word).
+IF found <> 0 THEN DO:
+OVERLAY(banner[line-no], at-pos + found - 1, span, "CHARACTER") = new-word.
+at-pos = span.
+END.
+END.
+DISPLAY banner[line-no] WITH FRAME fSign.
+END.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    length: (number_literal)
+    type: (string_literal)
+    value: (string_literal))
+  (overlay_statement
+    target: (identifier)
+    position: (number_literal)
+    length: (unary_expression
+      (number_literal))
+    type: (string_literal)
+    value: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal))
+    (extent_phrase
+      size: (number_literal))
+    initial: (string_literal)
+    initial: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (display_statement
+    record: (identifier)
+    (frame_phrase
+      (centered)
+      frame: (identifier)
+      (no_labels)
+      title: (string_literal)
+      row: (number_literal)))
+  (repeat_statement
+    (body
+      (set_statement
+        (field
+          field: (identifier)
+          (format_phrase
+            label: (string_literal)))
+        (field
+          field: (identifier)
+          (format_phrase
+            label: (string_literal)))
+        (frame_phrase
+          frame: (identifier)
+          (side_labels)
+          (centered)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (function_call
+                function: (identifier)
+                (arguments
+                  (argument
+                    name: (identifier)))))
+            (argument
+              name: (function_call
+                function: (identifier)
+                (arguments
+                  (argument
+                    name: (identifier))))))))
+      (do_statement
+        variable: (identifier)
+        start: (number_literal)
+        end: (number_literal)
+        (body
+          (do_statement
+            variable: (identifier)
+            start: (number_literal)
+            end: (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (array_access
+                    array: (identifier)
+                    index: (identifier)))))
+            (body
+              (assignment_statement
+                left: (identifier)
+                operator: (assignment_operator)
+                right: (function_call
+                  function: (identifier)
+                  (arguments
+                    (argument
+                      name: (function_call
+                        function: (identifier)
+                        (arguments
+                          (argument
+                            name: (array_access
+                              array: (identifier)
+                              index: (identifier)))
+                          (argument
+                            name: (identifier)))))
+                    (argument
+                      name: (identifier)))))
+              (if_statement
+                (binary_expression
+                  (identifier)
+                  (number_literal))
+                then: (do_statement
+                  (body
+                    (overlay_statement
+                      target: (array_access
+                        array: (identifier)
+                        index: (identifier))
+                      position: (binary_expression
+                        (binary_expression
+                          (identifier)
+                          (identifier))
+                        (number_literal))
+                      length: (identifier)
+                      type: (string_literal)
+                      value: (identifier))
+                    (assignment_statement
+                      left: (identifier)
+                      operator: (assignment_operator)
+                      right: (identifier)))))))
+          (display_statement
+            (field
+              field: (array_access
+                array: (identifier)
+                index: (identifier)))
+            (frame_phrase
+              frame: (identifier))))))))
+
+================================================================================
+OVERLAY - length expression retains the following type argument
+================================================================================
+
+OVERLAY(target, pos, CalcLength(1, 2), "RAW") = replacement.
+PUT-STRING(rawBuf, pos, CalcLength(1, 2)) = replacement.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (overlay_statement
+    target: (identifier)
+    position: (identifier)
+    length: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (number_literal))
+        (argument
+          name: (number_literal))))
+    type: (string_literal)
+    value: (identifier))
+  (put_assign_statement
+    type: (identifier)
+    buffer: (identifier)
+    position: (identifier)
+    length: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (number_literal))
+        (argument
+          name: (number_literal))))
+    value: (identifier)))

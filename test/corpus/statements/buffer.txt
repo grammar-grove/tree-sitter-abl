@@ -1,0 +1,416 @@
+================================================================================
+BUFFER DEFINITION - Basic Syntax
+================================================================================
+
+DEFINE BUFFER bufCustomer FOR Grower.
+DEF BUFFER bufOrder FOR Sales.Harvest.
+DEFINE BUFFER bufTemp FOR TEMP-TABLE ttItems.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)))
+
+================================================================================
+BUFFER DEFINITION - PRESELECT Option
+================================================================================
+
+DEFINE BUFFER bufPre FOR Grower PRESELECT.
+DEF BUFFER bufOrder FOR Sales.Harvest PRESELECT.
+DEFINE BUFFER bufTemp FOR TEMP-TABLE ttData PRESELECT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (preselect))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect)))
+
+================================================================================
+BUFFER DEFINITION - LABEL Option
+================================================================================
+
+DEFINE BUFFER bufCust FOR Grower LABEL "Grower Buffer".
+DEF BUFFER bufOrd FOR Sales.Harvest LABEL "Harvest".
+DEFINE BUFFER bufTemp FOR TEMP-TABLE ttData LABEL ident.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    label: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    label: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    label: (identifier)))
+
+================================================================================
+BUFFER DEFINITION - NAMESPACE Options
+================================================================================
+
+DEFINE BUFFER bufCust FOR Grower NAMESPACE-URI "http://example.com/ns" NAMESPACE-PREFIX "ex".
+DEF BUFFER bufTemp FOR TEMP-TABLE ttData NAMESPACE-URI "urn:demo" NAMESPACE-PREFIX "d".
+DEFINE BUFFER bufXml FOR ttTable NAMESPACE-URI "https://api.example.com/v1" NAMESPACE-PREFIX "api".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal)))
+
+================================================================================
+BUFFER DEFINITION - XML Options
+================================================================================
+
+DEFINE BUFFER bufCust FOR Grower XML-NODE-NAME "grower".
+DEF BUFFER bufOrder FOR Sales.Harvest XML-NODE-NAME "harvest" SERIALIZE-NAME "order-ser".
+DEFINE BUFFER bufTemp FOR TEMP-TABLE ttData XML-NODE-NAME "seed" SERIALIZE-NAME "ItemNode".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    node: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    node: (string_literal)
+    serialize_name: (string_literal))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    node: (string_literal)
+    serialize_name: (string_literal)))
+
+================================================================================
+BUFFER DEFINITION - Complete XML Configuration
+================================================================================
+
+DEFINE BUFFER bufFull FOR Grower
+  LABEL "Grower"
+  NAMESPACE-URI "http://example.com"
+  NAMESPACE-PREFIX "grow"
+  XML-NODE-NAME "Grower"
+  SERIALIZE-NAME "grow:Grow".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    label: (string_literal)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal)
+    node: (string_literal)
+    serialize_name: (string_literal)))
+
+================================================================================
+BUFFER DEFINITION - Shared Scopes
+================================================================================
+
+DEFINE NEW SHARED BUFFER bufShared FOR Grower.
+DEFINE SHARED BUFFER bufUse FOR Sales.Harvest.
+DEF NEW SHARED BUFFER bufTemp FOR TEMP-TABLE ttData.
+DEF SHARED BUFFER bufCust FOR Grower.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (scope_modifier)
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)))
+
+================================================================================
+BUFFER DEFINITION - Access Modifiers
+================================================================================
+
+DEFINE PRIVATE BUFFER bufPriv FOR Grower.
+DEFINE PROTECTED BUFFER bufProt FOR Sales.Harvest.
+DEF PRIVATE BUFFER bufTemp FOR TEMP-TABLE ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    (access_modifier)
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (access_modifier)
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    (access_modifier)
+    name: (identifier)
+    table: (identifier)))
+
+================================================================================
+BUFFER DEFINITION - STATIC Modifier
+================================================================================
+
+DEFINE STATIC BUFFER bufStatic FOR Grower.
+DEFINE PROTECTED STATIC BUFFER bufPS FOR Sales.Harvest.
+DEF PRIVATE STATIC BUFFER bufPTS FOR TEMP-TABLE ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    (static_modifier)
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    table: (identifier)))
+
+================================================================================
+BUFFER DEFINITION - Shared with PRESELECT
+================================================================================
+
+DEFINE NEW SHARED BUFFER bufPre FOR Grower PRESELECT.
+DEF SHARED BUFFER bufOrder FOR Sales.Harvest PRESELECT.
+DEFINE NEW SHARED BUFFER bufTemp FOR TEMP-TABLE ttData PRESELECT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (buffer_definition
+    (scope_modifier)
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (preselect))
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)
+    (preselect)))
+
+================================================================================
+BUFFER DEFINITION - Private/Protected with Options
+================================================================================
+
+DEFINE PRIVATE BUFFER bufPriv FOR Grower LABEL "Private" PRESELECT.
+DEFINE PROTECTED BUFFER bufProt FOR Sales.Harvest NAMESPACE-URI "http://ex" NAMESPACE-PREFIX "p".
+DEF PROTECTED STATIC BUFFER bufStatic FOR TEMP-TABLE ttData XML-NODE-NAME "node" SERIALIZE-NAME "ser".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    (access_modifier)
+    name: (identifier)
+    table: (identifier)
+    label: (string_literal)
+    (preselect))
+  (buffer_definition
+    (access_modifier)
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal))
+  (buffer_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    table: (identifier)
+    node: (string_literal)
+    serialize_name: (string_literal)))
+
+================================================================================
+BUFFER DEFINITION - Qualified Table Names
+================================================================================
+
+DEFINE BUFFER bufQual FOR Sales.Grower.
+DEFINE BUFFER bufDb FOR Database.Schema.Table.
+DEF BUFFER bufQ2 FOR MyProc.TempTable.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier)))
+  (buffer_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+BUFFER DEFINITION - TEMP-TABLE with All Options
+================================================================================
+
+DEFINE BUFFER bufTemp FOR TEMP-TABLE ttOrder
+  PRESELECT
+  LABEL "Temp Orders"
+  NAMESPACE-URI "http://temp"
+  NAMESPACE-PREFIX "t"
+  XML-NODE-NAME "Order"
+  SERIALIZE-NAME "order-ser".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect)
+    label: (string_literal)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal)
+    node: (string_literal)
+    serialize_name: (string_literal)))
+
+================================================================================
+BUFFER DEFINITION - Minimal Options
+================================================================================
+
+DEFINE BUFFER b FOR Grower.
+DEF BUFFER b1 FOR ttData.
+DEF NEW SHARED BUFFER b2 FOR Grower PRESELECT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)
+    (preselect)))
+
+================================================================================
+BUFFER DEFINITION and ordering
+================================================================================
+
+DEFINE BUFFER bSecondGrower FOR Grower.
+DEFINE NEW SHARED BUFFER bLot FOR SeedLot PRESELECT.
+DEFINE SHARED BUFFER bLot FOR SeedLot PRESELECT.
+DEFINE PRIVATE STATIC BUFFER bSharedBed FOR Bed.
+DEFINE BUFFER bScratch FOR tray-scratch-row.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_definition
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (buffer_definition
+    (scope_modifier)
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (buffer_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    table: (identifier))
+  (buffer_definition
+    name: (identifier)
+    table: (identifier)))

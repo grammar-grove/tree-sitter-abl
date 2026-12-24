@@ -1,0 +1,77 @@
+export default ({ kw }) => ({
+  value_assignment_statement: ($) => seq($.__value_assignments_body, $._terminator),
+
+  // oxlint-disable-next-line tree-sitter-optimize/body-extraction
+  __value_assignments_body: ($) =>
+    choice(
+      seq(
+        choice(
+          field("type", alias(kw("CURRENT-LANGUAGE"), $.identifier)),
+          seq(
+            field(
+              "type",
+              choice(alias(kw("CURRENT-VALUE"), $.identifier), alias(kw("DYNAMIC-CURRENT-VALUE"), $.identifier)),
+            ),
+            "(",
+            field("sequence", $._expression),
+            optional($.__value_assignments_database_tenant),
+            ")",
+          ),
+        ),
+        $._equals_value,
+      ),
+      seq(
+        choice(
+          seq(
+            field("type", alias(kw("DYNAMIC-PROPERTY"), $.identifier)),
+            "(",
+            field("object", $._expression),
+            ",",
+            field("property", $._expression),
+            ")",
+          ),
+          field("type", alias(kw("FRAME-VALUE"), $.identifier)),
+          seq(
+            field("type", alias(kw("SUBSTRING"), $.identifier)),
+            "(",
+            field("string", $._expression),
+            $._comma_position_length,
+            ")",
+          ),
+        ),
+        $.__value_assignments_value_no_error,
+      ),
+      seq(
+        choice(
+          seq(
+            field("type", alias(kw("ENTRY"), $.identifier)),
+            "(",
+            field("element", $._expression),
+            ",",
+            field("list", $._expression),
+            optional(seq(",", field("delimiter", $._expression))),
+          ),
+          seq(
+            field("type", alias(kw("RAW"), $.identifier)),
+            "(",
+            field("field", $._expression),
+            optional($._comma_position_length),
+          ),
+        ),
+        $._close_equals_value,
+      ),
+      seq(
+        field("type", alias(kw("LENGTH"), $.identifier)),
+        "(",
+        field("value", $._expression),
+        ")",
+        "=",
+        field("length", $._expression),
+      ),
+    ),
+  // oxlint-disable-next-line tree-sitter-optimize/single-use-optional-sequence
+  __value_assignments_database_tenant: ($) =>
+    seq(",", field("database", $._expression), optional(seq(",", field("tenant", $._expression)))),
+  // oxlint-disable-next-line tree-sitter-optimize/single-use-sequence
+  __value_assignments_value_no_error: ($) => seq($._equals_value, optional($.__no_error)),
+});

@@ -1,0 +1,89 @@
+================================================================================
+GET statement
+================================================================================
+
+GET FIRST qBeds.
+GET NEXT qBeds.
+GET PREV qBeds.
+GET LAST qBeds.
+GET CURRENT qBeds NO-LOCK.
+GET NEXT qLots EXCLUSIVE-LOCK NO-WAIT.
+GET FIRST qBeds SHARE-LOCK.
+GET NEXT qBeds NO-WAIT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier)
+    (no_wait))
+  (get_statement
+    query: (identifier))
+  (get_statement
+    query: (identifier)
+    (no_wait)))
+
+================================================================================
+GET
+================================================================================
+
+DEFINE QUERY watch-list FOR Crew, Sailing.
+OPEN QUERY watch-list FOR EACH Crew, EACH Sailing OF Crew.
+GET FIRST watch-list.
+DO WHILE AVAILABLE Crew:
+  PAUSE.
+  DISPLAY Sailing WITH FRAME fLeg SIDE-LABELS.
+  DISPLAY Crew.Surname Crew.Rank WITH FRAME fHand.
+  GET NEXT watch-list.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      table: (identifier)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier)))
+  (get_statement
+    query: (identifier))
+  (do_statement
+    condition: (available_expression
+      record: (identifier))
+    (body
+      (pause_statement)
+      (display_statement
+        record: (identifier)
+        (frame_phrase
+          frame: (identifier)
+          (side_labels)))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          frame: (identifier)))
+      (get_statement
+        query: (identifier)))))

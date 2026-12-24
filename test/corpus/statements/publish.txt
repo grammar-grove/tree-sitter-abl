@@ -1,0 +1,183 @@
+================================================================================
+PUBLISH statement
+================================================================================
+
+PUBLISH "MyEvent".
+PUBLISH "MyEvent" FROM hPublisher.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (publish_statement
+    event: (string_literal))
+  (publish_statement
+    event: (string_literal)
+    (from_phrase
+      publisher: (identifier))))
+
+================================================================================
+PUBLISH and parameters
+================================================================================
+
+PUBLISH cAlarm FROM hBridge (INPUT deck, INPUT-OUTPUT count-up, OUTPUT ack).
+
+PROCEDURE FogBank:
+DEFINE INPUT PARAMETER bearing AS CHARACTER NO-UNDO.
+UNSUBSCRIBE TO ALL.
+MESSAGE "Lookout posted" bearing VIEW-AS ALERT-BOX.
+END.
+
+PROCEDURE FogBank:
+DEFINE INPUT PARAMETER bearing AS CHARACTER NO-UNDO.
+MESSAGE "Speed reduced" bearing VIEW-AS ALERT-BOX.
+END.
+
+DEFINE INPUT PARAMETER hRadar AS HANDLE NO-UNDO.
+SUBSCRIBE TO "FogBank" IN hRadar.
+
+PROCEDURE SpotFog:
+DEFINE VARIABLE quarter AS CHARACTER NO-UNDO INITIAL "port".
+PUBLISH "FogBank" (INPUT quarter).
+END PROCEDURE.
+
+DEFINE VARIABLE hRadio AS HANDLE NO-UNDO.
+DEFINE VARIABLE hEngine AS HANDLE NO-UNDO.
+DEFINE VARIABLE hHelm AS HANDLE NO-UNDO.
+DEFINE BUTTON btnSpot LABEL "Fog".
+DEFINE BUTTON btnClear LABEL "Clear".
+FORM btnSpot btnClear WITH FRAME fLook.
+ENABLE ALL WITH FRAME fLook.
+RUN radar.p PERSISTENT SET hRadio.
+RUN engine.p PERSISTENT SET hEngine (hRadio).
+RUN helm.p PERSISTENT SET hHelm.
+SUBSCRIBE PROCEDURE hHelm TO "FogBank" IN hRadio.
+ON CHOOSE OF btnSpot RUN SpotFog IN hRadio.
+WAIT-FOR CHOOSE OF btnClear OR WINDOW-CLOSE OF CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (publish_statement
+    event: (identifier)
+    (from_phrase
+      publisher: (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier))))))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (unsubscribe_statement
+        (all))
+      (message_statement
+        (string_literal)
+        (identifier)
+        (view_as_phrase))))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (message_statement
+        (string_literal)
+        (identifier)
+        (view_as_phrase))))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (subscribe_statement
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier)))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (variable_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo)
+        initial: (string_literal))
+      (publish_statement
+        event: (string_literal)
+        (arguments
+          (argument
+            name: (identifier))))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (enable_statement
+    (all)
+    (frame_phrase
+      frame: (identifier)))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier)))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier))
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier)))
+  (subscribe_statement
+    subscriber: (identifier)
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (run_statement
+      procedure: (identifier)
+      (in_phrase
+        context: (identifier))))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))

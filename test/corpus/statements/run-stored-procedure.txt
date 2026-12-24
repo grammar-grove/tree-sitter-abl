@@ -1,0 +1,237 @@
+================================================================================
+RUN STORED-PROCEDURE basic
+================================================================================
+
+RUN STORED-PROCEDURE sp_GetCustomers.
+RUN STORED-PROCEDURE "sp_Update".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_stored_procedure_statement
+    procedure: (identifier))
+  (run_stored_procedure_statement
+    procedure: (string_literal)))
+
+================================================================================
+RUN STORED-PROCEDURE with handle
+================================================================================
+
+RUN STORED-PROCEDURE sp_Query hProc = PROC-HANDLE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    handle_var: (identifier)))
+
+================================================================================
+RUN STORED-PROCEDURE with LOAD-RESULT-INTO
+================================================================================
+
+RUN STORED-PROCEDURE sp_GetData LOAD-RESULT-INTO hResult.
+RUN STORED-PROCEDURE sp_Query LOAD-RESULT-INTO hResult iStatus = PROC-STATUS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    result_handle: (identifier))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    result_handle: (identifier)
+    status_var: (identifier)))
+
+================================================================================
+RUN STORED-PROCEDURE with parameters
+================================================================================
+
+RUN STORED-PROCEDURE sp_Insert (INPUT "John", INPUT 25).
+RUN STORED-PROCEDURE sp_Update (PARAM custId = iCustId, OUTPUT cResult).
+RUN STORED-PROCEDURE sp_Query NO-ERROR (1, 2, 3).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    (parameter_list
+      value: (string_literal)
+      value: (number_literal)))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    (parameter_list
+      name: (identifier)
+      value: (identifier)
+      value: (identifier)))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    (no_error)
+    (parameter_list
+      value: (number_literal)
+      value: (number_literal)
+      value: (number_literal))))
+
+================================================================================
+RUN STORED-PROCEDURE
+================================================================================
+
+DEFINE VARIABLE hRows AS HANDLE.
+CREATE TEMP-TABLE hRows.
+DEFINE VARIABLE outcome AS INTEGER NO-UNDO INITIAL 0.
+RUN STORED-PROCEDURE send-sql-statement LOAD-RESULT-INTO hRows
+outcome = PROC-STATUS ("SELECT callsign FROM vessel").
+IF (outcome = 1) THEN
+DISPLAY "Fleet read".
+
+DEFINE VAR s1 AS INTEGER.
+RUN STORED-PROCEDURE send-sql-statement s1 = PROC-HANDLE
+("SELECT route, departs FROM sailing").
+FOR EACH proc-text-buffer WHERE PROC-HANDLE = s1:
+DISPLAY proc-text.
+END.
+CLOSE STORED-PROCEDURE send-sql-statement WHERE PROC-HANDLE = s1.
+
+DEFINE VAR s2 AS INTEGER NO-UNDO.
+DEFINE VAR e AS INTEGER NO-UNDO.
+RUN STORED-PROCEDURE send-sql-statement s2 = PROC-HANDLE NO-ERROR
+("select min (price) from pub.ticket where kind <> 'bike' ").
+IF ERROR-STATUS:ERROR THEN
+DO e = 1 TO ERROR-STATUS:NUM-MESSAGES:
+MESSAGE ERROR-STATUS:GET-MESSAGE(e) ERROR-STATUS:GET-NUMBER(e).
+END.
+CLOSE STORED-PROCEDURE send-sql-statement WHERE PROC-HANDLE = s2.
+
+DEFINE VARIABLE job-no AS INTEGER NO-UNDO.
+RUN STORED-PROCEDURE close_day job-no = PROC-HANDLE NO-ERROR
+(OUTPUT 0, 7, OUTPUT 0).
+IF ERROR-STATUS:ERROR THEN
+MESSAGE "Day not closed".
+ELSE
+CLOSE STORED-PROCEDURE close_day WHERE PROC-HANDLE = job-no.
+FOR EACH proc-text-buffer WHERE PROC-HANDLE = job-no:
+DISPLAY proc-text-buffer.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (create_temp_table_statement
+    handle: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (number_literal))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    result_handle: (identifier)
+    status_var: (identifier)
+    (parameter_list
+      value: (string_literal)))
+  (if_statement
+    (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (number_literal)))
+    then: (display_statement
+      (field
+        field: (string_literal))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    handle_var: (identifier)
+    (parameter_list
+      value: (string_literal)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (identifier)
+        (identifier)))
+    (body
+      (display_statement
+        record: (identifier))))
+  (close_stored_procedure_statement
+    procedure: (identifier)
+    handle: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    handle_var: (identifier)
+    (no_error)
+    (parameter_list
+      value: (string_literal)))
+  (if_statement
+    (object_access
+      left: (identifier)
+      right: (identifier))
+    then: (do_statement
+      variable: (identifier)
+      start: (number_literal)
+      end: (object_access
+        left: (identifier)
+        right: (identifier))
+      (body
+        (message_statement
+          (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments
+              (argument
+                name: (identifier))))
+          (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments
+              (argument
+                name: (identifier))))))))
+  (close_stored_procedure_statement
+    procedure: (identifier)
+    handle: (identifier))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (run_stored_procedure_statement
+    procedure: (identifier)
+    handle_var: (identifier)
+    (no_error)
+    (parameter_list
+      value: (number_literal)
+      value: (number_literal)
+      value: (number_literal)))
+  (if_statement
+    (object_access
+      left: (identifier)
+      right: (identifier))
+    then: (message_statement
+      (string_literal))
+    else: (close_stored_procedure_statement
+      procedure: (identifier)
+      handle: (identifier)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (identifier)
+        (identifier)))
+    (body
+      (display_statement
+        record: (identifier)))))

@@ -1,0 +1,88 @@
+================================================================================
+SUBSCRIBE statement
+================================================================================
+
+SUBSCRIBE TO "MyEvent" IN hPublisher.
+SUBSCRIBE "MyEvent" ANYWHERE.
+SUBSCRIBE PROCEDURE hSub TO "MyEvent" IN hPub.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (subscribe_statement
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier)))
+  (subscribe_statement
+    event: (string_literal)
+    (anywhere))
+  (subscribe_statement
+    subscriber: (identifier)
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier))))
+
+================================================================================
+SUBSCRIBE - variants
+================================================================================
+
+SUBSCRIBE TO "high water" ANYWHERE RUN-PROCEDURE "high water".
+SUBSCRIBE PROCEDURE hGate TO cBell IN hTower RUN-PROCEDURE "OnBell" NO-ERROR.
+
+DEFINE INPUT PARAMETER hTower AS HANDLE NO-UNDO.
+SUBSCRIBE TO "Bell" IN hTower.
+
+DEFINE VARIABLE hGate AS HANDLE NO-UNDO.
+RUN tower.p PERSISTENT SET hTower.
+RUN gate.p PERSISTENT SET hGate (hTower).
+RUN lamps.p PERSISTENT SET hLamps.
+SUBSCRIBE PROCEDURE hLamps TO "Bell" IN hTower.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (subscribe_statement
+    event: (string_literal)
+    (anywhere)
+    (run_procedure_phrase
+      procedure: (string_literal)))
+  (subscribe_statement
+    subscriber: (identifier)
+    event: (identifier)
+    (in_phrase
+      publisher: (identifier))
+    (run_procedure_phrase
+      procedure: (string_literal))
+    (no_error))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (subscribe_statement
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier)))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier))
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier)))
+  (subscribe_statement
+    subscriber: (identifier)
+    event: (string_literal)
+    (in_phrase
+      publisher: (identifier))))

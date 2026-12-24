@@ -1,0 +1,377 @@
+================================================================================
+OPEN QUERY statement
+================================================================================
+
+OPEN QUERY qBeds FOR EACH Bed NO-LOCK.
+OPEN QUERY qBeds FOR EACH Bed NO-LOCK BY Bed.Soil.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+OPEN QUERY with DESC short form
+================================================================================
+
+OPEN QUERY q1 FOR EACH zr BY zr_procent DESC BY zr_wyd DESC.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (identifier))
+    (by_phrase
+      by: (identifier))))
+
+================================================================================
+OPEN QUERY with lock before USE-INDEX
+================================================================================
+
+OPEN QUERY q1 FOR EACH tr_hist WHERE tr_type = "RCT-TR" NO-LOCK USE-INDEX tr_nbr_eff BY tr_trnbr DESC.
+OPEN QUERY q1 FOR EACH tr_hist NO-LOCK WHERE tr_type = "RCT-TR" BY tr_trnbr.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (identifier)
+        (string_literal))
+      lock: (no_lock)
+      index: (identifier))
+    (by_phrase
+      by: (identifier)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock)
+      where: (binary_expression
+        (identifier)
+        (string_literal)))
+    (by_phrase
+      by: (identifier))))
+
+================================================================================
+OPEN QUERY
+================================================================================
+
+OPEN QUERY qLanes FOR EACH Lane QUERY-TUNING(JOIN-BY-SQLDB NO-BIND-WHERE) EXCLUSIVE-LOCK INDEXED-REPOSITION MAX-ROWS 30.
+OPEN QUERY qLanes FOR EACH Lane QUERY-TUNING(CACHE-SIZE 3 NO-LOOKAHEAD LOOKAHEAD DEBUG SQL NO-DEBUG NO-INDEX-HINT NO-JOIN-BY-SQLDB SEPARATE-CONNECTION NO-SEPARATE-CONNECTION).
+OPEN QUERY qLanes FOR EACH Lane, FIRST Deck OF Lane NO-LOCK.
+OPEN QUERY qLanes FOR EACH Lane EXCLUSIVE-LOCK.
+OPEN QUERY qLanes FOR EACH Lane WHERE Lane.Height > 2 USE-INDEX Height SHARE-LOCK.
+OPEN QUERY qLanes FOR EACH Lane BY COLLATE(Lane.Marshal, "RAW") DESCENDING.
+OPEN QUERY qLanes PRESELECT EACH Lane NO-LOCK.
+OPEN QUERY qLanes FOR EACH Lane NO-LOCK MAX-ROWS 5.
+OPEN QUERY qLanes FOR EACH Lane NO-LOCK INDEXED-REPOSITION MAX-ROWS 8.
+OPEN QUERY qLanes FOR EACH Lane BREAK BY Lane.Deck NO-LOCK.
+
+DEFINE QUERY q-manifest FOR Vessel, Sailing, Ticket, Berth.
+OPEN QUERY q-manifest FOR EACH Vessel,
+  EACH Sailing OF Vessel,
+  EACH Ticket OF Sailing,
+  EACH Berth OF Ticket NO-LOCK.
+GET FIRST q-manifest.
+DO WHILE AVAILABLE Vessel:
+  ASSIGN Vessel.Notes:SENSITIVE IN FRAME fMan = TRUE
+    Vessel.Notes:READ-ONLY IN FRAME fMan = TRUE.
+  DISPLAY Vessel.Callsign SKIP
+    Sailing.Route Sailing.Departs SKIP
+    Ticket.Kind Ticket.Price SKIP
+    Berth.Label SKIP
+    Vessel.Notes VIEW-AS EDITOR SIZE 36 BY 4 SCROLLBAR-VERTICAL
+    WITH FRAME fMan CENTERED SIDE-LABELS TITLE "Manifest".
+  PAUSE.
+  GET NEXT q-manifest.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (query_tuning_phrase
+      (join_by_sqldb)
+      (no_bind_where))
+    lock: (exclusive_lock)
+    (indexed_reposition)
+    max_rows: (number_literal))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (query_tuning_phrase
+      cache_size: (number_literal)
+      (no_lookahead)
+      (lookahead)
+      (sql)
+      (no_debug)
+      (no_index_hint)
+      (no_join_by_sqldb)
+      (separate_connection)
+      (no_separate_connection)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier)
+      lock: (no_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (exclusive_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      where: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal))
+      index: (identifier)
+      lock: (share_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (qualified_name
+              left: (identifier)
+              right: (identifier)))
+          (argument
+            name: (string_literal))))))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    max_rows: (number_literal))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (indexed_reposition)
+    max_rows: (number_literal))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (break)
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    lock: (no_lock))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      table: (identifier)
+      table: (identifier)
+      table: (identifier)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier)
+      lock: (no_lock)))
+  (get_statement
+    query: (identifier))
+  (do_statement
+    condition: (available_expression
+      record: (identifier))
+    (body
+      (assign_statement
+        (assign_phrase
+          (assign_pair
+            left: (widget_qualified_name
+              target: (object_access
+                left: (qualified_name
+                  left: (identifier)
+                  right: (identifier))
+                right: (identifier))
+              widget: (identifier))
+            right: (boolean_literal))
+          (assign_pair
+            left: (widget_qualified_name
+              target: (object_access
+                left: (qualified_name
+                  left: (identifier)
+                  right: (identifier))
+                right: (identifier))
+              widget: (identifier))
+            right: (boolean_literal))))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (format_phrase
+          (editor_phrase
+            width: (number_literal)
+            height: (number_literal)))
+        (frame_phrase
+          frame: (identifier)
+          (centered)
+          (side_labels)
+          title: (string_literal)))
+      (pause_statement)
+      (get_statement
+        query: (identifier)))))
+
+================================================================================
+OPEN QUERY - OUTER-JOIN, which is legal only here
+================================================================================
+
+OPEN QUERY q2 FOR EACH ta NO-LOCK, EACH tb OUTER-JOIN NO-LOCK.
+OPEN QUERY q2 FOR EACH ta NO-LOCK, FIRST tb LEFT OUTER-JOIN NO-LOCK.
+OPEN QUERY q1 FOR EACH ta NO-LOCK INDEXED-REPOSITION.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (record_phrase
+      record: (identifier)
+      (outer_join)
+      lock: (no_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (record_phrase
+      record: (identifier)
+      (left)
+      (outer_join)
+      lock: (no_lock)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock))
+    (indexed_reposition)))
+
+================================================================================
+OPEN QUERY - mixed join selectors preserve record aliases and sorting
+================================================================================
+
+OPEN QUERY q FOR EACH Grower,
+  FIRST Bed OF Grower,
+  LAST Planting OF Bed,
+  EACH SeedLot OF Planting NO-LOCK BY Grower.Surname.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier))
+    (record_phrase
+      record: (identifier)
+      of: (identifier)
+      lock: (no_lock))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+OPEN QUERY - WHERE without expression before BY
+================================================================================
+
+OPEN QUERY q FOR EACH Grower WHERE
+  BY Grower.Name.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))))

@@ -1,0 +1,77 @@
+================================================================================
+LEAVE
+================================================================================
+
+LEAVE.
+LEAVE outerLoop.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (leave_statement)
+  (leave_statement
+    label: (identifier)))
+
+================================================================================
+LEAVE
+================================================================================
+
+DEFINE VARIABLE key-set AS CHARACTER NO-UNDO INITIAL "ADX".
+DEFINE VARIABLE answer AS CHARACTER NO-UNDO FORMAT "x".
+quay:
+REPEAT:
+gate:
+REPEAT ON ENDKEY UNDO gate, RETURN:
+  MESSAGE "Ashore, Deck or eXit?".
+  UPDATE answer AUTO-RETURN.
+  IF INDEX(key-set, answer) <> 0 THEN LEAVE gate.
+END.
+IF answer = "X" THEN LEAVE quay.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (repeat_statement
+    label: (identifier)
+    (body
+      (repeat_statement
+        label: (identifier)
+        (on_endkey_phrase
+          undo_label: (identifier))
+        (body
+          (message_statement
+            (string_literal))
+          (update_statement
+            (field
+              field: (identifier)
+              (format_phrase)))
+          (if_statement
+            (binary_expression
+              (function_call
+                function: (identifier)
+                (arguments
+                  (argument
+                    name: (identifier))
+                  (argument
+                    name: (identifier))))
+              (number_literal))
+            then: (leave_statement
+              label: (identifier)))))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (string_literal))
+        then: (leave_statement
+          label: (identifier))))))

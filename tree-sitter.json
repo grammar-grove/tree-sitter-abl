@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "abl",
+      "camelcase": "ABL",
+      "title": "OpenEdge ABL",
+      "scope": "source.abl",
+      "file-types": ["cls", "p", "i", "w"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^abl$",
+      "class-name": "TreeSitterAbl"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.58",
+    "license": "MIT",
+    "description": "OpenEdge ABL grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Kamil Jakubus"
+      },
+      {
+        "name": "Jason Chrosrova"
+      },
+      {
+        "name": "Eglė Kazbaraitė"
+      },
+      {
+        "name": "Diego J. Coppari"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-abl"
+    }
+  }
+}

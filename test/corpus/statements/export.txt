@@ -1,0 +1,82 @@
+================================================================================
+EXPORT
+================================================================================
+
+EXPORT a b c.
+EXPORT DELIMITER "," Grower EXCEPT GrowerNum CustName NO-LOBS.
+EXPORT STREAM-HANDLE hOut memptrBuf.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (export_statement
+    (identifier)
+    (identifier)
+    (identifier))
+  (export_statement
+    (delimiter_phrase
+      delimiter: (string_literal))
+    (identifier)
+    (identifier)
+    (identifier)
+    (no_lobs))
+  (export_statement
+    stream: (identifier)
+    (identifier)))
+
+================================================================================
+EXPORT
+================================================================================
+
+EXPORT STREAM-HANDLE hFeed rawManifest.
+EXPORT STREAM sFeed Sailing.Route.
+EXPORT ttLane EXCEPT marshal.
+EXPORT tally.
+OUTPUT TO faredump.
+OUTPUT TO fares.old.
+FOR EACH Ticket NO-LOCK:
+  EXPORT DELIMITER "^" Ticket.Kind Ticket.Price.
+  EXPORT Ticket.
+END.
+OUTPUT CLOSE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (export_statement
+    stream: (identifier)
+    (identifier))
+  (export_statement
+    stream: (identifier)
+    (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (export_statement
+    (identifier)
+    (identifier))
+  (export_statement
+    (identifier))
+  (output_statement
+    file: (identifier))
+  (output_statement
+    file: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (body
+      (export_statement
+        (delimiter_phrase
+          delimiter: (string_literal))
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (export_statement
+        (identifier))))
+  (output_statement
+    (close)))

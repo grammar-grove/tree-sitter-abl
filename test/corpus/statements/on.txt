@@ -1,0 +1,774 @@
+================================================================================
+ON
+================================================================================
+
+ON RETURN OF BROWSE brSailings DO:
+  MESSAGE "sailing-picked".
+END.
+ON CHOOSE OF btnHorn PERSISTENT RUN onHorn (INPUT 2).
+ON CHOOSE ANYWHERE DO:
+  MESSAGE "tap".
+END.
+ON "CREATE" OF Ticket REVERT.
+ON WRITE OF Ticket NEW sold OLD unsold OVERRIDE REVERT.
+ON FIND OF Ticket OVERRIDE REVERT.
+ON ASSIGN OF Ticket.Price OLD VALUE was-price REVERT.
+ON WRITE OF Ticket NEW sold OLD unsold DO:
+  writes += 4.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        browse: (identifier)))
+    (do_statement
+      (body
+        (message_statement
+          (string_literal)))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))))
+  (on_statement
+    event: (identifier)
+    (anywhere)
+    (do_statement
+      (body
+        (message_statement
+          (string_literal)))))
+  (on_statement
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (override)
+    (revert))
+  (on_statement
+    object: (identifier)
+    (override)
+    (revert))
+  (on_statement
+    object: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (referencing_phrase
+      old_field: (identifier))
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (do_statement
+      (body
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (number_literal))))))
+
+================================================================================
+ON
+================================================================================
+
+ON F6 ENDKEY.
+ON CTRL-B BELL.
+ON F7 HELP.
+ON F9 GO.
+
+DEFINE BUTTON btnLoad LABEL "Load".
+DEFINE BUTTON btnHold LABEL "Hold".
+DEFINE BUTTON btnSail LABEL "Sail".
+DEFINE FRAME fGate btnLoad btnHold WITH CENTERED ROW SCREEN-LINES - 3.
+DEFINE FRAME fLane
+  Lane.Marshal
+  btnSail AT ROW-OF Lane.Marshal + 1 COLUMN-OF Lane.Marshal + 26
+  WITH CENTERED TITLE "Lanes" ROW 4 1 COL.
+ENABLE btnSail WITH FRAME fLane.
+ENABLE btnLoad btnHold WITH FRAME fGate.
+ON CHOOSE OF btnLoad, btnHold DO:
+  IF SELF:LABEL = "Load" THEN
+    FIND NEXT Lane NO-LOCK.
+  ELSE
+    FIND PREV Lane NO-LOCK.
+  DISPLAY Lane.Marshal WITH FRAME fLane.
+END.
+FOR EACH Lane:
+  UPDATE Lane.
+END.
+ON WRITE OF Lane NEW lane-now OLD lane-then DO:
+  IF lane-now.Height <> lane-then.Height AND
+     lane-now.Marshal = lane-then.Marshal THEN DO:
+    RETURN ERROR.
+  END.
+END.
+WAIT-FOR END-ERROR OF FRAME fGate OR
+  CHOOSE OF btnSail IN FRAME fLane FOCUS btnLoad IN FRAME fGate.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (frame_definition
+    name: (identifier)
+    field: (identifier)
+    field: (identifier)
+    (frame_phrase
+      (centered)
+      row: (binary_expression
+        (identifier)
+        (number_literal))))
+  (frame_definition
+    name: (identifier)
+    field: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    field: (identifier)
+    (format_phrase
+      row_of: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal))
+      column_of: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (number_literal)))
+    (frame_phrase
+      (centered)
+      title: (string_literal)
+      row: (number_literal)
+      column: (number_literal)))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier))
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (if_statement
+          (binary_expression
+            (object_access
+              left: (identifier)
+              right: (identifier))
+            (string_literal))
+          then: (find_statement
+            (next)
+            table: (identifier)
+            (no_lock))
+          else: (find_statement
+            (prev)
+            table: (identifier)
+            (no_lock)))
+        (display_statement
+          record: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (frame_phrase
+            frame: (identifier))))))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (body
+      (update_statement
+        (field
+          field: (identifier)))))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (do_statement
+      (body
+        (if_statement
+          (binary_expression
+            (binary_expression
+              (qualified_name
+                left: (identifier)
+                right: (identifier))
+              (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (binary_expression
+              (qualified_name
+                left: (identifier)
+                right: (identifier))
+              (qualified_name
+                left: (identifier)
+                right: (identifier))))
+          then: (do_statement
+            (body
+              (return_statement)))))))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        frame: (identifier)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        field: (identifier)
+        frame: (identifier)))
+    (focus_phrase
+      focus: (widget_phrase
+        field: (identifier)
+        frame: (identifier)))))
+
+================================================================================
+ON - OR event/widget clauses
+================================================================================
+
+ON 'z' OF kodkk OR 'Z' OF kodkk DO:
+END.
+
+ON LEAVE OF FIELD lvd_tara IN FRAME wr OR LEAVE OF FIELD lvd_brutto IN FRAME wr DO:
+END.
+
+ON LEAVE OF FIELD arr[1] IN FRAME wr DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        field: (identifier)
+        frame: (identifier)))
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        field: (identifier)
+        frame: (identifier)))
+    (do_statement
+      (body)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        field: (array_access
+          array: (identifier)
+          index: (number_literal))
+        frame: (identifier)))
+    (do_statement
+      (body))))
+
+================================================================================
+ON - Branch: UI ANYWHERE + REVERT
+================================================================================
+
+ON CHOOSE ANYWHERE REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (anywhere)
+    (revert)))
+
+================================================================================
+ON - Branch: UI OF + ANYWHERE + REVERT
+================================================================================
+
+ON CHOOSE OF btn1 ANYWHERE REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (anywhere)
+    (revert)))
+
+================================================================================
+ON - Branch: UI OF widget-list with MENU-ITEM entries
+================================================================================
+
+ON CHOOSE OF MENU-ITEM mi1, MENU-ITEM mi2 DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        item: (identifier))
+      widget: (widget_phrase
+        item: (identifier)))
+    (do_statement
+      (body))))
+
+================================================================================
+ON - Branch: UI OF/OR + ANYWHERE + PERSISTENT RUN
+================================================================================
+
+ON CHOOSE OF btn1 OR LEAVE OF btn2 ANYWHERE PERSISTENT RUN hProc (INPUT 1).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (anywhere)
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal)))))
+
+================================================================================
+ON - Branch: database event with REVERT
+================================================================================
+
+ON WRITE OF Grower REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    object: (identifier)
+    (revert)))
+
+================================================================================
+ON - Branch: database event with referencing phrase + block
+================================================================================
+
+ON ASSIGN OF Grower.Name OLD VALUE oldVal DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    object: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (referencing_phrase
+      old_field: (identifier))
+    (do_statement
+      (body))))
+
+================================================================================
+ON - Branch: WEB-NOTIFY
+================================================================================
+
+ON "WEB-NOTIFY" ANYWHERE DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (string_literal)
+    (anywhere)
+    (do_statement
+      (body))))
+
+================================================================================
+ON - Branch: key-label + key-function
+================================================================================
+
+ON F10 HELP.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    function: (key_function)))
+
+================================================================================
+ON - Branch: OF + key-function action
+================================================================================
+
+ON "X" OF btn GO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    function: (key_function)))
+
+================================================================================
+ON - Branch: UI-event key-label + key-function
+================================================================================
+
+ON TAB TAB.
+ON TAB ENDKEY.
+ON TAB OF input-field DO:
+END.
+ON F10 OF input-field DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (on_statement
+    event: (identifier)
+    function: (key_function))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body))))
+
+================================================================================
+ON - preprocessor name as the widget
+================================================================================
+
+ON WINDOW-CLOSE, ENDKEY OF {&WINDOW-NAME} ANYWHERE DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (preprocessor_name
+          (identifier))))
+    (anywhere)
+    (do_statement
+      (body))))
+
+================================================================================
+ON - widget named by a macro
+================================================================================
+
+ON WINDOW-CLOSE OF FRAME {&FRAME-NAME}
+DO:
+END.
+
+ON CHOOSE OF BROWSE {&BROWSE-NAME}
+DO:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        frame: (preprocessor_name
+          (identifier))))
+    (do_statement
+      (body)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        browse: (preprocessor_name
+          (identifier))))
+    (do_statement
+      (body))))
+
+================================================================================
+ON - persistent trigger owned by another procedure
+================================================================================
+
+ON F5 OF pHFrame ANYWHERE PERSISTENT RUN CHOOSE-BAFFICHER IN THIS-PROCEDURE.
+
+ON CHOOSE OF btn PERSISTENT RUN ClicOption (INPUT 1) IN pproc.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (anywhere)
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal)))
+    (in_phrase
+      context: (identifier))))
+
+================================================================================
+ON - DELETE against a widget, not a table
+================================================================================
+
+ON DELETE OF FRAME F1 ANYWHERE DO: END.
+ON DELETE OF BROWSE {&BROWSE-NAME} ANYWHERE DO: END.
+ON DELETE OF Grower DO: END.
+ON DELETE OF Grower REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    widget: (widget_phrase
+      frame: (identifier))
+    (anywhere)
+    (do_statement
+      (body)))
+  (on_statement
+    widget: (widget_phrase
+      browse: (preprocessor_name
+        (identifier)))
+    (anywhere)
+    (do_statement
+      (body)))
+  (on_statement
+    object: (identifier)
+    (do_statement
+      (body)))
+  (on_statement
+    object: (identifier)
+    (revert)))
+
+================================================================================
+ON - a trigger RUN whose arguments follow the IN clause
+================================================================================
+
+ON "F4" OF hb PERSISTENT RUN chx IN THIS-PROCEDURE (hb).
+ON "F4" OF hb PERSISTENT RUN chx IN THIS-PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))))
+  (on_statement
+    event: (string_literal)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))))
+
+================================================================================
+ON - database event heads preserve DELETE widget and event-list alternatives
+================================================================================
+
+ON DELETE OF Grower REVERT.
+ON CREATE OF Grower REVERT.
+ON FIND OF Grower OVERRIDE REVERT.
+ON WRITE OF Grower NEW newCustomer OLD oldCustomer OVERRIDE REVERT.
+ON ASSIGN OF Grower.Name OLD VALUE oldName REVERT.
+ON DELETE OF FRAME F1 ANYWHERE DO: END.
+ON DELETE OF BROWSE {&BROWSE-NAME} ANYWHERE DO: END.
+ON DELETE OF MENU main ANYWHERE REVERT.
+ON DELETE OF SUB-MENU child REVERT.
+ON WINDOW-CLOSE, ENDKEY OF {&WINDOW-NAME} ANYWHERE DO: END.
+ON CHOOSE OF btn1 OR LEAVE OF btn2 ANYWHERE REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    object: (identifier)
+    (revert))
+  (on_statement
+    object: (identifier)
+    (revert))
+  (on_statement
+    object: (identifier)
+    (override)
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (override)
+    (revert))
+  (on_statement
+    object: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (referencing_phrase
+      old_field: (identifier))
+    (revert))
+  (on_statement
+    widget: (widget_phrase
+      frame: (identifier))
+    (anywhere)
+    (do_statement
+      (body)))
+  (on_statement
+    widget: (widget_phrase
+      browse: (preprocessor_name
+        (identifier)))
+    (anywhere)
+    (do_statement
+      (body)))
+  (on_statement
+    widget: (widget_phrase
+      menu: (identifier))
+    (anywhere)
+    (revert))
+  (on_statement
+    widget: (widget_phrase
+      menu: (identifier))
+    (revert))
+  (on_statement
+    event: (identifier)
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (preprocessor_name
+          (identifier))))
+    (anywhere)
+    (do_statement
+      (body)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (anywhere)
+    (revert)))
+
+================================================================================
+ON WRITE - optional BUFFER markers in referencing phrases
+================================================================================
+
+ON WRITE OF Grower NEW newCustomer OLD oldCustomer REVERT.
+ON WRITE OF Grower NEW BUFFER newCustomer OLD oldCustomer REVERT.
+ON WRITE OF Grower NEW newCustomer OLD BUFFER oldCustomer REVERT.
+ON WRITE OF Grower NEW BUFFER newCustomer OLD BUFFER oldCustomer REVERT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (revert))
+  (on_statement
+    object: (identifier)
+    (referencing_phrase
+      new_record: (identifier)
+      old_record: (identifier))
+    (revert)))

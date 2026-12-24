@@ -1,0 +1,116 @@
+================================================================================
+VIEW-AS COMBO-BOX
+================================================================================
+
+DEFINE VARIABLE v AS CHARACTER VIEW-AS COMBO-BOX LIST-ITEMS "a", "b" SIZE 10 BY 1 AUTO-COMPLETION UNIQUE-MATCH.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (combo_box_phrase
+        items: (string_literal)
+        items: (string_literal)
+        (size_phrase
+          width: (number_literal)
+          height: (number_literal))
+        (unique_match)))))
+
+================================================================================
+COMBO-BOX - LIST-ITEMS after another option
+================================================================================
+
+DEFINE VARIABLE v AS CHARACTER VIEW-AS COMBO-BOX INNER-LINES 5 LIST-ITEMS "a","b" NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (combo_box_phrase
+        inner_lines: (number_literal)
+        items: (string_literal)
+        items: (string_literal)))
+    (no_undo)))
+
+================================================================================
+COMBO-BOX - LIST-ITEM-PAIRS
+================================================================================
+
+DEFINE VARIABLE cSoil AS CHARACTER VIEW-AS COMBO-BOX LIST-ITEM-PAIRS "Clay",10,"Loam",20,"Sand",30.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (combo_box_phrase
+        label: (string_literal)
+        value: (number_literal)
+        label: (string_literal)
+        value: (number_literal)
+        label: (string_literal)
+        value: (number_literal)))))
+
+================================================================================
+COMBO-BOX - list head preserves items fields and following options
+================================================================================
+
+DEFINE VARIABLE n AS INTEGER VIEW-AS COMBO-BOX LIST-ITEMS -1, 0, 2 SORT NO-UNDO.
+DEFINE VARIABLE s AS CHARACTER VIEW-AS COMBO-BOX LIST-ITEMS "only" DROP-DOWN-LIST.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (combo_box_phrase
+        items: (unary_expression
+          (number_literal))
+        items: (number_literal)
+        items: (number_literal)
+        (sort)))
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (combo_box_phrase
+        items: (string_literal)
+        (drop_down_list)))))
+
+================================================================================
+DISPLAY - COMBO-BOX list head retains signed items and following options
+================================================================================
+
+DISPLAY n VIEW-AS COMBO-BOX LIST-ITEMS -1, 0, 2 SORT.
+DISPLAY s VIEW-AS COMBO-BOX LIST-ITEMS "only" DROP-DOWN-LIST.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      (combo_box_phrase
+        items: (number_literal)
+        items: (number_literal)
+        items: (number_literal)
+        (sort))))
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      (combo_box_phrase
+        items: (string_literal)
+        (drop_down_list)))))

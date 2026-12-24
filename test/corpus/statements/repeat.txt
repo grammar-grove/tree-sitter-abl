@@ -1,0 +1,303 @@
+================================================================================
+REPEAT
+================================================================================
+
+REPEAT:
+  DISPLAY x.
+END.
+
+REPEAT WHILE x < 5:
+  x = x + 1.
+END.
+
+REPEAT UNTIL done:
+  DISPLAY done.
+END.
+
+main: REPEAT ON STOP UNDO, RETURN ERROR "x" ON ERROR UNDO, THROW:
+  LEAVE.
+END.
+
+choose_label: REPEAT:
+  MESSAGE "ok".
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (repeat_statement
+    (body
+      (display_statement
+        record: (identifier))))
+  (repeat_statement
+    condition: (binary_expression
+      (identifier)
+      (number_literal))
+    (body
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (binary_expression
+          (identifier)
+          (number_literal)))))
+  (repeat_statement
+    condition: (identifier)
+    (body
+      (display_statement
+        record: (identifier))))
+  (repeat_statement
+    label: (identifier)
+    (on_stop_phrase
+      error_value: (string_literal))
+    (on_error_phrase)
+    (body
+      (leave_statement)))
+  (repeat_statement
+    label: (identifier)
+    (body
+      (message_statement
+        (string_literal)))))
+
+================================================================================
+REPEAT - options
+================================================================================
+
+REPEAT WITH FRAME fTide ON END-KEY UNDO, LEAVE:
+  HIDE FRAME fTide.
+END.
+
+REPEAT ON ENDKEY UNDO, RETURN NO-APPLY:
+  MESSAGE "bailing".
+END.
+
+REPEAT QUERY-TUNING (DEBUG EXTENDED NO-DEBUG CACHE-SIZE 4 INDEX-HINT NO-INDEX-HINT BIND-WHERE NO-BIND-WHERE LOOKAHEAD NO-LOOKAHEAD SEPARATE-CONNECTION NO-SEPARATE-CONNECTION JOIN-BY-SQLDB NO-JOIN-BY-SQLDB):
+DISPLAY "h".
+END.
+
+REPEAT h = 6 TO 24 BY 6 TRANSACTION STOP-AFTER 2 ON QUIT UNDO, LEAVE:
+DISPLAY h.
+END.
+
+REPEAT FOR Port PRESELECT EACH Port BREAK BY Port.Name:
+FIND NEXT Port.
+UPDATE Port.Country.
+END.
+
+DEFINE VARIABLE Order-Of-Day AS INTEGER NO-UNDO FORMAT "9".
+FORM SKIP(4)
+"1 - Sail" at 10
+"2 - Berth" at 10
+"Signal" TO 8 Order-Of-Day AUTO-RETURN
+HEADER "Harbour Office" "Watch Board" AT 22
+WITH NO-BOX NO-LABELS CENTERED FRAME menu.
+
+REPEAT ON ENDKEY UNDO, RETRY:
+  HIDE FRAME menu.
+  UPDATE Order-Of-Day WITH FRAME menu.
+  CASE(Order-Of-Day):
+    WHEN 1 THEN RUN sail.p.
+    WHEN 2 THEN RUN berth.p.
+    WHEN 9 THEN LEAVE.
+  OTHERWISE DO:
+    MESSAGE "Signal not understood.".
+    BELL.
+    END.
+  END CASE.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (repeat_statement
+    (frame_phrase
+      frame: (identifier))
+    (on_endkey_phrase)
+    (body
+      (hide_statement
+        (widget_phrase
+          frame: (identifier)))))
+  (repeat_statement
+    (on_endkey_phrase)
+    (body
+      (message_statement
+        (string_literal))))
+  (repeat_statement
+    (query_tuning_phrase
+      (no_debug)
+      cache_size: (number_literal)
+      (index_hint)
+      (no_index_hint)
+      (bind_where)
+      (no_bind_where)
+      (lookahead)
+      (no_lookahead)
+      (separate_connection)
+      (no_separate_connection)
+      (join_by_sqldb)
+      (no_join_by_sqldb))
+    (body
+      (display_statement
+        (field
+          field: (string_literal)))))
+  (repeat_statement
+    variable: (identifier)
+    start: (number_literal)
+    end: (number_literal)
+    step: (number_literal)
+    (transaction)
+    (stop_after_phrase
+      time: (number_literal))
+    (on_quit_phrase)
+    (body
+      (display_statement
+        record: (identifier))))
+  (repeat_statement
+    (for_phrase
+      record: (identifier))
+    (preselect_phrase
+      (preselect_record_list
+        (preselect_record
+          (record_phrase
+            record: (identifier))))
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body
+      (find_statement
+        (next)
+        table: (identifier))
+      (update_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier))))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (form_statement
+    (form_item
+      skip: (number_literal))
+    (form_item
+      field: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (string_literal))
+    (form_item
+      field: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (frame_phrase
+      (no_box)
+      (no_labels)
+      (centered)
+      frame: (identifier)))
+  (repeat_statement
+    (on_endkey_phrase)
+    (body
+      (hide_statement
+        (widget_phrase
+          frame: (identifier)))
+      (update_statement
+        (field
+          field: (identifier))
+        (frame_phrase
+          frame: (identifier)))
+      (case_statement
+        (parenthesized_expression
+          (identifier))
+        (case_when_phrase
+          condition: (number_literal)
+          (run_statement
+            procedure: (procedure_name)))
+        (case_when_phrase
+          condition: (number_literal)
+          (run_statement
+            procedure: (procedure_name)))
+        (case_when_phrase
+          condition: (number_literal)
+          (leave_statement))
+        (case_otherwise_phrase
+          (do_statement
+            (body
+              (message_statement
+                (string_literal))
+              (bell_statement))))))))
+
+================================================================================
+REPEAT - FOR, PRESELECT, and QUERY-TUNING prefix
+================================================================================
+
+REPEAT FOR Grower PRESELECT EACH Grower QUERY-TUNING (LOOKAHEAD):
+  LEAVE.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (repeat_statement
+    (for_phrase
+      record: (identifier))
+    (preselect_phrase
+      (preselect_record_list
+        (preselect_record
+          (record_phrase
+            record: (identifier)))))
+    (query_tuning_phrase
+      (lookahead))
+    (body
+      (leave_statement))))
+
+================================================================================
+REPEAT - TRANSACTION and WHILE in either order
+================================================================================
+
+REPEAT TRANSACTION WHILE x = 1:
+  LEAVE.
+END.
+REPEAT WHILE x = 1 TRANSACTION:
+  LEAVE.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (repeat_statement
+    (transaction)
+    condition: (binary_expression
+      (identifier)
+      (number_literal))
+    (body
+      (leave_statement)))
+  (repeat_statement
+    condition: (binary_expression
+      (identifier)
+      (number_literal))
+    (transaction)
+    (body
+      (leave_statement))))

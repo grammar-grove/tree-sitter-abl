@@ -1,0 +1,84 @@
+================================================================================
+AGGREGATE
+================================================================================
+
+AGGREGATE iCount = COUNT(GrowerNum) FOR Grower.
+AGGREGATE dTotal = TOTAL(Stock) iCount = COUNT(GrowerNum) FOR Grower.
+AGGREGATE dAvg = AVERAGE(Amount) FOR Harvest WHERE Status = "A".
+AGGREGATE iMax = MAXIMUM(Qty) iMin = MINIMUM(Qty) FOR PickLine.
+AGGREGATE Stats.TotalBalance = TOTAL(Grower.Stock) FOR Grower WHERE Grower.Active = TRUE.
+AGGREGATE iCount = COUNT(GrowerNum) FOR Grower WHERE GrowerNum > 0.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (aggregate_statement
+    target: (identifier)
+    field: (identifier)
+    table: (identifier))
+  (aggregate_statement
+    target: (identifier)
+    field: (identifier)
+    target: (identifier)
+    field: (identifier)
+    table: (identifier))
+  (aggregate_statement
+    target: (identifier)
+    field: (identifier)
+    table: (identifier)
+    (where_phrase
+      condition: (binary_expression
+        (identifier)
+        (string_literal))))
+  (aggregate_statement
+    target: (identifier)
+    field: (identifier)
+    target: (identifier)
+    field: (identifier)
+    table: (identifier))
+  (aggregate_statement
+    target: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    field: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    table: (identifier)
+    (where_phrase
+      condition: (binary_expression
+        (qualified_name
+          left: (identifier)
+          right: (identifier))
+        (boolean_literal))))
+  (aggregate_statement
+    target: (identifier)
+    field: (identifier)
+    table: (identifier)
+    (where_phrase
+      condition: (binary_expression
+        (identifier)
+        (number_literal)))))
+
+================================================================================
+AGGREGATE with qualified field and compound WHERE
+================================================================================
+
+AGGREGATE dTotal = TOTAL(Grower.Stock) FOR Grower WHERE Region EQ "North" AND Village EQ "Upper Lode".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (aggregate_statement
+    target: (identifier)
+    field: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    table: (identifier)
+    (where_phrase
+      condition: (binary_expression
+        (binary_expression
+          (identifier)
+          (string_literal))
+        (binary_expression
+          (identifier)
+          (string_literal))))))

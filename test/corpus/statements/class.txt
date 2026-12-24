@@ -1,0 +1,1065 @@
+================================================================================
+CLASS
+================================================================================
+
+INTERFACE Harbour.Contract.IMoorable:
+  METHOD PUBLIC IMoorable Moor (INPUT oLine AS MooringLine).
+END INTERFACE.
+
+CLASS Tug:
+  METHOD PUBLIC VOID tow():
+    RETURN.
+  END METHOD.
+END CLASS.
+
+CLASS HarbourTug INHERITS Tug:
+  METHOD PUBLIC OVERRIDE VOID tow():
+    RETURN.
+  END METHOD.
+END CLASS.
+
+CLASS Pilot:
+  METHOD PUBLIC CHARACTER readLog(BUFFER bLog FOR PilotLog):
+    RETURN "".
+  END METHOD.
+  METHOD PUBLIC VOID swapRoster(INPUT-OUTPUT DATASET-HANDLE hRoster):
+    RETURN.
+  END METHOD.
+  METHOD PUBLIC VOID sendRoster(
+      OUTPUT TABLE FOR ttWatch APPEND BIND BY-VALUE BY-REFERENCE):
+    RETURN.
+  END METHOD.
+END CLASS.
+
+CLASS FerryLedger:
+  CONSTRUCTOR PUBLIC FerryLedger(vesselName AS CHAR):
+    MESSAGE "ledger for " + vesselName.
+  END CONSTRUCTOR.
+
+  METHOD PUBLIC VOID sound(  ).
+    MESSAGE "horn".
+  END METHOD.
+
+  METHOD PUBLIC VOID importSailings(
+      INPUT sourceFile AS CHAR,
+      INPUT rowCap AS INTEGER,
+      OUTPUT TABLE-HANDLE hSailings):
+    RETURN.
+  END METHOD.
+
+  DEFINE PRIVATE PROPERTY HOME_PORT AS CHAR NO-UNDO INIT "Skerry"
+    GET.
+    SET.
+
+  DEFINE PUBLIC PROPERTY Aboard AS INTEGER NO-UNDO
+    GET.
+    SET.
+
+  DEFINE PUBLIC PROPERTY Load AS INTEGER NO-UNDO
+    GET:
+      RETURN Aboard.
+    END GET.
+    SET (tonnes AS INTEGER, former AS INTEGER, altered AS LOGICAL):
+      Aboard = tonnes.
+    END SET.
+
+  VAR PUBLIC CHAR Skipper.
+  VAR PRIVATE INT64 MAX_CARS = 36.
+  VAR PROTECTED INT64 MAX_VANS = 4.
+
+  @Test.
+  METHOD PUBLIC VOID castOff():
+    oHorn = NEW Horn().
+  END METHOD.
+END CLASS.
+
+CLASS NightFerry:
+  CONSTRUCTOR PUBLIC NightFerry():
+    MESSAGE "lamps lit".
+  END METHOD.
+  DESTRUCTOR PUBLIC NightFerry():
+    MESSAGE "lamps out".
+  END DESTRUCTOR.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (interface_definition
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (interface_body_item
+      (method_definition
+        (access_modifier)
+        type: (identifier)
+        name: (identifier)
+        (parameters
+          (parameter
+            name: (identifier)
+            type: (identifier))))))
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (return_statement))))
+  (class_definition
+    name: (identifier)
+    super: (identifier)
+    (method_definition
+      (access_modifier)
+      (override_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (return_statement))))
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          buffer: (identifier)
+          table: (identifier)))
+      (body
+        (return_statement
+          value: (string_literal))))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          dataset_handle: (identifier)))
+      (body
+        (return_statement)))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          table: (identifier)
+          (append)
+          (bind)
+          (by_value)
+          (by_reference)))
+      (body
+        (return_statement))))
+  (class_definition
+    name: (identifier)
+    (constructor_definition
+      (access_modifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier)))
+      (body
+        (message_statement
+          (binary_expression
+            (string_literal)
+            (identifier)))))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (message_statement
+          (string_literal))))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier))
+        (parameter
+          name: (identifier)
+          type: (identifier))
+        (parameter
+          table_handle: (identifier)))
+      (body
+        (return_statement)))
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      initial: (string_literal))
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo))
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (return_statement
+        value: (identifier))
+      (property_set_parameter_list
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier))
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier))
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (identifier)))
+    (var_statement
+      (access_modifier)
+      type: (identifier)
+      (variable
+        name: (identifier)))
+    (var_statement
+      (access_modifier)
+      type: (identifier)
+      (variable
+        name: (identifier)
+        initializer: (number_literal)))
+    (var_statement
+      (access_modifier)
+      type: (identifier)
+      (variable
+        name: (identifier)
+        initializer: (number_literal)))
+    (annotation
+      name: (identifier))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (new_expression
+            type: (identifier)
+            (arguments))))))
+  (class_definition
+    name: (identifier)
+    (constructor_definition
+      (access_modifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (message_statement
+          (string_literal))))
+    (destructor_definition
+      (access_modifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (message_statement
+          (string_literal))))))
+
+================================================================================
+CLASS - Events and Widget Definitions
+================================================================================
+
+CLASS KioskScreen:
+  DEFINE PUBLIC EVENT GateClosed SIGNATURE VOID (INPUT gate AS INTEGER).
+  DEFINE RECTANGLE frameLine SIZE 52 BY 6.
+  DEFINE SUB-MENU smHelp
+    MENU-ITEM miFares LABEL "Fares".
+  DEFINE MENU mnuKiosk MENUBAR
+    MENU-ITEM miBuy LABEL "Buy"
+    MENU-ITEM miRefund LABEL "Refund".
+  DEFINE PRIVATE FRAME fSailing Sailing.Route Sailing.Departs.
+  DEFINE PRIVATE BROWSE brSailings QUERY qSailings
+    DISPLAY Sailing.Route Sailing.Departs.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (event_definition
+      (access_modifier)
+      name: (identifier)
+      (signature
+        name: (identifier)
+        type: (identifier)))
+    (rectangle_definition
+      name: (identifier)
+      (size_phrase
+        width: (number_literal)
+        height: (number_literal)))
+    (submenu_definition
+      name: (identifier)
+      (menu_element
+        (menu_item
+          name: (identifier)
+          label: (string_literal))))
+    (menu_definition
+      name: (identifier)
+      (menubar)
+      (menu_item
+        name: (identifier)
+        label: (string_literal))
+      (menu_item
+        name: (identifier)
+        label: (string_literal)))
+    (frame_definition
+      (access_modifier)
+      name: (identifier)
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (browse_definition
+      (access_modifier)
+      name: (identifier)
+      query: (identifier)
+      (column
+        column: (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (column
+        column: (qualified_name
+          left: (identifier)
+          right: (identifier))))))
+
+================================================================================
+CLASS - Options and ABSTRACT method
+================================================================================
+
+ABSTRACT SERIALIZABLE CLASS MyPkg.Tools.AbstractThing
+  INHERITS BaseThing
+  IMPLEMENTS IFoo, IBar
+  USE-WIDGET-POOL:
+  METHOD PUBLIC ABSTRACT VOID DoIt().
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (abstract)
+    (serializable)
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    super: (identifier)
+    interface: (identifier)
+    interface: (identifier)
+    (use_widget_pool)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters))))
+
+================================================================================
+THIS-OBJECT method call and chained access
+================================================================================
+
+CLASS Gardener:
+  METHOD PUBLIC VOID Transplant():
+    THIS-OBJECT:Move(BUFFER bFrom, BUFFER bTo).
+    THIS-OBJECT:getTray():Move(BUFFER bFrom).
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body
+        (expression_statement
+          (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments
+              (argument
+                name: (identifier))
+              (argument
+                name: (identifier)))))
+        (expression_statement
+          (function_call
+            function: (object_access
+              left: (function_call
+                function: (object_access
+                  left: (identifier)
+                  right: (identifier))
+                (arguments))
+              right: (identifier))
+            (arguments
+              (argument
+                name: (identifier)))))))))
+
+================================================================================
+CLASS - Period body opener
+================================================================================
+
+CLASS DotBody.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)))
+
+================================================================================
+PROPERTY - paired accessor headers preserve modifiers and parameter bodies
+================================================================================
+
+CLASS Accessors:
+  DEFINE PUBLIC PROPERTY Value AS CHARACTER NO-UNDO
+    PROTECTED GET():
+      RETURN "value".
+    END GET.
+    PRIVATE SET(INPUT newValue AS CHARACTER):
+      Value = newValue.
+    END SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (access_modifier)
+      (return_statement
+        value: (string_literal))
+      (access_modifier)
+      (property_set_parameter_list
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (identifier)))))
+
+================================================================================
+PROPERTY - accessor with empty parentheses
+================================================================================
+
+CLASS Foo:
+  DEFINE PUBLIC PROPERTY p AS CHARACTER NO-UNDO
+    GET():
+      RETURN "".
+    END GET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (return_statement
+        value: (string_literal)))))
+
+================================================================================
+PROPERTY - accessor with its own access modifier
+================================================================================
+
+CLASS Foo:
+  DEFINE PUBLIC PROPERTY p AS CHARACTER NO-UNDO
+    PROTECTED SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (access_modifier))))
+
+================================================================================
+PROPERTY - accessor parameter with a direction
+================================================================================
+
+CLASS Foo:
+  DEFINE PUBLIC PROPERTY p AS CHARACTER NO-UNDO
+    GET(INPUT i AS INTEGER):
+      RETURN "".
+    END GET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (property_set_parameter_list
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier)))
+      (return_statement
+        value: (string_literal)))))
+
+================================================================================
+DESTRUCTOR - closed with END METHOD
+================================================================================
+
+CLASS Foo:
+  DESTRUCTOR Foo():
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (destructor_definition
+      name: (identifier)
+      (parameters)
+      (body))))
+
+================================================================================
+CLASS - routine-level error scope in the body
+================================================================================
+
+CLASS Gardener:
+  ROUTINE-LEVEL ON ERROR UNDO, THROW.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (error_scope_statement
+      (error_scope_type)
+      (on_error_phrase))))
+
+================================================================================
+PROPERTY - extent after the options, OVERRIDE first, setter with two parameters
+================================================================================
+
+CLASS a:
+  DEFINE PUBLIC PROPERTY I-MOIS AS CHARACTER NO-UNDO EXTENT 12
+    GET.
+    SET.
+
+  DEFINE OVERRIDE PROTECTED PROPERTY DescriptionComposant AS CHARACTER INIT "Fam" NO-UNDO
+    GET.
+
+  DEFINE PUBLIC PROPERTY p AS CHARACTER NO-UNDO
+    GET.
+    SET(INPUT pValeur AS CHARACTER, INPUT pIndice AS INTEGER):
+      x = 1.
+    END SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (extent_phrase
+        size: (number_literal)))
+    (property_definition
+      (override_modifier)
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      initial: (string_literal)
+      (no_undo))
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (property_set_parameter_list
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier))
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (number_literal)))))
+
+================================================================================
+CLASS - METHOD whose modifier comes from a macro
+================================================================================
+
+CLASS Pkg.Foo:
+  METHOD {&PACKAGE-PROTECTED} OVERRIDE VOID CreateRecord(INPUT pBufferName AS CHARACTER):
+  END METHOD.
+  METHOD PUBLIC OVERRIDE VOID Ordinaire():
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (method_definition
+      (preprocessor_name
+        (identifier))
+      (override_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier)))
+      (body))
+    (method_definition
+      (access_modifier)
+      (override_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body))))
+
+================================================================================
+CLASS - PROPERTY whose modifier comes from a macro
+================================================================================
+
+CLASS Gardener:
+  DEFINE {&package-protected} PROPERTY isDormant AS LOGICAL NO-UNDO GET. SET.
+  DEFINE PUBLIC PROPERTY isHardy AS LOGICAL NO-UNDO GET. SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (preprocessor_name
+        (identifier))
+      name: (identifier)
+      type: (identifier)
+      (no_undo))
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo))))
+
+================================================================================
+CLASS - a method returning an array, with and without an extent size
+================================================================================
+
+CLASS Foo:
+  METHOD PROTECTED CHARACTER EXTENT M():
+  END METHOD.
+  METHOD PROTECTED CHARACTER EXTENT 5 N():
+  END METHOD.
+  METHOD PROTECTED CHARACTER EXTENT kMax O():
+  END METHOD.
+  METHOD PROTECTED CHARACTER P():
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      size: (number_literal)
+      name: (identifier)
+      (parameters)
+      (body))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      size: (identifier)
+      name: (identifier)
+      (parameters)
+      (body))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body))))
+
+================================================================================
+CLASS - full-line macro pragma between members
+================================================================================
+
+CLASS Foo:
+  {&_proparse_ prolint-nowarn(varusage)}
+  METHOD PUBLIC VOID Bar(INPUT pRequest AS CHARACTER):
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (constant
+      (identifier)
+      value: (preprocessor_value))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier)))
+      (body))))
+
+================================================================================
+PROPERTY - access modifier directly followed by NON-SERIALIZABLE
+================================================================================
+
+CLASS Gardener:
+
+    DEFINE PUBLIC NON-SERIALIZABLE PROPERTY LastFault AS CHARACTER NO-UNDO
+        GET.
+        PRIVATE SET.
+
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (access_modifier))))
+
+================================================================================
+PROPERTY - protected access directly followed by SERIALIZABLE
+================================================================================
+
+CLASS Gardener:
+
+    DEFINE PROTECTED SERIALIZABLE PROPERTY Nickname AS CHARACTER NO-UNDO
+        GET.
+        PRIVATE SET.
+
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (access_modifier))))
+
+================================================================================
+PROPERTY - macro accessor modifier
+================================================================================
+
+CLASS Foo:
+
+    DEFINE PUBLIC PROPERTY HTableEntity AS HANDLE NO-UNDO
+        GET.
+        {&PACKAGE-PROTECTED}
+            SET.
+
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo)
+      (preprocessor_name
+        (identifier)))))
+
+================================================================================
+CLASS - full-line macro pragma followed by a trailing comment
+================================================================================
+
+CLASS Foo:
+  {&_proparse_ prolint-nowarn(varusage)} // suppressed for a reason
+  METHOD PUBLIC VOID Bar():
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (constant
+      (identifier)
+      value: (preprocessor_value))
+    (comment
+      (line_comment))
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters)
+      (body))))
+
+================================================================================
+CONSTRUCTOR and EVENT - macro access modifier
+================================================================================
+
+CLASS Gardener:
+
+    CONSTRUCTOR {&PACKAGE-PROTECTED} Gardener(INPUT shift AS Rota):
+    END CONSTRUCTOR.
+
+    DEFINE {&PACKAGE-PROTECTED} EVENT Rested SIGNATURE VOID ().
+
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (constructor_definition
+      (preprocessor_name
+        (identifier))
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier)))
+      (body))
+    (event_definition
+      (preprocessor_name
+        (identifier))
+      name: (identifier)
+      (signature))))
+
+================================================================================
+CLASS - property and parameter types share optional CLASS without changing fields
+================================================================================
+
+CLASS Basket:
+  DEFINE PUBLIC PROPERTY Item AS CLASS Progress.Lang.Object GET. SET.
+  CONSTRUCTOR PUBLIC Basket (INPUT produce AS CLASS Progress.Lang.Object EXTENT):
+  END CONSTRUCTOR.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (qualified_name
+        left: (identifier)
+        right: (identifier)
+        right: (identifier)))
+    (constructor_definition
+      (access_modifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (qualified_name
+            left: (identifier)
+            right: (identifier)
+            right: (identifier))))
+      (body))))
+
+================================================================================
+PROPERTY - standalone and prefixed OVERRIDE modifier tails
+================================================================================
+
+CLASS PropertyModifiers:
+  DEFINE OVERRIDE PROPERTY First AS INTEGER GET. SET.
+  DEFINE OVERRIDE PROTECTED PROPERTY Second AS CHARACTER NO-UNDO GET.
+  DEFINE OVERRIDE SERIALIZABLE PROPERTY Third AS INTEGER GET. SET.
+  DEFINE OVERRIDE PROTECTED NON-SERIALIZABLE PROPERTY Fourth AS CHARACTER GET.
+  DEFINE PUBLIC STATIC OVERRIDE PROTECTED SERIALIZABLE PROPERTY Fifth AS INTEGER GET. SET.
+  DEFINE FINAL PUBLIC OVERRIDE PRIVATE NON-SERIALIZABLE PROPERTY Sixth AS INTEGER GET. SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (override_modifier)
+      name: (identifier)
+      type: (identifier))
+    (property_definition
+      (override_modifier)
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (no_undo))
+    (property_definition
+      (override_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier))
+    (property_definition
+      (override_modifier)
+      (access_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier))
+    (property_definition
+      (access_modifier)
+      (static_modifier)
+      (override_modifier)
+      (access_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier))
+    (property_definition
+      (final_modifier)
+      (access_modifier)
+      (override_modifier)
+      (access_modifier)
+      (serialization_modifier)
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+CLASS - method AS and LIKE parameters with sized and unsized extents
+================================================================================
+
+CLASS Sample:
+  METHOD PUBLIC VOID M(INPUT a AS INTEGER EXTENT 5, INPUT b AS INTEGER EXTENT, INPUT c LIKE a EXTENT 3, INPUT d LIKE a EXTENT):
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (identifier)
+          size: (number_literal))
+        (parameter
+          name: (identifier)
+          type: (identifier))
+        (parameter
+          name: (identifier)
+          like: (identifier)
+          size: (number_literal))
+        (parameter
+          name: (identifier)
+          like: (identifier)))
+      (body))))
+
+================================================================================
+PROPERTY - getter without a closing keyword followed by a setter
+================================================================================
+
+CLASS Accessors:
+  DEFINE PUBLIC PROPERTY Value AS INTEGER
+    GET():
+      RETURN 0.
+    END.
+    SET(INPUT newValue AS INTEGER):
+      Value = newValue.
+    END SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    name: (identifier)
+    (property_definition
+      (access_modifier)
+      name: (identifier)
+      type: (identifier)
+      (return_statement
+        value: (number_literal))
+      (property_set_parameter_list
+        (property_set_parameter
+          name: (identifier)
+          type: (identifier)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (identifier)))))

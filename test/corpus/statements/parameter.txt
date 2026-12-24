@@ -1,0 +1,938 @@
+================================================================================
+PARAMETER DEFINITION - Direction Modifiers
+================================================================================
+
+DEFINE INPUT PARAMETER p1 AS CHARACTER.
+DEFINE OUTPUT PARAMETER p2 AS INTEGER.
+DEFINE INPUT-OUTPUT PARAMETER p3 AS DECIMAL.
+DEFINE RETURN PARAMETER pResult AS LOGICAL.
+DEF RETURN PARAMETER retval AS INTEGER NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - AS Type Phrase with CLASS
+================================================================================
+
+DEFINE INPUT PARAMETER pCust AS CLASS Grower.
+DEFINE OUTPUT PARAMETER pHnd AS HANDLE.
+DEFINE INPUT-OUTPUT PARAMETER pObj AS CLASS Some.Type.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+PARAMETER DEFINITION - LIKE Phrase
+================================================================================
+
+DEFINE INPUT PARAMETER pName LIKE Grower.Name.
+DEFINE OUTPUT PARAMETER pCode LIKE Grower.GrowerNum.
+DEFINE INPUT-OUTPUT PARAMETER pField LIKE SalesOrderDetail.LineNum.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (parameter_definition
+    name: (identifier)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (parameter_definition
+    name: (identifier)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+PARAMETER DEFINITION - EXTENT Phrase
+================================================================================
+
+DEFINE INPUT PARAMETER pArray AS CHARACTER EXTENT.
+DEFINE INPUT PARAMETER pArray10 AS INTEGER EXTENT 10.
+DEFINE OUTPUT PARAMETER pArraySize AS DECIMAL EXTENT {&MAX_SIZE}.
+DEFINE INPUT-OUTPUT PARAMETER pIds AS INTEGER EXTENT ?.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (number_literal)))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (preprocessor_name
+        (identifier))))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (null_literal))))
+
+================================================================================
+PARAMETER DEFINITION - INITIAL Option
+================================================================================
+
+DEFINE INPUT PARAMETER pName AS CHARACTER INITIAL "Test".
+DEFINE INPUT PARAMETER pNum AS INTEGER INITIAL 100.
+DEFINE OUTPUT PARAMETER pArray AS INTEGER EXTENT 3 INITIAL [1, 2, 3].
+DEFINE INPUT-OUTPUT PARAMETER pVals AS DECIMAL INITIAL [] NO-UNDO.
+DEF INPUT PARAMETER pNull AS CHARACTER INITIAL ?.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    initial: (string_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    initial: (number_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (number_literal))
+    initial: (number_literal)
+    initial: (number_literal)
+    initial: (number_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    initial: (null_literal)))
+
+================================================================================
+PARAMETER DEFINITION - LABEL Option
+================================================================================
+
+DEFINE INPUT PARAMETER pLabel AS CHARACTER LABEL "Parameter Label".
+DEFINE OUTPUT PARAMETER pMulti AS INTEGER LABEL "First", "Second", "Third".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    label: (string_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    label: (string_literal)
+    label: (string_literal)
+    label: (string_literal)))
+
+================================================================================
+PARAMETER DEFINITION - FORMAT Option
+================================================================================
+
+DEFINE INPUT PARAMETER pCode AS CHARACTER FORMAT "x(10)".
+DEFINE OUTPUT PARAMETER pNum AS DECIMAL FORMAT "z,zzz.99".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    format: (string_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    format: (string_literal)))
+
+================================================================================
+PARAMETER DEFINITION - NO-UNDO Option
+================================================================================
+
+DEFINE INPUT PARAMETER pVal AS INTEGER NO-UNDO.
+DEFINE INPUT-OUTPUT PARAMETERpData AS CHARACTER NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - BY-VALUE Option
+================================================================================
+
+DEFINE INPUT PARAMETER TABLE-HANDLE hTable BY-VALUE.
+DEFINE INPUT-OUTPUT PARAMETER DATASET-HANDLE hData BY-VALUE NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table_handle: (identifier)
+    (by_value))
+  (parameter_definition
+    dataset_handle: (identifier)
+    (by_value)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - BY-REFERENCE Option
+================================================================================
+
+DEFINE INPUT PARAMETER TABLE-HANDLE hTable BY-REFERENCE.
+DEFINE INPUT-OUTPUT PARAMETER DATASET-HANDLE hData BY-REFERENCE BIND.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table_handle: (identifier)
+    (by_reference))
+  (parameter_definition
+    dataset_handle: (identifier)
+    (by_reference)
+    (bind)))
+
+================================================================================
+PARAMETER DEFINITION - APPEND Option
+================================================================================
+
+DEFINE INPUT PARAMETER TABLE FOR ttOrders APPEND.
+DEFINE OUTPUT PARAMETER DATASET FOR dsAudit APPEND BIND.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table: (identifier)
+    (append))
+  (parameter_definition
+    dataset: (identifier)
+    (append)
+    (bind)))
+
+================================================================================
+PARAMETER DEFINITION - BIND Option
+================================================================================
+
+DEFINE INPUT-OUTPUT PARAMETER TABLE-HANDLE hTable BIND.
+DEFINE OUTPUT PARAMETER DATASET-HANDLE hData BIND NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table_handle: (identifier)
+    (bind))
+  (parameter_definition
+    dataset_handle: (identifier)
+    (bind)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - TABLE and DATASET Parameters
+================================================================================
+
+DEFINE INPUT PARAMETER TABLE FOR ttCustomer.
+DEFINE OUTPUT PARAMETER TABLE FOR ttOrder NO-UNDO.
+DEFINE INPUT-OUTPUT PARAMETER TABLE FOR ttLine NO-UNDO.
+DEFINE INPUT PARAMETER DATASET FOR dsInventory.
+DEFINE OUTPUT PARAMETER DATASET-HANDLE hDataset.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table: (identifier))
+  (parameter_definition
+    table: (identifier)
+    (no_undo))
+  (parameter_definition
+    table: (identifier)
+    (no_undo))
+  (parameter_definition
+    dataset: (identifier))
+  (parameter_definition
+    dataset_handle: (identifier)))
+
+================================================================================
+PARAMETER DEFINITION - BUFFER Parameters
+================================================================================
+
+DEFINE PARAMETER BUFFER pCust FOR Grower.
+DEFINE PARAMETER BUFFER pTemp FOR TEMP-TABLE ttHarvest PRESELECT.
+DEFINE PARAMETER BUFFER bufCustomer FOR Grower PRESELECT.
+DEFINE PARAMETER BUFFER bufTemp FOR TEMP-TABLE ttData PRESELECT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    table: (identifier))
+  (parameter_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (parameter_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (parameter_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect)))
+
+================================================================================
+PARAMETER DEFINITION - BUFFER table names and modifiers
+================================================================================
+
+DEFINE PARAMETER BUFFER bDb FOR nursery.Grower.
+DEFINE PARAMETER BUFFER bTemp FOR TEMP-TABLE ttHarvest.
+DEF PARAM BUFFER bSelected FOR TEMP-TABLE ttHarvest PRESELECT.
+DEFINE PARAMETER BUFFER bQualified FOR nursery.Harvest PRESELECT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (parameter_definition
+    name: (identifier)
+    table: (identifier))
+  (parameter_definition
+    name: (identifier)
+    table: (identifier)
+    (preselect))
+  (parameter_definition
+    name: (identifier)
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (preselect)))
+
+================================================================================
+PARAMETER DEFINITION - Combinations
+================================================================================
+
+DEFINE INPUT PARAMETER pCombo AS INTEGER FORMAT ">>>>9" INITIAL 0 LABEL "Count" NO-UNDO.
+DEFINE OUTPUT PARAMETER pArr AS INTEGER EXTENT 10 INITIAL [1,2,3] LABEL "Array" FORMAT "zz9".
+DEF INPUT-OUTPUT PARAMETER pStr LIKE Grower.Name INITIAL "" NO-UNDO.
+DEFINE INPUT PARAMETER pClass AS CLASS Grower NO-UNDO.
+DEFINE RETURN PARAMETER pRes AS LOGICAL NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    format: (string_literal)
+    initial: (number_literal)
+    label: (string_literal)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (number_literal))
+    initial: (number_literal)
+    initial: (number_literal)
+    initial: (number_literal)
+    label: (string_literal)
+    format: (string_literal))
+  (parameter_definition
+    name: (identifier)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    initial: (string_literal)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION and missing options
+================================================================================
+
+DEFINE INPUT PARAMETER pDecks AS INTEGER EXTENT 0.
+DEFINE OUTPUT PARAMETER DATASET-HANDLE hRosterSet BIND BY-VALUE.
+DEFINE INPUT PARAMETER DATASET FOR dsRoster APPEND BY-VALUE.
+DEFINE OUTPUT PARAMETER TABLE-HANDLE hWatchOut BY-VALUE.
+DEFINE INPUT PARAMETER TABLE-HANDLE hWatch BY-VALUE BIND.
+DEFINE INPUT PARAMETER pVessel AS CLASS Harbour.Fleet.Vessel.
+DEFINE INPUT PARAMETER pNative AS HANDLE TO LONG.
+DEFINE INPUT PARAMETER pDraught AS DECIMAL DECIMALS 1.
+DEFINE INPUT PARAMETER pTitle AS CHARACTER COLUMN-LABEL "Route".
+DEFINE INPUT PARAMETER pLoose AS CHARACTER NOT CASE-SENSITIVE.
+DEFINE INPUT PARAMETER pExact AS CHARACTER CASE-SENSITIVE.
+
+PROCEDURE HornBoxA EXTERNAL "horn32.dll":
+DEFINE INPUT PARAMETER parent AS LONG.
+DEFINE INPUT PARAMETER prompt-text AS CHARACTER.
+DEFINE INPUT PARAMETER caption-text AS CHARACTER.
+DEFINE INPUT PARAMETER mode AS LONG.
+DEFINE RETURN PARAMETER clicked AS LONG.
+END.
+RUN HornBoxA (0, "Sound the horn?", "Bridge", 0, OUTPUT clicked).
+MESSAGE "Horn ready"
+VIEW-AS ALERT-BOX MESSAGE BUTTONS OK TITLE "Bridge".
+DEFINE VARIABLE clicked AS INTEGER NO-UNDO.
+
+PROCEDURE findBerth:
+DEFINE PARAMETER BUFFER bSlot FOR Berth.
+DEFINE INPUT PARAMETER hEntry AS HANDLE NO-UNDO.
+FIND bSlot WHERE bSlot.BerthNum =
+INTEGER(hEntry:SCREEN-VALUE) NO-LOCK NO-ERROR.
+IF NOT AVAILABLE bSlot THEN DO:
+RETURN ERROR.
+MESSAGE "No such berth." VIEW-AS ALERT-BOX.
+END.
+END.
+
+DEFINE BUTTON btnBerth LABEL "Find berth".
+DO WITH FRAME fDock WITH SIDE-LABELS:
+ENABLE Berth.BerthNum btnBerth.
+ON ENTRY OF Berth.BerthNum DO:
+HIDE MESSAGE.
+END.
+ON CHOOSE OF btnBerth DO:
+RUN findBerth (Berth.BerthNum:HANDLE, BUFFER Berth).
+IF NOT ERROR-STATUS:ERROR THEN
+DISPLAY Berth EXCEPT Berth.Notes WITH SIDE-LABELS.
+END.
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW.
+END.
+
+DEFINE INPUT-OUTPUT PARAMETER aboard AS INTEGER NO-UNDO.
+DEFINE VARIABLE joining AS INTEGER NO-UNDO.
+PROMPT-FOR joining LABEL "Boarding now".
+ASSIGN joining.
+aboard = aboard + joining.
+
+FOR EACH Lane:
+DISPLAY Lane.Marshal Lane.Cars WITH 1 DOWN.
+queued = Lane.Cars.
+RUN marshal-lane.p (INPUT-OUTPUT queued).
+Lane.Cars = queued.
+END.
+
+DEFINE OUTPUT PARAMETER takings AS DECIMAL NO-UNDO.
+DEFINE OUTPUT PARAMETER remark AS CHARACTER NO-UNDO.
+DEFINE INPUT PARAMETER float-cash AS INTEGER NO-UNDO.
+FOR EACH Ticket NO-LOCK:
+takings = takings + Ticket.Price.
+END.
+ASSIGN
+takings = takings - float-cash + tips
+remark = "Counted".
+
+DEFINE VARIABLE grade AS CHARACTER NO-UNDO FORMAT "x(8)".
+DEFINE VARIABLE knots AS DECIMAL NO-UNDO.
+DEFINE VARIABLE leg AS INTEGER NO-UNDO INITIAL 2.
+RUN log-leg.p (OUTPUT knots, 45, OUTPUT grade, leg).
+DISPLAY knots LABEL "Speed" SKIP grade LABEL "Sea state"
+WITH SIDE-LABELS.
+RUN ramp.p (INPUT 3).
+
+DEFINE INPUT PARAMETER ramp-no AS INTEGER NO-UNDO.
+DISPLAY ramp-no LABEL "Ramp"
+WITH SIDE-LABELS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (extent_phrase
+      size: (number_literal)))
+  (parameter_definition
+    dataset_handle: (identifier)
+    (bind)
+    (by_value))
+  (parameter_definition
+    dataset: (identifier)
+    (append)
+    (by_value))
+  (parameter_definition
+    table_handle: (identifier)
+    (by_value))
+  (parameter_definition
+    table_handle: (identifier)
+    (by_value)
+    (bind))
+  (parameter_definition
+    name: (identifier)
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier)))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    target: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    decimals: (number_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    column_label: (string_literal))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (string_literal))
+      (argument
+        name: (string_literal))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (identifier))))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)
+      title: (string_literal)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        table: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (find_statement
+        table: (identifier)
+        (where_phrase
+          where: (binary_expression
+            (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (object_access
+                    left: (identifier)
+                    right: (identifier)))))))
+        (no_lock)
+        (no_error))
+      (if_statement
+        (unary_expression
+          (available_expression
+            record: (identifier)))
+        then: (do_statement
+          (body
+            (return_statement)
+            (message_statement
+              (string_literal)
+              (view_as_phrase)))))))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (do_statement
+    (frame_phrase
+      frame: (identifier)
+      (side_labels))
+    (body
+      (enable_statement
+        (enable_item
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (enable_item
+          field: (identifier)))
+      (on_statement
+        event: (identifier)
+        (of_phrase
+          widget: (widget_phrase
+            handle: (qualified_name
+              left: (identifier)
+              right: (identifier))))
+        (do_statement
+          (body
+            (hide_statement
+              (message)))))
+      (on_statement
+        event: (identifier)
+        (of_phrase
+          widget: (widget_phrase
+            handle: (identifier)))
+        (do_statement
+          (body
+            (run_statement
+              procedure: (identifier)
+              (arguments
+                (argument
+                  name: (object_access
+                    left: (qualified_name
+                      left: (identifier)
+                      right: (identifier))
+                    right: (identifier)))
+                (argument
+                  name: (identifier))))
+            (if_statement
+              (unary_expression
+                (object_access
+                  left: (identifier)
+                  right: (identifier)))
+              then: (display_statement
+                record: (identifier)
+                except: (qualified_name
+                  left: (identifier)
+                  right: (identifier))
+                (frame_phrase
+                  (side_labels)))))))
+      (wait_for_statement
+        (of_phrase
+          events: (identifier)
+          widgets: (widget_phrase
+            system_handle: (system_handle))))))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (prompt_for_statement
+    (field
+      field: (identifier)
+      (format_phrase
+        label: (string_literal))))
+  (assign_statement
+    record: (identifier))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier)))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (body
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          (down
+            value: (number_literal))))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (qualified_name
+          left: (identifier)
+          right: (identifier)))
+      (run_statement
+        procedure: (procedure_name)
+        (arguments
+          (argument
+            name: (identifier))))
+      (assignment_statement
+        left: (qualified_name
+          left: (identifier)
+          right: (identifier))
+        operator: (assignment_operator)
+        right: (identifier))))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (body
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (binary_expression
+          (identifier)
+          (qualified_name
+            left: (identifier)
+            right: (identifier))))))
+  (assign_statement
+    (assign_phrase
+      (assign_pair
+        left: (identifier)
+        right: (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (identifier)))
+      (assign_pair
+        left: (identifier)
+        right: (string_literal))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (number_literal))
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      label: (string_literal))
+    (field
+      field: (identifier))
+    (format_phrase
+      label: (string_literal))
+    (frame_phrase
+      (side_labels)))
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (number_literal))))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      label: (string_literal))
+    (frame_phrase
+      (side_labels))))
+
+================================================================================
+DEFINE PARAMETER - INIT abbreviation
+================================================================================
+
+DEFINE INPUT PARAMETER x AS INTEGER INIT 1 NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    initial: (number_literal)
+    (no_undo)))
+
+================================================================================
+DEFINE PARAMETER - INPUT-OUTPUT abbreviation
+================================================================================
+
+DEFINE INPUT-O PARAMETER x AS INTEGER NO-UNDO.
+DEFINE INPUT-OUTPUT PARAMETER y AS INTEGER NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - data type assembled from a macro
+================================================================================
+
+DEFINE INPUT PARAMETER pglo AS {&longchar}CHAR NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (macro_concatenated_name)
+    (no_undo)))
+
+================================================================================
+PARAMETER DEFINITION - extent after the other options
+================================================================================
+
+DEFINE OUTPUT PARAMETER prubrique-pxr AS DECIMAL DECIMALS 4 EXTENT 3 NO-UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    decimals: (number_literal)
+    (extent_phrase
+      size: (number_literal))
+    (no_undo)))
+
+================================================================================
+TABLE-HANDLE name clause - parameter and routine field scopes
+================================================================================
+
+DEFINE INPUT PARAMETER TABLE-HANDLE source BY-VALUE.
+FUNCTION copyTable RETURNS LOGICAL (INPUT TABLE-HANDLE source BY-VALUE, OUTPUT TABLE-HANDLE result BIND) FORWARD.
+CLASS Example:
+  METHOD PUBLIC VOID Copy(INPUT TABLE-HANDLE source BY-VALUE, OUTPUT TABLE-HANDLE result BIND):
+  END METHOD.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    table_handle: (identifier)
+    (by_value))
+  (function_forward_definition
+    name: (identifier)
+    type: (identifier)
+    (parameters
+      (parameter
+        table_handle: (identifier)
+        (by_value))
+      (parameter
+        table_handle: (identifier)
+        (bind)))
+    (forward))
+  (class_definition
+    name: (identifier)
+    (method_definition
+      (access_modifier)
+      type: (identifier)
+      name: (identifier)
+      (parameters
+        (parameter
+          table_handle: (identifier)
+          (by_value))
+        (parameter
+          table_handle: (identifier)
+          (bind)))
+      (body))))

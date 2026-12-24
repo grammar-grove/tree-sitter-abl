@@ -1,0 +1,254 @@
+================================================================================
+ENUM statement
+================================================================================
+
+ENUM Season:
+  define ENUM Thaw
+              Default = Frost
+              Bloom
+              Ripening
+              Fallow.
+END ENUM.
+
+ENUM Chore FLAGS:
+    DEFINE ENUM None = 0
+                Dig
+                Read
+                Write
+                Update = Write
+                Tend = Dig,Read,Update
+                Create
+                Delete
+                Prune.
+END ENUM.
+
+ENUM Aspect:
+    DEFINE ENUM Sunny
+                Shaded
+                Windy
+                Sheltered.
+END ENUM.
+
+ENUM LotState:
+  DEFINE ENUM Stored = 1
+              Sown
+              Sprouted = Sown
+              Retired = Stored,Sprouted.
+END ENUM.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (enum_statement
+    name: (identifier)
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)))
+  (enum_statement
+    name: (identifier)
+    (flags)
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (identifier))
+    (member
+      name: (identifier)
+      (identifier)
+      (identifier)
+      (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)))
+  (enum_statement
+    name: (identifier)
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)))
+  (enum_statement
+    name: (identifier)
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (identifier))
+    (member
+      name: (identifier)
+      (identifier)
+      (identifier))))
+
+================================================================================
+ENUM - split DEFINE ENUM
+================================================================================
+
+ENUM Aspect:
+  DEFINE ENUM Sunny
+  Shaded.
+  DEFINE ENUM Windy
+  Sheltered.
+END ENUM.
+
+ENUM Chore FLAGS:
+  DEFINE ENUM None = 0
+  Read = 0x01
+  Write = 0x02
+  Update = 0x04
+  Tend = 0x07
+  Create = 0x08
+  Delete = 0x20
+  Prune = 0x40.
+END ENUM.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (enum_statement
+    name: (identifier)
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)))
+  (enum_statement
+    name: (identifier)
+    (flags)
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier))))
+
+================================================================================
+ENUM - name carrying its package
+================================================================================
+
+ENUM Pkg.App.Widgets.SelectionKindEnum :
+  DEFINE ENUM Aucune = 1
+              Toutes = 2.
+END ENUM.
+
+ENUM Pkg.App.DateContextEnum FLAGS :
+  DEFINE ENUM Aucun = 0
+              Jour = 1.
+END ENUM.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (enum_statement
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier)
+      (number_literal)))
+  (enum_statement
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (flags)
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier)
+      (number_literal))))
+
+================================================================================
+ENUM - all member value alternatives
+================================================================================
+
+ENUM ValueKinds FLAGS:
+  DEFINE ENUM FirstValue = 1
+              AliasValue = FirstValue
+              CombinedValue = FirstValue,AliasValue
+              UnsetValue = ?.
+END ENUM.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (enum_statement
+    name: (identifier)
+    (flags)
+    (member
+      name: (identifier)
+      (number_literal))
+    (member
+      name: (identifier)
+      (identifier))
+    (member
+      name: (identifier)
+      (identifier)
+      (identifier))
+    (member
+      name: (identifier)
+      (null_literal))))

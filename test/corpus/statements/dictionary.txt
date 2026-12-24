@@ -1,0 +1,41 @@
+================================================================================
+DICTIONARY statement
+================================================================================
+
+DICTIONARY.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dictionary_statement))
+
+================================================================================
+DICTIONARY
+================================================================================
+
+DEFINE VARIABLE openSchema AS LOGICAL NO-UNDO.
+DISPLAY "Edit the nursery schema now?"
+WITH ROW 4 COLUMN 8 NO-LABELS.
+UPDATE openSchema.
+IF openSchema THEN DICTIONARY.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (display_statement
+    (field
+      field: (string_literal))
+    (frame_phrase
+      row: (number_literal)
+      column: (number_literal)
+      (no_labels)))
+  (update_statement
+    (field
+      field: (identifier)))
+  (if_statement
+    (identifier)
+    then: (dictionary_statement)))

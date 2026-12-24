@@ -1,0 +1,163 @@
+================================================================================
+FORMAT phrase
+================================================================================
+
+DEFINE VARIABLE x AS CHARACTER FORMAT "x(10)" LABEL "Name".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (format_phrase
+      format: (string_literal))
+    label: (string_literal)))
+
+================================================================================
+FORMAT phrase with identifier-like targets
+================================================================================
+
+PUT x FORMAT decF.
+PUT x FORMAT f.v.
+PUT x FORMAT hFmt:Value.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (put_statement
+    value: (identifier)
+    (format_phrase
+      format: (identifier)))
+  (put_statement
+    value: (identifier)
+    (format_phrase
+      format: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (put_statement
+    value: (identifier)
+    (format_phrase
+      format: (object_access
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+FORMAT - AT COL and AT ROW alone
+================================================================================
+
+DISPLAY x AT COL 5.
+DISPLAY x AT ROW 3.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      column: (number_literal)))
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      row: (number_literal))))
+
+================================================================================
+FORMAT - VIEW-AS TOGGLE-BOX with SIZE
+================================================================================
+
+DISPLAY x VIEW-AS TOGGLE-BOX SIZE 10 BY 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      (size_phrase
+        width: (number_literal)
+        height: (number_literal)))))
+
+================================================================================
+FORMAT - VIEW-AS FILL-IN
+================================================================================
+
+DISPLAY x VIEW-AS FILL-IN SIZE 10 BY 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    (field
+      field: (identifier))
+    (format_phrase
+      (size_phrase
+        width: (number_literal)
+        height: (number_literal)))))
+
+================================================================================
+FORMAT - editor options before the size
+================================================================================
+
+DEFINE FRAME F1
+    assisdat.texte AT ROW 4.75 COL 2 NO-LABELS
+    VIEW-AS EDITOR MAX-CHARS 700 SCROLLBAR-VERTICAL
+    SIZE 74.57 BY 7.75
+    WITH THREE-D.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (frame_definition
+    name: (identifier)
+    field: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (format_phrase
+      row: (number_literal)
+      column: (number_literal))
+    (format_phrase
+      (editor_phrase
+        max_chars: (number_literal)
+        width: (number_literal)
+        height: (number_literal)))
+    (frame_phrase
+      (three_d))))
+
+================================================================================
+FORMAT - frame item drawn as a radio set
+================================================================================
+
+DEFINE FRAME F1
+    Rrech AT ROW 7.25 COL 14.72 NO-LABELS
+    VIEW-AS RADIO-SET HORIZONTAL
+    RADIO-BUTTONS
+    "Code", "c":U,
+    "Intitule", "d":U
+    SIZE 44.86 BY .54
+    FONT 49
+    WITH THREE-D.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (frame_definition
+    name: (identifier)
+    field: (identifier)
+    (format_phrase
+      row: (number_literal)
+      column: (number_literal))
+    (format_phrase
+      (radio_set_phrase
+        label: (string_literal)
+        value: (string_literal)
+        label: (string_literal)
+        value: (string_literal)
+        (size_phrase
+          width: (number_literal)
+          height: (number_literal)))
+      font: (number_literal))
+    (frame_phrase
+      (three_d))))

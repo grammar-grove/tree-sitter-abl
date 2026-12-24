@@ -1,0 +1,805 @@
+================================================================================
+PROCEDURE DEFINITION
+================================================================================
+
+PROCEDURE doSomething:
+  DEFINE INPUT PARAMETER pVal AS INTEGER.
+  DISPLAY pVal.
+END PROCEDURE.
+
+PROCEDURE emptyProc:
+END PROCEDURE.
+
+PROCEDURE dotProc.
+  MESSAGE "x".
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (display_statement
+        record: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (body))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (message_statement
+        (string_literal)))))
+
+================================================================================
+PROCEDURE - MAP option
+================================================================================
+
+PROCEDURE mappedProc MAP mp:
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    name: (identifier)
+    (body)))
+
+================================================================================
+PROCEDURE - TABLE parameter
+================================================================================
+
+PROCEDURE loadPlan:
+  DEFINE INPUT PARAMETER TABLE FOR Planting.
+  FIND FIRST Planting NO-LOCK.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table: (identifier))
+      (find_statement
+        (first)
+        table: (identifier)
+        (no_lock)))))
+
+================================================================================
+PROCEDURE - TABLE-HANDLE parameter
+================================================================================
+
+PROCEDURE tableHandleProc:
+  DEFINE OUTPUT PARAMETER TABLE-HANDLE hTable NO-UNDO.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table_handle: (identifier)
+        (no_undo)))))
+
+================================================================================
+PROCEDURE - DATASET parameter
+================================================================================
+
+PROCEDURE datasetProc:
+  DEFINE INPUT PARAMETER DATASET FOR dsOrders.
+  FOR EACH ttHarvest OF dsOrders:
+    DISPLAY ttHarvest.HarvestNum.
+  END.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        dataset: (identifier))
+      (for_statement
+        (record_phrase
+          record: (identifier)
+          of: (identifier))
+        (body
+          (display_statement
+            record: (qualified_name
+              left: (identifier)
+              right: (identifier))))))))
+
+================================================================================
+PROCEDURE - DATASET-HANDLE parameter
+================================================================================
+
+PROCEDURE datasetHandleProc:
+  DEFINE INPUT PARAMETER DATASET-HANDLE hDataset.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        dataset_handle: (identifier)))))
+
+================================================================================
+PROCEDURE - BUFFER parameter
+================================================================================
+
+PROCEDURE bufferProc:
+  DEFINE PARAMETER BUFFER bufCustomer FOR Grower PRESELECT.
+  FIND FIRST bufCustomer NO-LOCK.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        table: (identifier)
+        (preselect))
+      (find_statement
+        (first)
+        table: (identifier)
+        (no_lock)))))
+
+================================================================================
+PROCEDURE - BUFFER TEMP-TABLE parameter
+================================================================================
+
+PROCEDURE bufferTempProc:
+  DEFINE PARAMETER BUFFER bufTemp FOR TEMP-TABLE ttData PRESELECT.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        table: (identifier)
+        (preselect)))))
+
+================================================================================
+PROCEDURE - TABLE with APPEND
+================================================================================
+
+PROCEDURE appendProc:
+  DEFINE OUTPUT PARAMETER TABLE FOR ttOrder APPEND.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table: (identifier)
+        (append)))))
+
+================================================================================
+PROCEDURE - TABLE with BIND
+================================================================================
+
+PROCEDURE bindProc:
+  DEFINE INPUT-OUTPUT PARAMETER TABLE FOR ttData BIND.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table: (identifier)
+        (bind)))))
+
+================================================================================
+PROCEDURE - TABLE with BY-VALUE
+================================================================================
+
+PROCEDURE byValueProc:
+  DEFINE INPUT PARAMETER TABLE FOR Grower BY-VALUE.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table: (identifier)
+        (by_value)))))
+
+================================================================================
+PROCEDURE - DATASET with APPEND
+================================================================================
+
+PROCEDURE appendDsProc:
+  DEFINE OUTPUT PARAMETER DATASET FOR dsAudit APPEND.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        dataset: (identifier)
+        (append)))))
+
+================================================================================
+PROCEDURE - TABLE-HANDLE with BIND
+================================================================================
+
+PROCEDURE bindHandleProc:
+  DEFINE OUTPUT PARAMETER TABLE-HANDLE hTable BIND NO-UNDO.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        table_handle: (identifier)
+        (bind)
+        (no_undo)))))
+
+================================================================================
+PROCEDURE - DATASET-HANDLE with BIND
+================================================================================
+
+PROCEDURE bindDsHandleProc:
+  DEFINE INPUT-OUTPUT PARAMETER DATASET-HANDLE hDataSet BIND.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        dataset_handle: (identifier)
+        (bind)))))
+
+================================================================================
+PROCEDURE - Dot Header
+================================================================================
+
+PROCEDURE dotBody.
+END.
+PROCEDURE colonBody:
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body))
+  (procedure_definition
+    name: (identifier)
+    (body)))
+
+================================================================================
+PROCEDURE - STANDARD parameter combinations
+================================================================================
+
+PROCEDURE comboProc:
+  DEFINE INPUT PARAMETER p1 AS INTEGER INITIAL 10.
+  DEFINE OUTPUT PARAMETER p2 AS CHARACTER NO-UNDO FORMAT "x(50)".
+  DEFINE INPUT-OUTPUT PARAMETER p3 LIKE Grower.GrowerNum.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        initial: (number_literal))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo)
+        format: (string_literal))
+      (parameter_definition
+        name: (identifier)
+        like: (qualified_name
+          left: (identifier)
+          right: (identifier))))))
+
+================================================================================
+PROCEDURE - PRIVATE with CATCH/FINALLY
+================================================================================
+
+PROCEDURE PRIVATE soundings:
+  DEFINE VARIABLE depth AS INTEGER NO-UNDO.
+  DO ON ERROR UNDO, THROW:
+    depth = depth - 2.
+  END.
+  CATCH oAground AS Progress.Lang.SysError:
+    MESSAGE oAground:GetMessage(1).
+  END CATCH.
+  FINALLY:
+    MESSAGE "lead stowed".
+  END FINALLY.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    (access_modifier)
+    name: (identifier)
+    (body
+      (variable_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (do_statement
+        (on_error_phrase)
+        (body
+          (assignment_statement
+            left: (identifier)
+            operator: (assignment_operator)
+            right: (binary_expression
+              (identifier)
+              (number_literal)))))
+      (catch_statement
+        name: (identifier)
+        type: (qualified_name
+          left: (identifier)
+          right: (identifier)
+          right: (identifier))
+        (body
+          (message_statement
+            (function_call
+              function: (object_access
+                left: (identifier)
+                right: (identifier))
+              (arguments
+                (argument
+                  name: (number_literal)))))))
+      (finally_statement
+        (body
+          (message_statement
+            (string_literal)))))))
+
+================================================================================
+PROCEDURE - EXTERNAL and IN SUPER prototypes
+================================================================================
+
+PROCEDURE castOff IN SUPER.
+END.
+
+PROCEDURE tideHeight CDECL ORDINAL 9 PERSISTENT THREAD-SAFE EXTERNAL "tides.dll":
+  DEFINE INPUT PARAMETER pHour AS DECIMAL.
+  DEFINE RETURN PARAMETER pMetres AS DECIMAL.
+END PROCEDURE.
+
+PROCEDURE HornBoxA EXTERNAL "horn32.dll":
+  DEFINE INPUT PARAMETER parent AS LONG.
+  DEFINE INPUT PARAMETER prompt-text AS CHARACTER.
+  DEFINE INPUT PARAMETER caption-text AS CHARACTER.
+  DEFINE INPUT PARAMETER mode AS LONG.
+  DEFINE RETURN PARAMETER clicked AS LONG.
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (in_super_phrase)
+    (body))
+  (procedure_definition
+    name: (identifier)
+    (cdecl)
+    ordinal: (number_literal)
+    (persistent)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)))))
+
+================================================================================
+PROCEDURE - EXTERNAL options
+================================================================================
+
+PROCEDURE frMap.chChart.Zoom:
+END PROCEDURE.
+PROCEDURE ANYWHERE.Drop.
+END.
+
+PROCEDURE PRIVATE bilge:
+DEFINE INPUT PARAMETER rate AS INTEGER.
+END PROCEDURE.
+
+PROCEDURE rampDown IN SUPER:
+DEFINE INPUT PARAMETER angle AS INTEGER.
+END.
+
+PROCEDURE winchPascal EXTERNAL "winch.dll" PASCAL:
+DEFINE INPUT PARAMETER drum AS INTEGER.
+END.
+
+PROCEDURE winchStd EXTERNAL "winch.dll" STDCALL:
+DEFINE INPUT PARAMETER drum AS INTEGER.
+END.
+
+PROCEDURE winchC EXTERNAL "winch.dll" CDECL ORDINAL 4 PERSISTENT THREAD-SAFE:
+DEFINE INPUT PARAMETER drum AS INTEGER.
+END.
+
+PROCEDURE winchPlain EXTERNAL "winch.dll":
+DEFINE INPUT PARAMETER drum AS INTEGER.
+END.
+
+PROCEDURE strlen EXTERNAL "/opt/harbour/lib/libtext.so":
+DEFINE INPUT PARAMETER phrase AS CHARACTER.
+DEFINE RETURN PARAMETER chars AS LONG.
+END.
+
+PROCEDURE HornBoxA EXTERNAL "horn32.dll":
+DEFINE INPUT PARAMETER parent AS LONG.
+DEFINE INPUT PARAMETER prompt-text AS CHARACTER.
+DEFINE INPUT PARAMETER caption-text AS CHARACTER.
+DEFINE INPUT PARAMETER mode AS LONG.
+DEFINE RETURN PARAMETER clicked AS LONG.
+END.
+RUN HornBoxA (0, "Gates shut?", "Purser", 0, OUTPUT pressed).
+MESSAGE "Boarding closed"
+VIEW-AS ALERT-BOX MESSAGE BUTTONS OK TITLE "Purser".
+DEFINE VARIABLE pressed AS INTEGER NO-UNDO.
+
+PROCEDURE Fenders:
+DEFINE INPUT PARAMETER left-to-hang AS INTEGER NO-UNDO.
+DEFINE OUTPUT PARAMETER hung AS INTEGER NO-UNDO.
+DEFINE VARIABLE earlier AS INTEGER NO-UNDO.
+IF left-to-hang > 0 THEN DO:
+RUN Fenders (INPUT left-to-hang - 1, OUTPUT earlier).
+hung = earlier + 2 * left-to-hang.
+END.
+ELSE DO:
+hung = 0.
+RETURN.
+END.
+END PROCEDURE.
+REPEAT:
+SET fender-pairs VALIDATE(fender-pairs >= 0 AND fender-pairs <= 20,
+"Twenty pairs at most.").
+RUN Fenders (INPUT fender-pairs, OUTPUT fender-total).
+DISPLAY fender-total.
+END.
+DEFINE VARIABLE fender-pairs AS INTEGER NO-UNDO.
+DEFINE VARIABLE fender-total AS INTEGER NO-UNDO FORMAT ">>>,>>9".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (body))
+  (procedure_definition
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (body))
+  (procedure_definition
+    (access_modifier)
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (in_super_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase
+      (pascal))
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase
+      (stdcall))
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (cdecl)
+    ordinal: (number_literal)
+    (persistent)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (procedure_definition
+    name: (identifier)
+    (external_phrase)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (string_literal))
+      (argument
+        name: (string_literal))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (identifier))))
+  (message_statement
+    (string_literal)
+    (view_as_phrase
+      (alert_type)
+      title: (string_literal)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (parameter_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (variable_definition
+        name: (identifier)
+        type: (identifier)
+        (no_undo))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number_literal))
+        then: (do_statement
+          (body
+            (run_statement
+              procedure: (identifier)
+              (arguments
+                (argument
+                  name: (binary_expression
+                    (identifier)
+                    (number_literal)))
+                (argument
+                  name: (identifier))))
+            (assignment_statement
+              left: (identifier)
+              operator: (assignment_operator)
+              right: (binary_expression
+                (identifier)
+                (binary_expression
+                  (number_literal)
+                  (identifier))))))
+        else: (do_statement
+          (body
+            (assignment_statement
+              left: (identifier)
+              operator: (assignment_operator)
+              right: (number_literal))
+            (return_statement))))))
+  (repeat_statement
+    (body
+      (set_statement
+        (field
+          field: (identifier)
+          (format_phrase
+            condition: (binary_expression
+              (binary_expression
+                (identifier)
+                (number_literal))
+              (binary_expression
+                (identifier)
+                (number_literal)))
+            message: (string_literal))))
+      (run_statement
+        procedure: (identifier)
+        (arguments
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier))))
+      (display_statement
+        record: (identifier))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal))))
+
+================================================================================
+PROCEDURE - modifier after the name
+================================================================================
+
+PROCEDURE p PRIVATE:
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (access_modifier)
+    (body)))
+
+================================================================================
+PROCEDURE - routine name opening on a symbol
+================================================================================
+
+PROCEDURE !Bar:
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body)))
+
+================================================================================
+PROCEDURE - routine name opening on a digit
+================================================================================
+
+PROCEDURE 4-ITEM-CODE-lookup :
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body)))
+
+================================================================================
+PROCEDURE - a name opening on a dash
+================================================================================
+
+PROCEDURE -REPORT :
+END PROCEDURE.
+
+x = a -b.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier))))
+
+================================================================================
+PROCEDURE - a name carrying an operator character
+================================================================================
+
+PROCEDURE a*b :
+END PROCEDURE.
+
+x = a * b.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (procedure_definition
+    name: (identifier)
+    (body))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier))))

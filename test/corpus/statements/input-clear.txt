@@ -1,0 +1,51 @@
+================================================================================
+INPUT CLEAR
+================================================================================
+
+INPUT CLEAR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (input_clear_statement))
+
+================================================================================
+INPUT CLEAR
+================================================================================
+
+READKEY.
+IF LASTKEY = KEYCODE("b") THEN RUN board.
+ELSE IF LASTKEY = KEYCODE("v") THEN QUIT.
+ELSE DO:
+  INPUT CLEAR.
+  MESSAGE "Unknown key at the gate".
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (readkey_statement)
+  (if_statement
+    (binary_expression
+      (identifier)
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (string_literal)))))
+    then: (run_statement
+      procedure: (identifier))
+    else: (if_statement
+      (binary_expression
+        (identifier)
+        (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (string_literal)))))
+      then: (quit_statement)
+      else: (do_statement
+        (body
+          (input_clear_statement)
+          (message_statement
+            (string_literal)))))))

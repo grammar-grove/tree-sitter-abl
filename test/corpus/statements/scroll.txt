@@ -1,0 +1,258 @@
+================================================================================
+SCROLL statement
+================================================================================
+
+SCROLL.
+SCROLL UP.
+SCROLL DOWN.
+SCROLL FROM-CURRENT UP.
+SCROLL FROM-CURRENT DOWN WITH FRAME myframe.
+SCROLL WITH FRAME myframe.
+SCROLL FROM-CURRENT WITH FRAME myframe.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (scroll_statement)
+  (scroll_statement
+    (up))
+  (scroll_statement
+    (down))
+  (scroll_statement
+    (from_current)
+    (up))
+  (scroll_statement
+    (from_current)
+    (down)
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (from_current)
+    (frame_phrase
+      frame: (identifier))))
+
+================================================================================
+SCROLL
+================================================================================
+
+DEFINE VARIABLE cmd AS CHARACTER NO-UNDO FORMAT "x".
+FORM "u up, d down" SKIP "U and D from the cursor" SKIP
+"c from the cursor " WITH FRAME fKeys CENTERED TITLE "Moves".
+FORM Call.Arrived Call.Master WITH FRAME fRoll CENTERED 5 DOWN.
+VIEW FRAME fKeys.
+VIEW FRAME fRoll.
+REPEAT WHILE FRAME-LINE(fRoll) <= FRAME-DOWN(fRoll):
+DOWN WITH FRAME fRoll.
+FIND NEXT Call NO-LOCK.
+DISPLAY Call.Arrived Call.Master WITH FRAME fRoll TITLE "Roll".
+END.
+UP FRAME-DOWN(fRoll) - 1 WITH FRAME fRoll.
+REPEAT WITH FRAME fRoll:
+CHOOSE ROW Call.Master KEYS cmd AUTO-RETURN NO-ERROR WITH FRAME fRoll.
+IF cmd = "c" THEN SCROLL FROM-CURRENT.
+ELSE IF cmd = "u" THEN SCROLL UP.
+ELSE IF cmd = "d" THEN SCROLL DOWN.
+ELSE IF cmd = "U" THEN SCROLL FROM-CURRENT UP.
+ELSE IF cmd = "D" THEN SCROLL FROM-CURRENT DOWN.
+cmd = "".
+VIEW FRAME fRoll.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (form_statement
+    (form_item
+      field: (string_literal))
+    (form_item)
+    (form_item
+      field: (string_literal))
+    (form_item)
+    (form_item
+      field: (string_literal))
+    (frame_phrase
+      frame: (identifier)
+      (centered)
+      title: (string_literal)))
+  (form_statement
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)
+      (centered)
+      (down
+        value: (number_literal))))
+  (view_statement
+    (widget_phrase
+      frame: (identifier)))
+  (view_statement
+    (widget_phrase
+      frame: (identifier)))
+  (repeat_statement
+    condition: (binary_expression
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier)))))
+    (body
+      (down_statement
+        (frame_phrase
+          frame: (identifier)))
+      (find_statement
+        (next)
+        table: (identifier)
+        (no_lock))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          frame: (identifier)
+          title: (string_literal)))))
+  (up_statement
+    count: (binary_expression
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))
+      (number_literal))
+    (frame_phrase
+      frame: (identifier)))
+  (repeat_statement
+    (frame_phrase
+      frame: (identifier))
+    (body
+      (choose_statement
+        field: (qualified_name
+          left: (identifier)
+          right: (identifier))
+        keys: (identifier)
+        (auto_return)
+        (no_error)
+        (frame_phrase
+          frame: (identifier)))
+      (if_statement
+        (binary_expression
+          (identifier)
+          (string_literal))
+        then: (scroll_statement
+          (from_current))
+        else: (if_statement
+          (binary_expression
+            (identifier)
+            (string_literal))
+          then: (scroll_statement
+            (up))
+          else: (if_statement
+            (binary_expression
+              (identifier)
+              (string_literal))
+            then: (scroll_statement
+              (down))
+            else: (if_statement
+              (binary_expression
+                (identifier)
+                (string_literal))
+              then: (scroll_statement
+                (from_current)
+                (up))
+              else: (if_statement
+                (binary_expression
+                  (identifier)
+                  (string_literal))
+                then: (scroll_statement
+                  (from_current)
+                  (down)))))))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (string_literal))
+      (view_statement
+        (widget_phrase
+          frame: (identifier))))))
+
+================================================================================
+SCROLL - every ordered optional clause combination
+================================================================================
+
+SCROLL.
+SCROLL WITH FRAME f.
+SCROLL UP.
+SCROLL UP WITH FRAME f.
+SCROLL DOWN.
+SCROLL DOWN WITH FRAME f.
+SCROLL FROM-CURRENT.
+SCROLL FROM-CURRENT WITH FRAME f.
+SCROLL FROM-CURRENT UP.
+SCROLL FROM-CURRENT UP WITH FRAME f.
+SCROLL FROM-CURRENT DOWN.
+SCROLL FROM-CURRENT DOWN WITH FRAME f.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (scroll_statement)
+  (scroll_statement
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (up))
+  (scroll_statement
+    (up)
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (down))
+  (scroll_statement
+    (down)
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (from_current))
+  (scroll_statement
+    (from_current)
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (from_current)
+    (up))
+  (scroll_statement
+    (from_current)
+    (up)
+    (frame_phrase
+      frame: (identifier)))
+  (scroll_statement
+    (from_current)
+    (down))
+  (scroll_statement
+    (from_current)
+    (down)
+    (frame_phrase
+      frame: (identifier))))

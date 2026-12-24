@@ -1,0 +1,86 @@
+================================================================================
+SEEK
+================================================================================
+
+SEEK INPUT TO pos.
+SEEK STREAM outStream TO END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (seek_statement
+    (identifier))
+  (seek_statement
+    stream: (identifier)))
+
+================================================================================
+SEEK - variants
+================================================================================
+
+DEFINE VARIABLE mark AS INT64 NO-UNDO.
+DEFINE VARIABLE tail AS CHARACTER NO-UNDO FORMAT "x(16)".
+OUTPUT TO rain.log APPEND NO-ECHO.
+mark = SEEK(OUTPUT).
+PUT UNFORMATTED "4mm overnight" SKIP.
+OUTPUT CLOSE.
+INPUT FROM rain.log NO-ECHO.
+SEEK INPUT TO mark.
+SET tail.
+DISPLAY tail.
+INPUT CLOSE.
+
+SEEK OUTPUT TO 0.
+SEEK STREAM sLog TO END.
+SEEK STREAM-HANDLE hLog TO 512.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    (format_phrase
+      format: (string_literal)))
+  (output_statement
+    file: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (append)
+    (no_echo))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (seek_expression
+      function: (identifier)))
+  (put_statement
+    (unformatted)
+    value: (string_literal)
+    (skip))
+  (output_statement
+    (close))
+  (input_statement
+    file: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    (no_echo))
+  (seek_statement
+    (identifier))
+  (set_statement
+    (field
+      field: (identifier)))
+  (display_statement
+    record: (identifier))
+  (input_statement
+    (close))
+  (seek_statement
+    (number_literal))
+  (seek_statement
+    stream: (identifier))
+  (seek_statement
+    stream: (identifier)
+    (number_literal)))

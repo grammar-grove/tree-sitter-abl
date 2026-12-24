@@ -1,0 +1,504 @@
+================================================================================
+CREATE basic
+================================================================================
+
+CREATE Grower NO-ERROR.
+CREATE Harvest.
+CREATE tDebtorShipTo.
+CREATE SERVER appSrv.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    table: (identifier)
+    (no_error))
+  (create_statement
+    table: (identifier))
+  (create_statement
+    table: (identifier))
+  (create_statement
+    handle: (identifier)))
+
+================================================================================
+CREATE with preprocessor record
+================================================================================
+
+CREATE {&Bufor}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    table: (preprocessor_name
+      (identifier))))
+
+================================================================================
+CREATE with qualified name
+================================================================================
+
+CREATE nursery.Grower.
+CREATE db.TableName.
+CREATE {&Db}.Grower.
+CREATE a{&one}b{&two}.Grower.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (create_statement
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (create_statement
+    table: (qualified_name
+      left: (preprocessor_name
+        (identifier))
+      right: (identifier)))
+  (create_statement
+    table: (qualified_name
+      left: (macro_concatenated_name)
+      right: (identifier))))
+
+================================================================================
+BUFFER-COPY basic
+================================================================================
+
+BUFFER-COPY tApiBusinessRelation TO tBusinessRelation.
+BUFFER-COPY srcBuf TO dstBuf.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_copy_statement
+    source: (identifier)
+    target: (identifier))
+  (buffer_copy_statement
+    source: (identifier)
+    target: (identifier)))
+
+================================================================================
+BUFFER-COPY with EXCEPT
+================================================================================
+
+BUFFER-COPY src_tbl EXCEPT fld1 fld2 TO dst_tbl.
+BUFFER-COPY Grower EXCEPT GrowerNum CreatedDate TO ttGrower.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (buffer_copy_statement
+    source: (identifier)
+    (except_phrase
+      (identifier)
+      (identifier))
+    target: (identifier))
+  (buffer_copy_statement
+    source: (identifier)
+    (except_phrase
+      (identifier)
+      (identifier))
+    target: (identifier)))
+
+================================================================================
+CREATE in transaction
+================================================================================
+
+DO TRANSACTION:
+  CREATE Grower.
+  ASSIGN Grower.Surname = "Okafor".
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (do_statement
+    (transaction)
+    (body
+      (create_statement
+        table: (identifier))
+      (assign_statement
+        (assign_phrase
+          (assign_pair
+            left: (qualified_name
+              left: (identifier)
+              right: (identifier))
+            right: (string_literal)))))))
+
+================================================================================
+CREATE - options
+================================================================================
+
+CREATE Delivery.
+CREATE DeliveryLine.
+CREATE Grower FOR TENANT 2.
+CREATE Grower USING ROWID(7) NO-ERROR.
+CREATE Grower USING RECID(9).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    table: (identifier))
+  (create_statement
+    table: (identifier))
+  (create_statement
+    table: (identifier)
+    tenant: (number_literal))
+  (create_statement
+    table: (identifier)
+    rowid: (number_literal)
+    (no_error))
+  (create_statement
+    table: (identifier)
+    recid: (number_literal)))
+
+================================================================================
+CREATE - Handles and objects
+================================================================================
+
+CREATE ALIAS myalias FOR DATABASE mydb NO-ERROR.
+CREATE BUFFER hBuf FOR TABLE Grower BUFFER-NAME mybuf IN WIDGET-POOL wp.
+CREATE BUFFER hBuf2 FOR TABLE Grower NO-ERROR.
+CREATE CALL hCall IN WIDGET-POOL wp NO-ERROR.
+CREATE CLIENT-PRINCIPAL hCP IN WIDGET-POOL wp.
+CREATE QUERY hQ IN WIDGET-POOL wp.
+CREATE DATASET hDS IN WIDGET-POOL wp.
+CREATE DATA-SOURCE hDSrc IN WIDGET-POOL wp.
+CREATE X-DOCUMENT hX IN WIDGET-POOL wp.
+CREATE X-NODEREF hN IN WIDGET-POOL wp.
+CREATE SOAP-HEADER hSH IN WIDGET-POOL wp.
+CREATE SOAP-HEADER-ENTRYREF hSHE IN WIDGET-POOL wp.
+CREATE SAX-READER hSR IN WIDGET-POOL wp NO-ERROR.
+CREATE SAX-WRITER hSW IN WIDGET-POOL wp NO-ERROR.
+CREATE SAX-ATTRIBUTES hSA IN WIDGET-POOL wp NO-ERROR.
+CREATE WIDGET-POOL wp PERSISTENT NO-ERROR.
+CREATE SERVER hSrv ASSIGN SERVER-CONNECTION-ID = 1.
+CREATE DATABASE "newdb" FROM "olddb" NEW-INSTANCE REPLACE NO-ERROR.
+CREATE "Excel.Application" hExcel CONNECT TO "file.xls" NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    alias: (identifier)
+    database: (identifier)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    table: (identifier)
+    name: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    table: (identifier)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    pool: (identifier)
+    (no_error))
+  (create_statement
+    pool: (identifier)
+    (persistent)
+    (no_error))
+  (create_statement
+    handle: (identifier)
+    (assign_phrase
+      (assign_pair
+        left: (identifier)
+        right: (number_literal))))
+  (create_statement
+    new_database: (string_literal)
+    old_database: (string_literal)
+    (new_instance)
+    (replace)
+    (no_error))
+  (create_statement
+    progid: (string_literal)
+    handle: (identifier)
+    target: (string_literal)
+    (no_error)))
+
+================================================================================
+CREATE BUFFER with string table target
+================================================================================
+
+CREATE BUFFER hUS FOR TABLE "UserSession".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (string_literal)))
+
+================================================================================
+CREATE - array handle
+================================================================================
+
+CREATE QUERY hQry[2].
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (array_access
+      array: (identifier)
+      index: (number_literal))))
+
+================================================================================
+CREATE BUFFER - BUFFER-NAME as a string
+================================================================================
+
+CREATE BUFFER hBuf FOR TABLE "cust" BUFFER-NAME "b1".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (string_literal)
+    name: (string_literal)))
+
+================================================================================
+CREATE BUFFER - widget pool named by a string
+================================================================================
+
+CREATE BUFFER h FOR TABLE "t" IN WIDGET-POOL "myPool".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (string_literal)
+    pool: (string_literal)))
+
+================================================================================
+CREATE BUFFER - handle held in an array or a field
+================================================================================
+
+CREATE BUFFER hb[i] FOR TABLE r.nom_table BUFFER-NAME r.nom_alias.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (array_access
+      array: (identifier)
+      index: (identifier))
+    table: (qualified_name
+      left: (identifier)
+      right: (identifier))
+    name: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+CREATE TEMP-TABLE - handle held in an array
+================================================================================
+
+CREATE TEMP-TABLE hTT[1].
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_temp_table_statement
+    handle: (array_access
+      array: (identifier)
+      index: (number_literal))))
+
+================================================================================
+CREATE BUFFER - table named by a concatenation
+================================================================================
+
+CREATE BUFFER hBuf FOR TABLE qBase + pTable BUFFER-NAME pBuff.
+CREATE BUFFER hBuf FOR TABLE hT IN WIDGET-POOL "p".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (binary_expression
+      (identifier)
+      (identifier))
+    name: (identifier))
+  (create_statement
+    handle: (identifier)
+    table: (identifier)
+    pool: (string_literal)))
+
+================================================================================
+CREATE BUFFER - table name in parentheses
+================================================================================
+
+CREATE BUFFER buf-mod FOR TABLE ("lisval":U).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (parenthesized_expression
+      (string_literal))))
+
+================================================================================
+CREATE BUFFER - name read off an object
+================================================================================
+
+CREATE BUFFER hbuffer FOR TABLE vHandleTtTypElem BUFFER-NAME THIS-OBJECT:NomBuffer.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (identifier)
+    name: (object_access
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+CREATE BUFFER - handle read off an object
+================================================================================
+
+CREATE BUFFER THIS-OBJECT:hTT FOR TABLE "grower".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (object_access
+      left: (identifier)
+      right: (identifier))
+    table: (string_literal)))
+
+================================================================================
+CREATE BUFFER - a BUFFER-NAME assembled at run time
+================================================================================
+
+CREATE BUFFER vb FOR TABLE BUFFER b:HANDLE BUFFER-NAME "n" + STRING(i).
+CREATE BUFFER vb FOR TABLE "tt" BUFFER-NAME "n".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (object_access
+      handle: (identifier)
+      name: (identifier)
+      right: (identifier))
+    name: (binary_expression
+      (string_literal)
+      (function_call
+        function: (identifier)
+        (arguments
+          (argument
+            name: (identifier))))))
+  (create_statement
+    handle: (identifier)
+    table: (string_literal)
+    name: (string_literal)))
+
+================================================================================
+CREATE WIDGET-POOL - the pool named by a character expression
+================================================================================
+
+CREATE WIDGET-POOL "p" PERSISTENT NO-ERROR.
+CREATE WIDGET-POOL wp PERSISTENT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    pool: (string_literal)
+    (persistent)
+    (no_error))
+  (create_statement
+    pool: (identifier)
+    (persistent)))
+
+================================================================================
+CREATE BUFFER - the table chosen by a conditional
+================================================================================
+
+CREATE BUFFER h FOR TABLE IF c THEN "a" ELSE "b".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    handle: (identifier)
+    table: (conditional_expression
+      (identifier)
+      (string_literal)
+      (string_literal))))
+
+================================================================================
+CREATE ALIAS - quoted and dynamic names
+================================================================================
+
+CREATE ALIAS "reporting" FOR DATABASE "nursery".
+CREATE ALIAS VALUE("report_" + aliasName) FOR DATABASE VALUE(databaseName) NO-ERROR.
+CREATE ALIAS aliasName FOR /* database name */ DATABASE VALUE(getDatabase()).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    alias: (string_literal)
+    database: (string_literal))
+  (create_statement
+    value: (binary_expression
+      (string_literal)
+      (identifier))
+    value: (identifier)
+    (no_error))
+  (create_statement
+    alias: (identifier)
+    (comment
+      (block_comment))
+    value: (function_call
+      function: (identifier)
+      (arguments))))

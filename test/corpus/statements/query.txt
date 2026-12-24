@@ -1,0 +1,678 @@
+================================================================================
+QUERY DEFINITION - Basic Syntax
+================================================================================
+
+DEFINE QUERY qMain FOR Grower.
+DEF QUERY qOrder FOR Sales.Harvest.
+DEFINE QUERY qTemp FOR ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier))))
+
+================================================================================
+QUERY DEFINITION - Multiple Tables
+================================================================================
+
+DEFINE QUERY qMulti FOR Grower, Harvest, PickLine.
+DEF QUERY q2 FOR ttHeader, ttLine.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      table: (identifier)
+      table: (identifier)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      table: (identifier))))
+
+================================================================================
+QUERY DEFINITION - FIELD Lists with FIELDS
+================================================================================
+
+DEFINE QUERY qFields FOR Grower FIELDS (GrowerNum, Name, Village).
+DEF QUERY qOrder FOR Sales.Harvest FIELDS (HarvestNum, GrowerNum, PickedOn).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier)
+        (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      (field_list
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - FIELD Lists with EXCEPT
+================================================================================
+
+DEFINE QUERY qExcept FOR Grower EXCEPT (Notes, Comments).
+DEF QUERY qOrder FOR Sales.Harvest EXCEPT (Status, Flag).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      (field_list
+        (identifier)
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - FIELD Lists with FIELDS and EXCEPT
+================================================================================
+
+DEFINE QUERY qFieldsExcept FOR Grower FIELDS (GrowerNum, Name) EXCEPT (Notes, Comments).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - Mix of FIELDS and EXCEPT
+================================================================================
+
+DEFINE QUERY qMixed1 FOR Grower FIELDS (GrowerNum, Name), Harvest EXCEPT (Note).
+DEF QUERY qMixed2 FOR ttHeader FIELDS (ID), ttLine EXCEPT (Skip), ttDetail FIELDS (Code).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - CACHE Option
+================================================================================
+
+DEFINE QUERY qCache FOR Grower CACHE 100.
+DEF QUERY qCache2 FOR Sales.Harvest CACHE 50.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier))
+    (cache_phrase
+      cache: (number_literal)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (cache_phrase
+      cache: (number_literal))))
+
+================================================================================
+QUERY DEFINITION - SCROLLING Option
+================================================================================
+
+DEFINE QUERY qScroll FOR Grower SCROLLING.
+DEF QUERY qScroll2 FOR Sales.Harvest SCROLLING.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier))
+    (scrolling))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (scrolling)))
+
+================================================================================
+QUERY DEFINITION - RCODE-INFORMATION Option
+================================================================================
+
+DEFINE QUERY qRcode FOR Grower RCODE-INFORMATION.
+DEF QUERY qRcode2 FOR Sales.Harvest SCROLLING RCODE-INFORMATION.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier))
+    (rcode_information))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (scrolling)
+    (rcode_information)))
+
+================================================================================
+QUERY DEFINITION - All Options Combined
+================================================================================
+
+DEFINE QUERY qFull FOR Grower FIELDS (GrowerNum, Name)
+  CACHE 100
+  SCROLLING
+  RCODE-INFORMATION.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier)))
+    (cache_phrase
+      cache: (number_literal))
+    (scrolling)
+    (rcode_information)))
+
+================================================================================
+QUERY DEFINITION - Shared Scopes
+================================================================================
+
+DEFINE NEW SHARED QUERY qShared FOR Grower.
+DEFINE SHARED QUERY qUse FOR Harvest.
+DEF NEW SHARED QUERY qTemp FOR ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    (scope_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier))))
+
+================================================================================
+QUERY DEFINITION - Access Modifiers
+================================================================================
+
+DEFINE PRIVATE QUERY qPriv FOR Grower.
+DEFINE PROTECTED QUERY qProt FOR Sales.Harvest.
+DEF PRIVATE QUERY qTemp FOR ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    (access_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    (access_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (query_definition
+    (access_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier))))
+
+================================================================================
+QUERY DEFINITION - STATIC Modifier
+================================================================================
+
+DEFINE STATIC QUERY qStatic FOR Grower.
+DEF PROTECTED STATIC QUERY qProtStatic FOR Sales.Harvest.
+DEFINE PRIVATE STATIC QUERY qPrivStatic FOR ttData.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    (static_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (query_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    (query_table_list
+      table: (identifier))))
+
+================================================================================
+QUERY DEFINITION - Qualified Table Names
+================================================================================
+
+DEFINE QUERY qQual FOR Sales.Grower.
+DEFINE QUERY qFull FOR Database.Schema.Table.
+DEF QUERY q2 FOR MyProc.TempTable.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier)
+        right: (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+QUERY DEFINITION - Single Field
+================================================================================
+
+DEFINE QUERY qSingle FOR Grower FIELDS (GrowerNum).
+DEF QUERY qOne FOR Sales.Harvest EXCEPT (hidden).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      (field_list
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - Complex Multi-Table Combinations
+================================================================================
+
+DEFINE QUERY qComplex FOR Grower FIELDS (GrowerNum, Name)
+  , Harvest FIELDS (HarvestNum, GrowerNum)
+  , PickLine FIELDS (LineNum, LotNum)
+  CACHE 200
+  SCROLLING
+  RCODE-INFORMATION.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier)
+        (identifier)))
+    (cache_phrase
+      cache: (number_literal))
+    (scrolling)
+    (rcode_information)))
+
+================================================================================
+QUERY DEFINITION
+================================================================================
+
+DEFINE QUERY qNil FOR Call EXCEPT ().
+DEFINE QUERY qBare FOR Call FIELDS ().
+
+DEFINE QUERY q FOR Call RCODE-INFORMATION.
+DEFINE VARIABLE hk AS HANDLE NO-UNDO.
+OPEN QUERY q FOR EACH Call BY Call.Arrived.
+hk = QUERY q:HANDLE.
+MESSAGE hk:INDEX-INFORMATION.
+
+PROCEDURE list-calls:
+OPEN QUERY q-call FOR EACH Call OF Port NO-LOCK.
+DISPLAY Port.Name port.Country Port.Pilotage
+Port.Dues
+WITH FRAME fPort CENTERED SIDE-LABELS TITLE "Port".
+END PROCEDURE.
+
+DEFINE QUERY q-port FOR Port.
+DEFINE QUERY q-call FOR Call.
+DEFINE BROWSE call-rows QUERY q-call
+DISPLAY Call.Arrived Call.Sailed Call.Master
+WITH 9 DOWN TITLE "Calls".
+DEFINE BUTTON btnOnward LABEL "Onward".
+DEFINE BUTTON btnBasta LABEL "Enough" AUTO-ENDKEY.
+FORM btnOnward space(2) btnBasta WITH FRAME fCtl COLUMN 30.
+FORM
+Port.Name Port.Country
+WITH FRAME fPort SIDE-LABELS TITLE "Port".
+OPEN QUERY q-port FOR EACH Port NO-LOCK.
+GET FIRST q-port.
+RUN list-calls.
+ON CHOOSE OF btnOnward DO:
+GET NEXT q-port.
+IF NOT AVAILABLE Port THEN GET FIRST q-port.
+RUN list-calls.
+END.
+ENABLE ALL WITH FRAME fCtl.
+ENABLE call-rows WITH FRAME fRows.
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier))
+    (rcode_information))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier))
+    (by_phrase
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (object_access
+      widget: (identifier)
+      left: (identifier)
+      right: (identifier)))
+  (message_statement
+    (object_access
+      left: (identifier)
+      right: (identifier)))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (open_query_statement
+        query: (identifier)
+        (record_phrase
+          record: (identifier)
+          of: (identifier)
+          lock: (no_lock)))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          frame: (identifier)
+          (centered)
+          (side_labels)
+          title: (string_literal)))))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)))
+  (browse_definition
+    name: (identifier)
+    query: (identifier)
+    (column
+      column: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (column
+      column: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (column
+      column: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    down: (number_literal)
+    title: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal)
+    (auto_endkey))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      space: (number_literal))
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)
+      column: (number_literal)))
+  (form_statement
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)
+      (side_labels)
+      title: (string_literal)))
+  (open_query_statement
+    query: (identifier)
+    (record_phrase
+      record: (identifier)
+      lock: (no_lock)))
+  (get_statement
+    query: (identifier))
+  (run_statement
+    procedure: (identifier))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (get_statement
+          query: (identifier))
+        (if_statement
+          (unary_expression
+            (available_expression
+              record: (identifier)))
+          then: (get_statement
+            query: (identifier)))
+        (run_statement
+          procedure: (identifier)))))
+  (enable_statement
+    (all)
+    (frame_phrase
+      frame: (identifier)))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))
+
+================================================================================
+DEFINE QUERY - FIELD abbreviation
+================================================================================
+
+DEFINE QUERY q FOR cust FIELD (name).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier)))))
+
+================================================================================
+QUERY DEFINITION - closing field lists before the next clause or table
+================================================================================
+
+DEFINE QUERY q FOR Grower FIELDS () EXCEPT (Name), Harvest FIELDS (HarvestNum) EXCEPT () CACHE 10.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (query_table_list
+      table: (identifier)
+      (field_list
+        (identifier))
+      table: (identifier)
+      (field_list
+        (identifier)))
+    (cache_phrase
+      cache: (number_literal))))

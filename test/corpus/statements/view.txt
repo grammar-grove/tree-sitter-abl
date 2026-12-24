@@ -1,0 +1,173 @@
+================================================================================
+VIEW statement
+================================================================================
+
+VIEW.
+VIEW FRAME myframe.
+VIEW STREAM sOut FRAME myframe.
+
+
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (view_statement)
+  (view_statement
+    (widget_phrase
+      frame: (identifier)))
+  (view_statement
+    stream: (identifier)
+    (widget_phrase
+      frame: (identifier))))
+
+================================================================================
+VIEW - variants
+================================================================================
+
+VIEW STREAM-HANDLE hPrn FRAME fSlip.
+VIEW FRAME fSlip IN WINDOW wBridge.
+OUTPUT TO dues PAGED PAGE-SIZE 20.
+FOR EACH Port NO-LOCK:
+FORM HEADER "Dues ledger" Port.Name "(carried on)"
+"Folio" AT 45 PAGE-NUMBER FORMAT ">9" SKIP(3)
+WITH FRAME fCarry PAGE-TOP.
+PAGE.
+FORM HEADER "Dues ledger" "Folio" AT 45 PAGE-NUMBER FORMAT ">9".
+DISPLAY SKIP(3) Port.Name Port.Country WITH NO-LABELS.
+VIEW FRAME fCarry.
+FOR EACH Call OF Port:
+DISPLAY Call.Arrived Call.Sailed Call.Master Call.Dues.
+END.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (view_statement
+    stream: (identifier)
+    (widget_phrase
+      frame: (identifier)))
+  (view_statement
+    (widget_phrase
+      frame: (identifier))
+    (in_window_phrase
+      window: (identifier)))
+  (output_statement
+    file: (identifier)
+    (paged)
+    (page_size_phrase
+      page_size: (number_literal)))
+  (for_statement
+    (record_phrase
+      record: (identifier)
+      (no_lock))
+    (body
+      (form_statement
+        (form_item
+          field: (identifier))
+        (form_item
+          field: (string_literal))
+        (form_item
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (form_item
+          field: (string_literal))
+        (form_item
+          field: (string_literal))
+        (form_item
+          field: (identifier))
+        (form_item
+          field: (number_literal))
+        (form_item
+          field: (identifier)
+          format: (string_literal))
+        (form_item
+          skip: (number_literal))
+        (frame_phrase
+          frame: (identifier)
+          (page_top)))
+      (page_statement)
+      (form_statement
+        (form_item
+          field: (identifier))
+        (form_item
+          field: (string_literal))
+        (form_item
+          field: (string_literal))
+        (form_item
+          field: (identifier))
+        (form_item
+          field: (number_literal))
+        (form_item
+          field: (identifier)
+          format: (string_literal)))
+      (display_statement
+        (field
+          field: (parenthesized_expression
+            (number_literal)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          (no_labels)))
+      (view_statement
+        (widget_phrase
+          frame: (identifier)))
+      (for_statement
+        (record_phrase
+          record: (identifier)
+          of: (identifier))
+        (body
+          (display_statement
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))
+            (field
+              field: (qualified_name
+                left: (identifier)
+                right: (identifier)))))))))
+
+================================================================================
+VIEW - several widgets at once
+================================================================================
+
+VIEW Thdimm Thdimam.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (view_statement
+    (widget_phrase
+      handle: (identifier))
+    (widget_phrase
+      handle: (identifier))))
+
+================================================================================
+VIEW - a bare widget name IN WINDOW
+================================================================================
+
+VIEW c-win IN WINDOW w1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (view_statement
+    (widget_phrase
+      handle: (identifier))
+    (in_window_phrase
+      window: (identifier))))

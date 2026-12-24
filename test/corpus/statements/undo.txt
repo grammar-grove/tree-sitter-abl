@@ -1,0 +1,119 @@
+================================================================================
+UNDO
+================================================================================
+
+UNDO, THROW errObj.
+UNDO, LEAVE.
+UNDO, RETRY.
+UNDO, RETURN "done".
+UNDO, RETURN ERROR "bad".
+UNDO, RETURN NO-APPLY.
+UNDO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (undo_statement
+    value: (identifier))
+  (undo_statement)
+  (undo_statement)
+  (undo_statement
+    return_value: (string_literal))
+  (undo_statement
+    error_value: (string_literal))
+  (undo_statement
+    (no_apply))
+  (undo_statement))
+
+================================================================================
+UNDO - variants
+================================================================================
+
+UNDO, RETURN ERROR oLeak.
+UNDO, LEAVE pumping.
+
+pumping: REPEAT:
+DO TRANSACTION:
+UNDO, NEXT pumping.
+END.
+END.
+
+FIND Vessel 99 NO-ERROR.
+IF ERROR-STATUS:ERROR THEN
+UNDO, THROW NEW Progress.Lang.AppError("Vessel not registered", 61).
+CATCH oGone AS Progress.Lang.AppError:
+MESSAGE oGone:GetMessageNum(1) oGone:GetMessage(1).
+END CATCH.
+MESSAGE Vessel.Callsign.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (undo_statement
+    error_value: (identifier))
+  (undo_statement
+    leave_label: (identifier))
+  (repeat_statement
+    label: (identifier)
+    (body
+      (do_statement
+        (transaction)
+        (body
+          (undo_statement
+            next_label: (identifier))))))
+  (find_statement
+    table: (identifier)
+    constant: (number_literal)
+    (no_error))
+  (if_statement
+    (object_access
+      left: (identifier)
+      right: (identifier))
+    then: (undo_statement
+      value: (new_expression
+        type: (qualified_name
+          left: (identifier)
+          right: (identifier)
+          right: (identifier))
+        (arguments
+          (argument
+            name: (string_literal))
+          (argument
+            name: (number_literal))))))
+  (catch_statement
+    name: (identifier)
+    type: (qualified_name
+      left: (identifier)
+      right: (identifier)
+      right: (identifier))
+    (body
+      (message_statement
+        (function_call
+          function: (object_access
+            left: (identifier)
+            right: (identifier))
+          (arguments
+            (argument
+              name: (number_literal))))
+        (function_call
+          function: (object_access
+            left: (identifier)
+            right: (identifier))
+          (arguments
+            (argument
+              name: (number_literal)))))))
+  (message_statement
+    (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+UNDO - RETURN ERROR bare (no value)
+================================================================================
+
+UNDO, RETURN ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (undo_statement))

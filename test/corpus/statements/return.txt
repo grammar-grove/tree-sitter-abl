@@ -1,0 +1,240 @@
+===============================================================================
+RETURN
+===============================================================================
+
+RETURN.
+RETURN myValue.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (return_statement)
+  (return_statement
+    value: (identifier)))
+
+===============================================================================
+RETURN with various expression types
+===============================================================================
+
+RETURN TRUE.
+RETURN FALSE.
+RETURN cValue.
+RETURN nIndex.
+RETURN rValue.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (return_statement
+    value: (boolean_literal))
+  (return_statement
+    value: (boolean_literal))
+  (return_statement
+    value: (identifier))
+  (return_statement
+    value: (identifier))
+  (return_statement
+    value: (identifier)))
+
+===============================================================================
+RETURN with complex expressions
+===============================================================================
+
+RETURN cResult.
+RETURN cName + ", " + cValue.
+RETURN nIndex + 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (return_statement
+    value: (identifier))
+  (return_statement
+    value: (binary_expression
+      (binary_expression
+        (identifier)
+        (string_literal))
+      (identifier)))
+  (return_statement
+    value: (binary_expression
+      (identifier)
+      (number_literal))))
+
+===============================================================================
+RETURN with function call
+===============================================================================
+
+RETURN CalculateResult().
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (return_statement
+    value: (function_call
+      function: (identifier)
+      (arguments))))
+
+===============================================================================
+RETURN and ERROR/NO-APPLY
+===============================================================================
+
+RETURN NO-APPLY.
+RETURN ERROR "Ramp jammed".
+
+PROCEDURE lowerRamp:
+DEFINE VAR oJam AS PROGRESS.Lang.AppError.
+oJam = NEW PROGRESS.Lang.AppError("Hydraulics lost",31).
+oJam:AddMessage ("Pump two tripped", 32).
+RETURN ERROR oJam.
+END.
+
+DEF VAR m AS INT.
+RUN lowerRamp NO-ERROR.
+IF ERROR-STATUS:ERROR THEN
+DO:
+DO m = 1 TO ERROR-STATUS:NUM-MESSAGES:
+MESSAGE ERROR-STATUS:GET-NUMBER(m) ERROR-STATUS:GET-MESSAGE(m).
+END.
+END.
+
+FUNCTION NoBerthFree RETURNS INTEGER:
+RETURN ERROR.
+END FUNCTION.
+DEFINE VARIABLE iBerth AS INTEGER INITIAL 14 NO-UNDO.
+ASSIGN iBerth = NoBerthFree().
+IF iBerth EQ ? THEN
+MESSAGE "Every berth is taken." view-as alert-box.
+
+FUNCTION Cables RETURNS DECIMAL (INPUT dMiles AS DECIMAL):
+RETURN (dMiles * 10) + 0.5.
+END.
+DEFINE VARIABLE dRun AS DECIMAL NO-UNDO INITIAL 2.
+MESSAGE Cables(dRun) "cables to run" SKIP
+VIEW-AS ALERT-BOX.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (return_statement
+    (no_apply))
+  (return_statement
+    error_value: (string_literal))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (variable_definition
+        name: (identifier)
+        type: (qualified_name
+          left: (identifier)
+          right: (identifier)
+          right: (identifier)))
+      (assignment_statement
+        left: (identifier)
+        operator: (assignment_operator)
+        right: (new_expression
+          type: (qualified_name
+            left: (identifier)
+            right: (identifier)
+            right: (identifier))
+          (arguments
+            (argument
+              name: (string_literal))
+            (argument
+              name: (number_literal)))))
+      (expression_statement
+        (function_call
+          function: (object_access
+            left: (identifier)
+            right: (identifier))
+          (arguments
+            (argument
+              name: (string_literal))
+            (argument
+              name: (number_literal)))))
+      (return_statement
+        error_value: (identifier))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier))
+  (run_statement
+    procedure: (identifier)
+    (no_error))
+  (if_statement
+    (object_access
+      left: (identifier)
+      right: (identifier))
+    then: (do_statement
+      (body
+        (do_statement
+          variable: (identifier)
+          start: (number_literal)
+          end: (object_access
+            left: (identifier)
+            right: (identifier))
+          (body
+            (message_statement
+              (function_call
+                function: (object_access
+                  left: (identifier)
+                  right: (identifier))
+                (arguments
+                  (argument
+                    name: (identifier))))
+              (function_call
+                function: (object_access
+                  left: (identifier)
+                  right: (identifier))
+                (arguments
+                  (argument
+                    name: (identifier))))))))))
+  (function_definition
+    name: (identifier)
+    type: (identifier)
+    (return_statement))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    initial: (number_literal)
+    (no_undo))
+  (assign_statement
+    (assign_phrase
+      (assign_pair
+        left: (identifier)
+        right: (function_call
+          function: (identifier)
+          (arguments)))))
+  (if_statement
+    (binary_expression
+      (identifier)
+      (null_literal))
+    then: (message_statement
+      (string_literal)
+      (view_as_phrase)))
+  (function_definition
+    name: (identifier)
+    type: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (identifier)))
+    (return_statement
+      value: (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (number_literal)))
+        (number_literal))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (number_literal))
+  (message_statement
+    (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (identifier))))
+    (string_literal)
+    (skip)
+    (view_as_phrase)))

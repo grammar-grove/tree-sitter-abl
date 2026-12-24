@@ -1,0 +1,835 @@
+================================================================================
+RUN basic procedure
+================================================================================
+
+RUN myproc.p.
+RUN someproc.p.
+RUN utilities/helper.p.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name))
+  (run_statement
+    procedure: (procedure_name))
+  (run_statement
+    procedure: (procedure_name)))
+
+================================================================================
+RUN with arguments OUTPUT DATASET
+================================================================================
+
+RUN proxy/starttransaction.p (OUTPUT DATASET tFcMessages, OUTPUT bFinApiError).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (dataset_reference
+          dataset: (identifier)))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN with INPUT-OUTPUT DATASET
+================================================================================
+
+RUN someproc.p (INPUT-OUTPUT DATASET dsOrder, INPUT DATASET dsOther:HANDLE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (dataset_reference
+          dataset: (identifier)))
+      (argument
+        name: (dataset_reference
+          dataset: (object_access
+            left: (identifier)
+            right: (identifier)))))))
+
+================================================================================
+RUN with simple arguments
+================================================================================
+
+RUN calculate.p (INPUT x, INPUT y, OUTPUT result).
+RUN process.p (1, "hello", TRUE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (string_literal))
+      (argument
+        name: (boolean_literal)))))
+
+================================================================================
+RUN internal procedure
+================================================================================
+
+RUN processData.
+RUN validate-input.
+RUN ip_calculate.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier))
+  (run_statement
+    procedure: (identifier))
+  (run_statement
+    procedure: (identifier)))
+
+================================================================================
+RUN internal procedure with arguments
+================================================================================
+
+RUN processData (INPUT cValue, OUTPUT lResult).
+RUN validateOrder (orderId, customerId).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN with object method call
+================================================================================
+
+RUN utils.helpers.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (qualified_name
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+RUN with path variations
+================================================================================
+
+RUN data/import/customers.p.
+RUN ../shared/utilities.p.
+RUN ./local/process.p.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name))
+  (run_statement
+    procedure: (procedure_name))
+  (run_statement
+    procedure: (procedure_name)))
+
+================================================================================
+RUN with multiple arguments
+================================================================================
+
+RUN processRecord.p (cCustomer, lSuccess).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN with expression arguments
+================================================================================
+
+RUN calc.p (x + y, STRING(TODAY), SUBSTRING(name, 1, 10)).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (binary_expression
+          (identifier)
+          (identifier)))
+      (argument
+        name: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier)))))
+      (argument
+        name: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (identifier))
+            (argument
+              name: (number_literal))
+            (argument
+              name: (number_literal))))))))
+
+================================================================================
+RUN and async/server options
+================================================================================
+
+DEFINE INPUT PARAMETER sowDate AS DATE NO-UNDO.
+DEFINE VARIABLE hDepot AS HANDLE NO-UNDO.
+DEFINE VARIABLE hPrintJob AS HANDLE NO-UNDO.
+CREATE SERVER hDepot.
+hDepot:CONNECT("-URL http://potting-shed:8821/nursery/apsv -sessionModel Session-free").
+RUN labels.p ON SERVER hDepot
+ASYNCHRONOUS SET hPrintJob EVENT-HANDLER "printed" EVENT-HANDLER-CONTEXT THIS-PROCEDURE
+(sowDate, OUTPUT labelCount AS INTEGER).
+RETURN.
+PROCEDURE printed:
+DEFINE INPUT PARAMETER labelCount AS INTEGER.
+IF hPrintJob:ERROR OR hPrintJob:STOP THEN
+MESSAGE "The label run failed" SKIP
+"for sowing date" sowDate "." SKIP
+"Reason:" ERROR-STATUS:GET-MESSAGE(1)
+VIEW-AS ALERT-BOX.
+ELSE
+MESSAGE "Labels for " sowDate SKIP
+"are ready." SKIP
+labelCount "labels were printed"
+VIEW-AS ALERT-BOX.
+hDepot:DISCONNECT().
+DELETE OBJECT hDepot.
+DELETE OBJECT THIS-PROCEDURE.
+END PROCEDURE.
+
+RUN probe.p SINGLE-RUN SET hProbe ON SERVER hRemote.
+RUN readSoil IN hProbe (INPUT bedIn, OUTPUT moisture).
+DELETE PROCEDURE hProbe.
+
+RUN probe.p SINGLETON SET hProbe ON SERVER hRemote.
+RUN readSoil IN hProbe (INPUT bedIn, OUTPUT moisture).
+RUN readAir IN hProbe (INPUT bedIn, OUTPUT humidity).
+DELETE PROCEDURE hProbe.
+
+RUN /srv/garden/tools.pl<<almanac.r>>.
+RUN VALUE(cScript) PERSISTENT SET hHelper.
+RUN refresh IN hHelper ASYNCHRONOUS EVENT-PROCEDURE "refreshed" IN THIS-PROCEDURE.
+RUN tidy IN hHelper NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (parameter_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo))
+  (create_statement
+    handle: (identifier))
+  (expression_statement
+    (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier))
+      (arguments
+        (argument
+          name: (string_literal)))))
+  (run_statement
+    procedure: (procedure_name)
+    (on_server_phrase
+      server: (identifier))
+    (asynchronous_phrase
+      handle: (identifier)
+      event_handler: (string_literal)
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)
+        type: (identifier))))
+  (return_statement)
+  (procedure_definition
+    name: (identifier)
+    (body
+      (parameter_definition
+        name: (identifier)
+        type: (identifier))
+      (if_statement
+        (binary_expression
+          (object_access
+            left: (identifier)
+            right: (identifier))
+          (object_access
+            left: (identifier)
+            right: (identifier)))
+        then: (message_statement
+          (string_literal)
+          (skip)
+          (string_literal)
+          (identifier)
+          (string_literal)
+          (skip)
+          (string_literal)
+          (function_call
+            function: (object_access
+              left: (identifier)
+              right: (identifier))
+            (arguments
+              (argument
+                name: (number_literal))))
+          (view_as_phrase))
+        else: (message_statement
+          (string_literal)
+          (identifier)
+          (skip)
+          (string_literal)
+          (skip)
+          (identifier)
+          (string_literal)
+          (view_as_phrase)))
+      (expression_statement
+        (function_call
+          function: (object_access
+            left: (identifier)
+            right: (identifier))
+          (arguments)))
+      (delete_object_statement
+        name: (identifier))
+      (delete_object_statement
+        name: (identifier))))
+  (run_statement
+    procedure: (procedure_name)
+    (single_run
+      handle: (identifier))
+    (on_server_phrase
+      server: (identifier)))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (delete_procedure_statement
+    handle: (identifier))
+  (run_statement
+    procedure: (procedure_name)
+    (singleton
+      handle: (identifier))
+    (on_server_phrase
+      server: (identifier)))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (delete_procedure_statement
+    handle: (identifier))
+  (run_statement
+    procedure: (library_member
+      library: (procedure_name)))
+  (run_statement
+    procedure: (value_expression
+      value: (identifier))
+    (persistent
+      handle: (identifier)))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (asynchronous_phrase
+      event_procedure: (string_literal)
+      context: (identifier)))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (no_error)))
+
+================================================================================
+RUN IN handle with multiline arguments
+================================================================================
+
+RUN CreateBufferHeader IN reportHandle
+  (bufferName, "Sales Order Header").
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (string_literal)))))
+
+================================================================================
+RUN with DATASET-HANDLE output and BUFFER handle argument
+================================================================================
+
+RUN RunReport (OUTPUT DATASET-HANDLE phReportResults).
+RUN buildBuffer (BUFFER ttReportOptions:HANDLE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (object_access
+          left: (identifier)
+          right: (identifier))))))
+
+================================================================================
+RUN with macro-concatenated argument identifier
+================================================================================
+
+RUN x (INPUT oid_{&QXO-TABLE}).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (macro_concatenated_name)))))
+
+================================================================================
+RUN - BY-VALUE, APPEND and BIND parameter modifiers
+================================================================================
+
+RUN p (INPUT x BY-VALUE).
+RUN p (INPUT x APPEND).
+RUN p (INPUT x BIND).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN - macro-concatenated procedure name
+================================================================================
+
+RUN proc{&SUF}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (macro_concatenated_name)))
+
+================================================================================
+RUN - IN with an array element handle
+================================================================================
+
+RUN p IN hArr[1].
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (array_access
+        array: (identifier)
+        index: (number_literal)))))
+
+================================================================================
+RUN - procedure path without an extension
+================================================================================
+
+RUN externe/ext-truc.
+RUN Erp\Model\Vente\ErpTrt PERSISTENT SET h.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier))))
+
+================================================================================
+RUN - IN with an attribute of THIS-OBJECT
+================================================================================
+
+RUN Oper IN THIS-OBJECT:hGco(a, INPUT b).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (object_access
+        left: (identifier)
+        right: (identifier)))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN - persistent handle in an array, and the PERSIST spelling
+================================================================================
+
+RUN winctrl_ml PERSISTENT SET hWindow[1] (NO, cField:SCREEN-VALUE, NO).
+
+RUN feedback PERSIST SET gHandlePapa.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (persistent
+      handle: (array_access
+        array: (identifier)
+        index: (number_literal)))
+    (arguments
+      (argument
+        name: (boolean_literal))
+      (argument
+        name: (object_access
+          left: (identifier)
+          right: (identifier)))
+      (argument
+        name: (boolean_literal))))
+  (run_statement
+    procedure: (identifier)
+    (persistent
+      handle: (identifier))))
+
+================================================================================
+RUN - context chosen at the call site
+================================================================================
+
+RUN ExecuterFonctionV4 IN (IF vmemoireSeparee THEN hmemoireSeparee ELSE g-hgpao) (a, b).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (parenthesized_expression
+        (conditional_expression
+          (identifier)
+          (identifier)
+          (identifier))))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN - path target with an explicit extension
+================================================================================
+
+RUN export\libexcel.i PERSISTENT SET mye.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (identifier))))
+
+================================================================================
+RUN - context looked up with DYNAMIC-FUNCTION
+================================================================================
+
+RUN MESSAGE-INFO IN DYNAMIC-FUNCTION("GetHparent":U IN hparent) (p%message).
+RUN MESSAGE-INFO IN DYNAMIC-FUNCTION("Get" + "H" + "parent" IN hparent) (p%message).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (dynamic_function_call
+        function: (string_literal)
+        context: (identifier)))
+    (arguments
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (dynamic_function_call
+        function: (binary_expression
+          (string_literal)
+          (string_literal)
+          (string_literal))
+        context: (identifier)))
+    (arguments
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN - target opening on a symbol
+================================================================================
+
+RUN !Bar IN h.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (in_phrase
+      context: (identifier))))
+
+================================================================================
+RUN - a method reached through the object handle
+================================================================================
+
+RUN THIS-OBJECT:MakeBreak (pKey, OUTPUT x).
+RUN THIS-OBJECT:Foo.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (object_access
+      left: (identifier)
+      right: (identifier))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (object_access
+      left: (identifier)
+      right: (identifier))))
+
+================================================================================
+RUN - a persistent handle that is both qualified and subscripted
+================================================================================
+
+RUN cible.p PERSISTENT SET tz.hdl-obj[2] (a,b).
+RUN cible.p PERSISTENT SET hArr[2] (a,b).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (array_access
+        array: (qualified_name
+          left: (identifier)
+          right: (identifier))
+        index: (number_literal)))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier))))
+  (run_statement
+    procedure: (procedure_name)
+    (persistent
+      handle: (array_access
+        array: (identifier)
+        index: (number_literal)))
+    (arguments
+      (argument
+        name: (identifier))
+      (argument
+        name: (identifier)))))
+
+================================================================================
+RUN - the surplus the compiler tolerates after an argument list
+================================================================================
+
+RUN pr (1,2,STRING(3))).
+RUN pr (1,2,3) (4).
+RUN pr (1,2,3).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (number_literal)))))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (number_literal)))
+    (arguments
+      (argument
+        name: (number_literal))))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))
+      (argument
+        name: (number_literal))
+      (argument
+        name: (number_literal)))))
+
+================================================================================
+RUN - a target opening on a dash
+================================================================================
+
+RUN -REPORT.
+RUN -REPORT (1).
+x = a -b.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier))))
+
+================================================================================
+RUN - a target carrying an operator character
+================================================================================
+
+RUN a*b.
+RUN a+b (1).
+
+x = a * b.
+x = a + b.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (run_statement
+    procedure: (identifier))
+  (run_statement
+    procedure: (identifier)
+    (arguments
+      (argument
+        name: (number_literal))))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (binary_expression
+      (identifier)
+      (identifier))))

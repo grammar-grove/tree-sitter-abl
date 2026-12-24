@@ -1,0 +1,152 @@
+================================================================================
+TRIGGERS
+================================================================================
+
+DEFINE VARIABLE v AS CHARACTER TRIGGERS: ON GO DO: END. END TRIGGERS.
+DEFINE VARIABLE v2 AS CHARACTER TRIGGERS: ON "RETURN", 13, LEAVE DO: END. END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      (trigger_body)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (string_literal)
+      event: (number_literal)
+      event: (identifier)
+      (trigger_body))))
+
+================================================================================
+TRIGGERS - persistent procedure tails
+================================================================================
+
+DEFINE VARIABLE a AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN "handler" END TRIGGERS.
+DEFINE VARIABLE b AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN "handler" IN h END TRIGGERS.
+DEFINE VARIABLE c AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN "handler" (1, x) END TRIGGERS.
+DEFINE VARIABLE d AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN "handler" IN (h) (1, x) END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (string_literal)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (string_literal)
+      handle: (identifier)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (string_literal)
+      parameters: (number_literal)
+      parameters: (identifier)))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (string_literal)
+      handle: (parenthesized_expression
+        (identifier))
+      parameters: (number_literal)
+      parameters: (identifier))))
+
+================================================================================
+TRIGGERS - persistent procedure with terminator
+================================================================================
+
+DEFINE VARIABLE a AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN "h". END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (string_literal))))
+
+================================================================================
+TRIGGERS - persistent procedure owned by THIS-PROCEDURE
+================================================================================
+
+CREATE BUTTON h
+  TRIGGERS:
+    ON RETURN, LEAVE PERSISTENT RUN ACT-LEAVE-RETURN IN THIS-PROCEDURE.
+  END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_widget_statement
+    handle: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      event: (identifier)
+      procedure: (identifier)
+      handle: (identifier))))
+
+================================================================================
+TRIGGERS - block with no trigger in it
+================================================================================
+
+CREATE BUTTON h ASSIGN FONT = 49
+  TRIGGERS :
+  END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_widget_statement
+    handle: (identifier)
+    (assign_phrase
+      (assign_pair
+        left: (identifier)
+        right: (number_literal)))
+    (trigger_phrase)))
+
+================================================================================
+TRIGGERS - persistent VALUE procedure retains its expression node
+================================================================================
+
+DEFINE VARIABLE a AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN VALUE(handler) END TRIGGERS.
+DEFINE VARIABLE b AS CHARACTER TRIGGERS: ON GO PERSISTENT RUN VALUE(handler) IN (h) (1, x) END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (value_expression
+        value: (identifier))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (trigger_phrase
+      event: (identifier)
+      procedure: (value_expression
+        value: (identifier))
+      handle: (parenthesized_expression
+        (identifier))
+      parameters: (number_literal)
+      parameters: (identifier))))

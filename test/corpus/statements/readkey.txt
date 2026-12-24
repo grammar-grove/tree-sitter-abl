@@ -1,0 +1,82 @@
+================================================================================
+READKEY statement
+================================================================================
+
+READKEY.
+READKEY PAUSE 5.
+READKEY STREAM sIn PAUSE 10.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (readkey_statement)
+  (readkey_statement
+    (pause_phrase
+      pause: (number_literal)))
+  (readkey_statement
+    stream: (identifier)
+    (pause_phrase
+      pause: (number_literal))))
+
+================================================================================
+READKEY - variants
+================================================================================
+
+READKEY PAUSE 2.5.
+READKEY STREAM-HANDLE hPad PAUSE 1.
+FOR EACH Call:
+MESSAGE "Press V to void this call".
+READKEY.
+IF CHR(LASTKEY) = "V" THEN DELETE Call.
+ELSE IF KEYFUNCTION(LASTKEY) = "END-ERROR" THEN LEAVE.
+DISPLAY Call.Master Call.Arrived WITH 1 DOWN.
+END.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (readkey_statement
+    (pause_phrase
+      pause: (number_literal)))
+  (readkey_statement
+    stream: (identifier)
+    (pause_phrase
+      pause: (number_literal)))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (body
+      (message_statement
+        (string_literal))
+      (readkey_statement)
+      (if_statement
+        (binary_expression
+          (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (identifier))))
+          (string_literal))
+        then: (delete_statement
+          record: (identifier))
+        else: (if_statement
+          (binary_expression
+            (function_call
+              function: (identifier)
+              (arguments
+                (argument
+                  name: (identifier))))
+            (string_literal))
+          then: (leave_statement)))
+      (display_statement
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (field
+          field: (qualified_name
+            left: (identifier)
+            right: (identifier)))
+        (frame_phrase
+          (down
+            value: (number_literal)))))))

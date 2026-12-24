@@ -1,0 +1,57 @@
+================================================================================
+ARGUMENT REFERENCE
+================================================================================
+
+DEF {1} VAR x AS INTEGER.
+x = {2}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    (argument_reference)
+    name: (identifier)
+    type: (identifier))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (argument_reference)))
+
+================================================================================
+ARGUMENT REFERENCE positional and all arguments
+================================================================================
+
+{1}.
+{*}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (argument_reference)
+  (empty_statement)
+  (argument_reference)
+  (empty_statement))
+
+================================================================================
+ARGUMENT REFERENCE - positional argument before a statement or operand
+================================================================================
+
+{1} doWork().
+{1} MESSAGE "a".
+FIND {1} grower NO-LOCK.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (argument_reference)
+  (expression_statement
+    (function_call
+      function: (identifier)
+      (arguments)))
+  (argument_reference)
+  (message_statement
+    (string_literal))
+  (find_statement
+    (argument_reference)
+    table: (identifier)
+    (no_lock)))

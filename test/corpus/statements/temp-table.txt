@@ -1,0 +1,899 @@
+================================================================================
+TEMP-TABLE DEFINITION - Basic
+================================================================================
+
+DEFINE TEMP-TABLE tt_bed NO-UNDO
+  NAMESPACE-URI "urn:garden" NAMESPACE-PREFIX "g"
+  XML-NODE-NAME "bed" SERIALIZE-NAME "beds"
+  REFERENCE-ONLY
+  LIKE plan_bed VALIDATE USE-INDEX idx_bed AS PRIMARY
+  RCODE-INFORMATION
+  BEFORE-TABLE bt_bed
+  FIELD bed_code AS CHARACTER FORMAT "x(8)" LABEL "Bed" SERIALIZE-NAME "BedCode"
+  FIELD bed_soil AS CHARACTER
+  FIELD bed_alias LIKE bed_code VALIDATE
+  FIELD bed_rows AS INTEGER INITIAL 12
+  FIELD bed_open AS LOGICAL INITIAL TRUE
+  INDEX idx_bed AS UNIQUE PRIMARY bed_code DESCENDING bed_rows.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    namespace_uri: (string_literal)
+    namespace_prefix: (string_literal)
+    node: (string_literal)
+    serialize_name: (string_literal)
+    (reference_only)
+    (like_phrase
+      like: (identifier)
+      (validate)
+      index: (identifier)
+      (as_primary_phrase
+        (primary)))
+    (rcode_information)
+    (before_table_phrase
+      before: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      format: (string_literal)
+      label: (string_literal)
+      serialize_name: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      (validate))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      initial: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      initial: (boolean_literal))
+    (temp_table_index
+      name: (identifier)
+      (unique)
+      (primary)
+      field: (identifier)
+      field: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - LIKE Variations
+================================================================================
+
+DEFINE TEMP-TABLE tt_like LIKE base_tbl
+  FIELD extra_col AS DECIMAL.
+DEFINE TEMP-TABLE tt_seq LIKE-SEQUENTIAL base_tbl
+  FIELD f1 AS INTEGER.
+DEFINE TEMP-TABLE tt_idx LIKE base_tbl USE-INDEX idx1 USE-INDEX idx2 AS PRIMARY
+  FIELD f1 AS INTEGER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (like_phrase
+      like: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    name: (identifier)
+    (like_sequential_phrase
+      like: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    name: (identifier)
+    (like_phrase
+      like: (identifier)
+      index: (identifier)
+      index: (identifier)
+      (as_primary_phrase
+        (primary)))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - FIELDS keyword variant
+================================================================================
+
+DEFINE TEMP-TABLE tLine
+  FIELDS t-line AS INTEGER
+  FIELDS t-data AS CHARACTER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Shared Variations
+================================================================================
+
+DEFINE NEW SHARED TEMP-TABLE tt1 NO-UNDO FIELD f1 AS INTEGER.
+DEFINE NEW GLOBAL SHARED TEMP-TABLE tt2 NO-UNDO FIELD f2 AS CHARACTER.
+DEFINE SHARED TEMP-TABLE tt3 NO-UNDO FIELD f3 AS INTEGER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (new_modifier)
+    (scope_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (new_modifier)
+    (scope_modifier)
+    (scope_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (scope_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Access Modifiers
+================================================================================
+
+DEFINE PRIVATE TEMP-TABLE tt1 NO-UNDO FIELD f1 AS INTEGER.
+DEFINE PROTECTED TEMP-TABLE tt2 NO-UNDO FIELD f2 AS CHARACTER.
+DEFINE PRIVATE STATIC TEMP-TABLE tt3 NO-UNDO FIELD f3 AS LOGICAL.
+DEFINE STATIC PROTECTED TEMP-TABLE tt4 NO-UNDO FIELD f4 AS LOGICAL.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (access_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (access_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (access_modifier)
+    (static_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (static_modifier)
+    (access_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Serialization
+================================================================================
+
+DEFINE SERIALIZABLE TEMP-TABLE tt1 NO-UNDO FIELD f1 AS INTEGER.
+DEFINE NON-SERIALIZABLE TEMP-TABLE tt2 NO-UNDO FIELD f2 AS CHARACTER.
+DEFINE PRIVATE SERIALIZABLE TEMP-TABLE tt3 NO-UNDO FIELD f3 AS LOGICAL.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (serialization_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (serialization_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)))
+  (temp_table_definition
+    (access_modifier)
+    (serialization_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Field Data Types
+================================================================================
+
+DEFINE TEMP-TABLE tt NO-UNDO
+  FIELD f1 AS CHARACTER
+  FIELD f2 AS COM-HANDLE
+  FIELD f3 AS DATE
+  FIELD f4 AS DATETIME
+  FIELD f5 AS DATETIME-TZ
+  FIELD f6 AS DECIMAL
+  FIELD f7 AS HANDLE
+  FIELD f8 AS INT64
+  FIELD f9 AS INTEGER
+  FIELD f10 AS LOGICAL
+  FIELD f11 AS RAW
+  FIELD f12 AS RECID
+  FIELD f13 AS ROWID.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE FIELD with INIT short for INITIAL
+================================================================================
+
+DEFINE TEMP-TABLE ttSample NO-UNDO
+    FIELD flagA AS LOGICAL   INIT NO
+    FIELD flagB AS CHARACTER INIT NO.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      initial: (boolean_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      initial: (boolean_literal))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Field Options
+================================================================================
+
+DEFINE TEMP-TABLE tt NO-UNDO
+  FIELD f1 AS CHARACTER EXTENT 10
+  FIELD f2 AS DECIMAL DECIMALS 2 INITIAL 10.50
+  FIELD f3 AS INTEGER BGCOLOR 15 FGCOLOR 1 FONT 2
+  FIELD f9 AS CHARACTER DCOLOR 3 PFCOLOR 4
+  FIELD f4 AS CHARACTER HELP "Help text"
+  FIELD f5 AS LOGICAL SERIALIZE-HIDDEN
+  FIELD f6 AS CHARACTER SERIALIZE-NAME "SerName"
+  FIELD f7 AS CHARACTER COLUMN-LABEL "Label"
+  FIELD f8 AS CHARACTER XML-DATA-TYPE "string"
+  FIELD f10 AS CHARACTER XML-NODE-TYPE "ATTRIBUTE"
+  FIELD f11 AS CHARACTER XML-NODE-NAME "XmlName"
+  FIELD f12 AS LOGICAL NOT CASE-SENSITIVE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      extent: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      decimals: (number_literal)
+      initial: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      bgcolor: (number_literal)
+      fgcolor: (number_literal)
+      font: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      dcolor: (number_literal)
+      pfcolor: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      help: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      (serialize_hidden))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      serialize_name: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      column_label: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      xml_data_type: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      xml_node_type: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      xml_node_name: (string_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      (not)
+      (case_sensitive))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Index Variations
+================================================================================
+
+DEFINE TEMP-TABLE tt NO-UNDO
+  FIELD f1 AS INTEGER
+  FIELD f2 AS CHARACTER
+  FIELD f3 AS DECIMAL
+  INDEX idx1 f1
+  INDEX idx2 AS UNIQUE f2 ASCENDING
+  INDEX idx3 IS PRIMARY f3 DESCENDING
+  INDEX idx4 AS UNIQUE PRIMARY WORD-INDEX f1 f2.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      (unique)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      (primary)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      (unique)
+      (primary)
+      (word_index)
+      field: (identifier)
+      field: (identifier))))
+
+================================================================================
+TEMP-TABLE
+================================================================================
+
+DEFINE TEMP-TABLE tt-route
+FIELD route LIKE Sailing.Route
+FIELD takings LIKE Sailing.Fare LABEL "Takings"
+INDEX by-route IS PRIMARY route ASCENDING
+INDEX by-takings takings DESCENDING.
+DEFINE VARIABLE route-sum NO-UNDO LIKE sailing.fare.
+DEFINE VARIABLE at-least NO-UNDO LIKE sailing.fare.
+FOR EACH Sailing BREAK BY Sailing.Route:
+ACCUMULATE Sailing.Fare * Sailing.Seats (SUB-TOTAL BY Sailing.Route).
+IF LAST-OF(Sailing.Route) THEN DO:
+CREATE tt-route.
+route-sum = ACCUM SUB-TOTAL BY Sailing.Route (Sailing.Fare * Sailing.Seats).
+takings = route-sum.
+tt-route.route = Sailing.Route.
+END.
+END.
+
+DEFINE VARIABLE sort-by AS INTEGER NO-UNDO INITIAL 1.
+DEFINE BUTTON btnShow LABEL "Show" AUTO-GO.
+DEFINE BUTTON btnBack LABEL "Back" AUTO-ENDKEY.
+FORM
+sort-by LABEL "Sort routes ..." AT ROW 1.5 COLUMN 4
+VIEW-AS RADIO-SET RADIO-BUTTONS
+"Name",
+1,
+"Takings", 2 SKIP
+at-least LABEL "Smallest takings to list"
+AT ROW 3.5 COLUMN 4
+btnShow btnBack
+WITH FRAME fSort SIDE-LABELS WIDTH 56
+TITLE "Route Report ..." VIEW-AS DIALOG-BOX.
+ON CHOOSE OF btnShow DO:
+HIDE FRAME fSort.
+IF sort-by = 2 THEN
+FOR EACH tt-route USE-INDEX by-takings WITH FRAME fRich:
+IF takings >= at-least THEN
+DISPLAY tt-route.route takings.
+END.
+ELSE
+FOR EACH tt-route USE-INDEX by-route WITH FRAME fAbc:
+IF takings >= at-least THEN
+DISPLAY tt-route.route takings.
+END.
+VIEW FRAME fSort.
+END.
+ENABLE ALL WITH FRAME fSort.
+WAIT-FOR CHOOSE OF btnBack OR WINDOW-CLOSE OF CURRENT-WINDOW.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (temp_table_field
+      name: (identifier)
+      type: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (temp_table_field
+      name: (identifier)
+      type: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      label: (string_literal))
+    (temp_table_index
+      name: (identifier)
+      (primary)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier)))
+  (variable_definition
+    name: (identifier)
+    (no_undo)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (variable_definition
+    name: (identifier)
+    (no_undo)
+    like: (qualified_name
+      left: (identifier)
+      right: (identifier)))
+  (for_statement
+    (record_phrase
+      record: (identifier))
+    (break_by
+      by: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (body
+      (accumulate_statement
+        (accumulate
+          target: (binary_expression
+            (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (qualified_name
+              left: (identifier)
+              right: (identifier)))
+          (aggregate_phrase
+            operation: (aggregate_operation)
+            (by_phrase
+              group: (qualified_name
+                left: (identifier)
+                right: (identifier))))))
+      (if_statement
+        (function_call
+          function: (identifier)
+          (arguments
+            (argument
+              name: (qualified_name
+                left: (identifier)
+                right: (identifier)))))
+        then: (do_statement
+          (body
+            (create_statement
+              table: (identifier))
+            (assignment_statement
+              left: (identifier)
+              operator: (assignment_operator)
+              right: (accum_expression
+                operation: (aggregate_phrase
+                  operation: (aggregate_operation)
+                  (by_phrase
+                    group: (qualified_name
+                      left: (identifier)
+                      right: (identifier))))
+                field: (parenthesized_expression
+                  (binary_expression
+                    (qualified_name
+                      left: (identifier)
+                      right: (identifier))
+                    (qualified_name
+                      left: (identifier)
+                      right: (identifier))))))
+            (assignment_statement
+              left: (identifier)
+              operator: (assignment_operator)
+              right: (identifier))
+            (assignment_statement
+              left: (qualified_name
+                left: (identifier)
+                right: (identifier))
+              operator: (assignment_operator)
+              right: (qualified_name
+                left: (identifier)
+                right: (identifier))))))))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (number_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal)
+    (auto_go))
+  (button_definition
+    name: (identifier)
+    label: (string_literal)
+    (auto_endkey))
+  (form_statement
+    (form_item
+      field: (identifier)
+      label: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal)
+      (view_as_phrase
+        label: (string_literal)
+        value: (number_literal)
+        label: (string_literal)
+        value: (number_literal)))
+    (form_item)
+    (form_item
+      field: (identifier)
+      label: (string_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (number_literal))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)
+      (side_labels)
+      width: (number_literal)
+      title: (string_literal)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (hide_statement
+          (widget_phrase
+            frame: (identifier)))
+        (if_statement
+          (binary_expression
+            (identifier)
+            (number_literal))
+          then: (for_statement
+            (record_phrase
+              record: (identifier)
+              index: (identifier))
+            (frame_phrase
+              frame: (identifier))
+            (body
+              (if_statement
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                then: (display_statement
+                  (field
+                    field: (qualified_name
+                      left: (identifier)
+                      right: (identifier)))
+                  (field
+                    field: (identifier))))))
+          else: (for_statement
+            (record_phrase
+              record: (identifier)
+              index: (identifier))
+            (frame_phrase
+              frame: (identifier))
+            (body
+              (if_statement
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                then: (display_statement
+                  (field
+                    field: (qualified_name
+                      left: (identifier)
+                      right: (identifier)))
+                  (field
+                    field: (identifier)))))))
+        (view_statement
+          (widget_phrase
+            frame: (identifier))))))
+  (enable_statement
+    (all)
+    (frame_phrase
+      frame: (identifier)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))))
+
+================================================================================
+TEMP-TABLE - RCODE-INFO abbreviation
+================================================================================
+
+DEFINE TEMP-TABLE tt NO-UNDO RCODE-INFO FIELD f AS INTEGER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (rcode_information)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE - STATIC without an access modifier
+================================================================================
+
+DEFINE STATIC TEMP-TABLE tt NO-UNDO FIELD f AS INTEGER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (static_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))))
+
+================================================================================
+TEMP-TABLE - numeric format without quotes
+================================================================================
+
+DEFINE PROTECTED TEMP-TABLE ttOperation NO-UNDO
+    FIELD Indice    AS INTEGER   FORMAT 999
+    FIELD CheckList AS CHARACTER FORMAT "X(4)"
+    INDEX idx1 IS PRIMARY Indice.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (access_modifier)
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      format: (number_literal))
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      format: (string_literal))
+    (temp_table_index
+      name: (identifier)
+      (primary)
+      field: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Index name opening on a symbol or a digit
+================================================================================
+
+DEFINE TEMP-TABLE tt NO-UNDO
+  FIELD f1 AS INTEGER
+  INDEX #ep1 f1
+  INDEX $ep2 f1
+  INDEX %ep3 f1
+  INDEX !ep4 f1
+  INDEX 1ep f1
+  INDEX _ep6 f1
+  INDEX ep7# f1.
+
+DEFINE TEMP-TABLE tt2 LIKE base_tbl USE-INDEX #ep1 USE-INDEX plain.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier)))
+  (temp_table_definition
+    name: (identifier)
+    (like_phrase
+      like: (identifier)
+      index: (identifier)
+      index: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Index name carrying a dot
+================================================================================
+
+DEFINE TEMP-TABLE tg NO-UNDO FIELD f1 AS INTEGER INDEX ia.b f1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_index
+      name: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      field: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - Index name carrying an operator character
+================================================================================
+
+DEFINE TEMP-TABLE tg NO-UNDO FIELD f1 AS INTEGER INDEX ia*b f1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (no_undo)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier))
+    (temp_table_index
+      name: (identifier)
+      field: (identifier))))
+
+================================================================================
+TEMP-TABLE DEFINITION - FIELD EXTENT sized by a macro
+================================================================================
+
+DEFINE TEMP-TABLE tt
+    FIELD BufferSurBD AS HANDLE EXTENT {&ExtentBuffersSurBD}.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    name: (identifier)
+    (temp_table_field
+      name: (identifier)
+      type: (identifier)
+      extent: (preprocessor_name
+        (identifier)))))

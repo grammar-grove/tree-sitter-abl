@@ -1,0 +1,427 @@
+================================================================================
+WAIT-FOR
+================================================================================
+
+WAIT-FOR READ-RESPONSE OF hSocket PAUSE 1.
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW OR READ-RESPONSE OF hSocket FOCUS hSocket PAUSE 5.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (pause_phrase
+      duration: (number_literal)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (focus_phrase
+      focus: (widget_phrase
+        handle: (identifier)))
+    (pause_phrase
+      duration: (number_literal))))
+
+================================================================================
+WAIT-FOR with string event and focus/pause
+================================================================================
+
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW OR "F6" OF b1 FOCUS b1 PAUSE 60.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))
+    (of_phrase
+      events: (string_literal)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (focus_phrase
+      focus: (widget_phrase
+        handle: (identifier)))
+    (pause_phrase
+      duration: (number_literal))))
+
+================================================================================
+WAIT-FOR
+================================================================================
+
+DEFINE BUTTON raise-button LABEL "RAISE".
+DEFINE BUTTON lower-button LABEL "LOWER".
+DEFINE VARIABLE cycling AS LOGICAL NO-UNDO INITIAL TRUE.
+FORM raise-button lower-button Lane.Marshal Lane.Height
+WITH FRAME fRamp.
+FORM Lane EXCEPT Lane.Marshal Lane.Height WITH FRAME fSpec.
+ON WINDOW-CLOSE OF CURRENT-WINDOW DO:
+QUIT.
+END.
+ON CHOOSE OF raise-button DO:
+cycling = TRUE.
+END.
+ON CHOOSE OF lower-button DO:
+cycling = FALSE.
+DISPLAY Lane EXCEPT Lane.Marshal Lane.Height WITH FRAME fSpec.
+END.
+ENABLE raise-button lower-button WITH FRAME fRamp.
+PROCEDURE advance-lane:
+FIND NEXT Lane NO-ERROR.
+IF AVAILABLE Lane THEN
+DISPLAY Lane.Marshal Lane.Height WITH FRAME fRamp.
+HIDE FRAME fSpec.
+END.
+DO WHILE TRUE:
+IF cycling THEN
+RUN advance-lane.
+WAIT-FOR CHOOSE OF lower-button OR WINDOW-CLOSE OF CURRENT-WINDOW
+FOCUS raise-button PAUSE 8.
+END.
+
+DEFINE BUTTON raise-button LABEL "RAISE".
+DEFINE BUTTON lower-button LABEL "LOWER".
+FORM raise-button lower-button Lane.Marshal WITH FRAME fRamp.
+FORM Lane EXCEPT Lane.Marshal WITH FRAME fSpec.
+ON CHOOSE OF raise-button
+DISPLAY Lane EXCEPT Lane.Marshal WITH FRAME fSpec.
+ON CHOOSE OF lower-button DO:
+FIND NEXT Lane NO-LOCK NO-ERROR.
+IF AVAILABLE Lane THEN
+DISPLAY Lane.Marshal WITH FRAME fRamp.
+HIDE FRAME fSpec.
+END.
+FIND FIRST Lane NO-LOCK.
+ENABLE raise-button lower-button WITH FRAME fRamp.
+WAIT-FOR WINDOW-CLOSE OF CURRENT-WINDOW FOCUS raise-button.
+
+WAIT-FOR PROCEDURE-COMPLETE OF hSounding.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (no_undo)
+    initial: (boolean_literal))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        system_handle: (system_handle)))
+    (do_statement
+      (body
+        (quit_statement))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (boolean_literal)))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (assignment_statement
+          left: (identifier)
+          operator: (assignment_operator)
+          right: (boolean_literal))
+        (display_statement
+          record: (identifier)
+          except: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          except: (qualified_name
+            left: (identifier)
+            right: (identifier))
+          (frame_phrase
+            frame: (identifier))))))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (procedure_definition
+    name: (identifier)
+    (body
+      (find_statement
+        (next)
+        table: (identifier)
+        (no_error))
+      (if_statement
+        (available_expression
+          record: (identifier))
+        then: (display_statement
+          (field
+            field: (qualified_name
+              left: (identifier)
+              right: (identifier)))
+          (field
+            field: (qualified_name
+              left: (identifier)
+              right: (identifier)))
+          (frame_phrase
+            frame: (identifier))))
+      (hide_statement
+        (widget_phrase
+          frame: (identifier)))))
+  (do_statement
+    condition: (boolean_literal)
+    (body
+      (if_statement
+        (identifier)
+        then: (run_statement
+          procedure: (identifier)))
+      (wait_for_statement
+        (of_phrase
+          events: (identifier)
+          widgets: (widget_phrase
+            handle: (identifier)))
+        (of_phrase
+          events: (identifier)
+          widgets: (widget_phrase
+            system_handle: (system_handle)))
+        (focus_phrase
+          focus: (widget_phrase
+            handle: (identifier)))
+        (pause_phrase
+          duration: (number_literal)))))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (button_definition
+    name: (identifier)
+    label: (string_literal))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)))
+  (form_statement
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (identifier))
+    (form_item
+      field: (qualified_name
+        left: (identifier)
+        right: (identifier)))
+    (frame_phrase
+      frame: (identifier)))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (display_statement
+      record: (identifier)
+      except: (qualified_name
+        left: (identifier)
+        right: (identifier))
+      (frame_phrase
+        frame: (identifier))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    (do_statement
+      (body
+        (find_statement
+          (next)
+          table: (identifier)
+          (no_lock)
+          (no_error))
+        (if_statement
+          (available_expression
+            record: (identifier))
+          then: (display_statement
+            record: (qualified_name
+              left: (identifier)
+              right: (identifier))
+            (frame_phrase
+              frame: (identifier))))
+        (hide_statement
+          (widget_phrase
+            frame: (identifier))))))
+  (find_statement
+    (first)
+    table: (identifier)
+    (no_lock))
+  (enable_statement
+    (enable_item
+      field: (identifier))
+    (enable_item
+      field: (identifier))
+    (frame_phrase
+      frame: (identifier)))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        system_handle: (system_handle)))
+    (focus_phrase
+      focus: (widget_phrase
+        handle: (identifier))))
+  (wait_for_statement
+    (of_phrase
+      events: (identifier)
+      widgets: (widget_phrase
+        handle: (identifier)))))
+
+================================================================================
+WAIT-FOR - blocking on a .NET call
+================================================================================
+
+WAIT-FOR SeedPicker:ShowDialog().
+
+WAIT-FOR System.Windows.Forms.Application:Run(oShedForm).
+
+WAIT-FOR SeedPicker:ShowDialog() SET choice.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    method: (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier))
+      (arguments)))
+  (wait_for_statement
+    method: (function_call
+      function: (object_access
+        left: (qualified_name
+          left: (identifier)
+          right: (identifier)
+          right: (identifier)
+          right: (identifier))
+        right: (identifier))
+      (arguments
+        (argument
+          name: (identifier)))))
+  (wait_for_statement
+    method: (function_call
+      function: (object_access
+        left: (identifier)
+        right: (identifier))
+      (arguments))
+    return_value: (identifier)))
+
+================================================================================
+WAIT-FOR - widget list followed by OR, FOCUS and PAUSE
+================================================================================
+
+WAIT-FOR "F1" OF b1, b2 OR "F2" OF b3 FOCUS b2 PAUSE 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    (of_phrase
+      events: (string_literal)
+      widgets: (widget_phrase
+        handle: (identifier))
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (string_literal)
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (focus_phrase
+      focus: (widget_phrase
+        handle: (identifier)))
+    (pause_phrase
+      duration: (number_literal))))
+
+================================================================================
+WAIT-FOR - recursive widgets retain fields and clause boundaries
+================================================================================
+
+WAIT-FOR "F1" OF b1, b2, b3 OR "F2" OF b4, b5 FOCUS b3 PAUSE 2.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    (of_phrase
+      events: (string_literal)
+      widgets: (widget_phrase
+        handle: (identifier))
+      widgets: (widget_phrase
+        handle: (identifier))
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (of_phrase
+      events: (string_literal)
+      widgets: (widget_phrase
+        handle: (identifier))
+      widgets: (widget_phrase
+        handle: (identifier)))
+    (focus_phrase
+      focus: (widget_phrase
+        handle: (identifier)))
+    (pause_phrase
+      duration: (number_literal))))
