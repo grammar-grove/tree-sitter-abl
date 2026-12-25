@@ -3,5 +3,5 @@ export default ({ kw }) => ({
 
   // oxlint-disable-next-line tree-sitter-optimize/single-use-keyword-sequence
   __next_prompt_prefix: ($) =>
-    seq(kw("NEXT-PROMPT"), field("field", $._qualified_identifier), optional($.frame_phrase)),
+    seq(kw("NEXT-PROMPT"), field("field", choice($._qualified_identifier, $.array_access)), optional($.frame_phrase)),
 });

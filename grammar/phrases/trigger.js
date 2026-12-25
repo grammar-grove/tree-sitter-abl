@@ -52,7 +52,14 @@ export default ({ kw }) => ({
       optional($._terminator_dot),
     ),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice, tree-sitter-optimize/single-use-field-choice
-  __persistent_trigger_procedure: ($) => choice($._qualified_identifier, $.string_literal, $._aliased_value_expression),
+  __persistent_trigger_procedure: ($) =>
+    choice(
+      $._qualified_identifier,
+      $.string_literal,
+      $._aliased_value_expression,
+      $.procedure_name,
+      alias($.__run_procedure_path, $.procedure_name),
+    ),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice
   __persistent_trigger_tail: ($) =>
     choice(

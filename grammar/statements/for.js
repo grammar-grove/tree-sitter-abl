@@ -53,7 +53,7 @@ export default ({ kw }) => ({
   __for_break_by: ($) => prec.right(seq($._kw_break, $.__for_by_items_tail)),
 
   // oxlint-disable-next-line tree-sitter-optimize/single-use-alias-sequence
-  __for_with_stream_io_phrase: ($) => seq($._kw_with, alias($._kw_stream_io, $.stream_io)),
+  __for_with_stream_io_phrase: ($) => prec.dynamic(1, seq($._kw_with, alias($._kw_stream_io, $.stream_io))),
 
   __for_by_items_tail: ($) => prec.right(seq($._kw_by, $.__for_by_item, optional($.__for_by_items_tail))),
   // Keep the item boundary for recovery of malformed GROUP BY and BREAK BY comma lists.

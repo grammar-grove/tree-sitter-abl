@@ -26,6 +26,9 @@ export default ({ kw }) => ({
   __import_unformatted_phrase: ($) =>
     seq(
       $._kw_unformatted,
-      field("field", choice($._qualified_identifier, alias($.__plain_array_element, $.array_access))),
+      field(
+        "field",
+        choice($._qualified_identifier, alias($.__plain_array_element, $.array_access), alias("^", $.skip_field)),
+      ),
     ),
 });

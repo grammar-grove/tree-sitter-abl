@@ -95,9 +95,9 @@ export default ({ kw }) => ({
       kw("NO-BOX"),
       $._kw_no_word_wrap,
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      kw("SCROLLBAR-HORIZONTAL"),
+      kw("SCROLLBAR-HORIZONTAL", { offset: 11 }),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      kw("SCROLLBAR-VERTICAL"),
+      kw("SCROLLBAR-VERTICAL", { offset: 11 }),
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
       seq($._kw_tooltip, field("tooltip", $._expression)),
     ),

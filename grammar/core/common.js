@@ -548,9 +548,9 @@ export default ({ kw }) => ({
   _scrollbar_option: ($) =>
     choice(
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      alias(kw("SCROLLBAR-HORIZONTAL"), $.scrollbar_horizontal),
+      alias(kw("SCROLLBAR-HORIZONTAL", { offset: 11 }), $.scrollbar_horizontal),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      alias(kw("SCROLLBAR-VERTICAL"), $.scrollbar_vertical),
+      alias(kw("SCROLLBAR-VERTICAL", { offset: 11 }), $.scrollbar_vertical),
     ),
   _extent_phrase: ($) =>
     seq(

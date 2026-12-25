@@ -282,6 +282,11 @@ bool tree_sitter_abl_external_scanner_scan(
         lexer->advance(lexer, false);
         c = lexer->lookahead == '\n' ? '\n' : 0;
       }
+      // A continued line includes its break, which would otherwise end a preprocessor definition.
+      if (c == '\n') {
+        lexer->advance(lexer, false);
+        lexer->mark_end(lexer);
+      }
       if (tilde || c == '\n' || (c > 0 && c < 0x80 && strchr("()[],:.;+-*/=<>", c))) {
         lexer->result_symbol = ESCAPE;
         return true;

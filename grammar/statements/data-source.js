@@ -15,7 +15,16 @@ export default ({ kw }) => ({
       optional($._query_name_phrase),
       optional(
         // oxlint-disable-next-line tree-sitter-optimize/list-head-extraction
-        seq($._kw_for, $.__data_source_buffer_phrase, optional($.__data_source_buffer_tail)),
+        seq(
+          $._kw_for,
+          choice(
+            seq($.__data_source_buffer_phrase, optional($.__data_source_buffer_tail)),
+            seq(
+              $._query_name_phrase,
+              optional(seq(optional(","), $.__data_source_buffer_phrase, optional($.__data_source_buffer_tail))),
+            ),
+          ),
+        ),
       ),
     ),
   __data_source_buffer_tail: ($) => seq(",", $.__data_source_buffer_phrase, optional($.__data_source_buffer_tail)),

@@ -12,9 +12,9 @@ export default ({ kw }) => ({
       $._list_items_phrase,
       $._list_item_pairs_phrase,
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      kw("SCROLLBAR-HORIZONTAL"),
+      kw("SCROLLBAR-HORIZONTAL", { offset: 11 }),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      kw("SCROLLBAR-VERTICAL"),
+      kw("SCROLLBAR-VERTICAL", { offset: 11 }),
       $.size_phrase,
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
       seq(
@@ -23,6 +23,8 @@ export default ({ kw }) => ({
         $._kw_inner_lines,
         field("inner_lines", $.number_literal),
       ),
+      // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
+      seq($._kw_inner_lines, field("inner_lines", $.number_literal), $._inner_chars_value),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
       kw("SORT"),
       $._tooltip_phrase,

@@ -38,6 +38,9 @@ export default ({ kw }) => ({
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
       alias(kw("TOP-ONLY"), $.top_only),
       alias(kw("SCREEN-IO"), $.screen_io),
+      alias($._kw_stream_io, $.stream_io),
+      alias(kw("NO-AUTO-VALIDATE"), $.no_auto_validate),
+      alias(kw("V6FRAME"), $.v6frame),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
       alias(kw("KEEP-TAB-ORDER"), $.keep_tab_order),
       alias(kw("DROP-TARGET"), $.drop_target),

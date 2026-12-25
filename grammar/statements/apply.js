@@ -4,7 +4,17 @@ export default ({ kw }) => ({
   __apply_prefix: ($) =>
     seq(
       kw("APPLY"),
-      field("event", choice($._events, $.object_access, $.qualified_name, $.array_access)),
+      field(
+        "event",
+        choice(
+          $._events,
+          $.object_access,
+          $.qualified_name,
+          $.array_access,
+          $.function_call,
+          $.parenthesized_expression,
+        ),
+      ),
       optional(
         seq(
           $._kw_to,

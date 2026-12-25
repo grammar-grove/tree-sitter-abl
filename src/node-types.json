@@ -706,6 +706,7 @@
   {
     "type": "analyze_resume_preprocessor_directive",
     "named": true,
+    "extra": true,
     "fields": {
       "value": {
         "multiple": false,
@@ -722,6 +723,7 @@
   {
     "type": "analyze_suspend_preprocessor_directive",
     "named": true,
+    "extra": true,
     "fields": {
       "value": {
         "multiple": false,
@@ -784,6 +786,10 @@
             "named": true
           },
           {
+            "type": "function_call",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -793,6 +799,10 @@
           },
           {
             "type": "object_access",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -4674,14 +4684,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -11945,14 +11947,6 @@
           "named": true
         },
         {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
-          "named": true
-        },
-        {
           "type": "annotation",
           "named": true
         },
@@ -12935,14 +12929,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -17968,14 +17954,6 @@
           },
           {
             "type": "aggregate_statement",
-            "named": true
-          },
-          {
-            "type": "analyze_resume_preprocessor_directive",
-            "named": true
-          },
-          {
-            "type": "analyze_suspend_preprocessor_directive",
             "named": true
           },
           {
@@ -25207,7 +25185,7 @@
         ]
       },
       "query": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -30655,14 +30633,6 @@
           "named": true
         },
         {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
-          "named": true
-        },
-        {
           "type": "annotation",
           "named": true
         },
@@ -35471,6 +35441,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "no_error",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -43902,6 +43882,10 @@
           "named": true
         },
         {
+          "type": "no_auto_validate",
+          "named": true
+        },
+        {
           "type": "no_box",
           "named": true
         },
@@ -43958,6 +43942,10 @@
           "named": true
         },
         {
+          "type": "stream_io",
+          "named": true
+        },
+        {
           "type": "three_d",
           "named": true
         },
@@ -43971,6 +43959,10 @@
         },
         {
           "type": "use_text",
+          "named": true
+        },
+        {
+          "type": "v6frame",
           "named": true
         }
       ]
@@ -44238,14 +44230,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -45552,7 +45536,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "preprocessor_value",
@@ -46368,14 +46352,6 @@
             "named": true
           },
           {
-            "type": "analyze_resume_preprocessor_directive",
-            "named": true
-          },
-          {
-            "type": "analyze_suspend_preprocessor_directive",
-            "named": true
-          },
-          {
             "type": "annotation",
             "named": true
           },
@@ -47063,14 +47039,6 @@
           },
           {
             "type": "aggregate_statement",
-            "named": true
-          },
-          {
-            "type": "analyze_resume_preprocessor_directive",
-            "named": true
-          },
-          {
-            "type": "analyze_suspend_preprocessor_directive",
             "named": true
           },
           {
@@ -53216,6 +53184,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -54741,6 +54713,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "procedure_name",
+            "named": true
           }
         ]
       },
@@ -54765,14 +54741,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -60986,14 +60954,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -69232,7 +69192,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "preprocessor_value",
@@ -72915,14 +72875,6 @@
         },
         {
           "type": "aggregate_statement",
-          "named": true
-        },
-        {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
           "named": true
         },
         {
@@ -81039,14 +80991,6 @@
           "named": true
         },
         {
-          "type": "analyze_resume_preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "analyze_suspend_preprocessor_directive",
-          "named": true
-        },
-        {
           "type": "annotation",
           "named": true
         },
@@ -82033,6 +81977,10 @@
           },
           {
             "type": "macro_concatenated_name",
+            "named": true
+          },
+          {
+            "type": "procedure_name",
             "named": true
           },
           {
@@ -83044,6 +82992,10 @@
           },
           {
             "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "skip_field",
             "named": true
           }
         ]
@@ -84129,7 +84081,7 @@
     "fields": {
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "accum_expression",

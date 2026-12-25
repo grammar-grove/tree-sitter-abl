@@ -12,8 +12,6 @@ export default ({ kw }) => ({
       $._if_preprocessor_statement,
       $.message_preprocessor_directive,
       $.undefine_preprocessor_directive,
-      $.analyze_suspend_preprocessor_directive,
-      $.analyze_resume_preprocessor_directive,
       $.empty_statement,
       $.annotation,
 

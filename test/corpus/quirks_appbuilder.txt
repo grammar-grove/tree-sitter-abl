@@ -1,0 +1,239 @@
+================================================================================
+AppBuilder markers inside a statement
+================================================================================
+
+DEFINE QUERY q FOR
+&ANALYZE-SUSPEND
+  tt SCROLLING.
+&ANALYZE-RESUME
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (query_definition
+    name: (identifier)
+    (analyze_suspend_preprocessor_directive)
+    (query_table_list
+      table: (identifier))
+    (scrolling))
+  (analyze_resume_preprocessor_directive))
+
+================================================================================
+A definition without a value ends with its line
+================================================================================
+
+&SCOPED-DEFINE a
+&GLOBAL-DEFINE b
+&SCOPED-DEFINE c d
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (scoped_define_preprocessor_directive
+    name: (identifier))
+  (global_define_preprocessor_directive
+    name: (identifier))
+  (scoped_define_preprocessor_directive
+    name: (identifier)
+    value: (preprocessor_value)))
+
+================================================================================
+A definition continued after a macro
+================================================================================
+
+&GLOBAL-DEFINE x {&y}~
+A,B
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (global_define_preprocessor_directive
+    name: (identifier)
+    (constant
+      (identifier))
+    value: (preprocessor_value)))
+
+================================================================================
+Abbreviated colors and scrollbars
+================================================================================
+
+DEFINE RECTANGLE r SIZE 18 BY 3 FGC 1 BGC 2.
+DEFINE VARIABLE v AS CHARACTER VIEW-AS SELECTION-LIST INNER-LINES 5 INNER-CHARS 32 SCROLLBAR-V SCROLLBAR-H.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (rectangle_definition
+    name: (identifier)
+    (size_phrase
+      width: (number_literal)
+      height: (number_literal))
+    fgcolor: (number_literal)
+    bgcolor: (number_literal))
+  (variable_definition
+    name: (identifier)
+    type: (identifier)
+    (view_as_phrase
+      (selection_list_phrase
+        inner_lines: (number_literal)
+        inner_chars: (number_literal)))))
+
+================================================================================
+Frame options of older screens
+================================================================================
+
+DISPLAY a WITH FRAME f STREAM-IO V6FRAME NO-AUTO-VALIDATE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (display_statement
+    record: (identifier)
+    (frame_phrase
+      frame: (identifier)
+      (stream_io)
+      (v6frame)
+      (no_auto_validate))))
+
+================================================================================
+Data source over a query
+================================================================================
+
+DEFINE DATA-SOURCE s FOR QUERY q.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (data_source_definition
+    name: (identifier)
+    query: (identifier)))
+
+================================================================================
+Import skipping into an unformatted field
+================================================================================
+
+IMPORT STREAM s UNFORMATTED ^.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (import_statement
+    stream: (identifier)
+    (unformatted_phrase
+      field: (skip_field))))
+
+================================================================================
+Interface method ending with a colon
+================================================================================
+
+INTERFACE a:
+  METHOD PUBLIC LOGICAL Add(INPUT x AS INTEGER):
+END INTERFACE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (interface_definition
+    name: (identifier)
+    (interface_body_item
+      (method_definition
+        (access_modifier)
+        type: (identifier)
+        name: (identifier)
+        (parameters
+          (parameter
+            name: (identifier)
+            type: (identifier)))))))
+
+================================================================================
+Persistent triggers running a file
+================================================================================
+
+ON CHOOSE OF x PERSISTENT RUN lib/cfg.w ("a").
+ON CLOSE OF THIS-PROCEDURE PERSISTENT RUN test2.p.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        handle: (identifier)))
+    procedure: (procedure_name)
+    (arguments
+      (argument
+        name: (string_literal))))
+  (on_statement
+    event: (identifier)
+    (of_phrase
+      widget: (widget_phrase
+        system_handle: (system_handle)))
+    procedure: (procedure_name)))
+
+================================================================================
+Applying a computed event
+================================================================================
+
+APPLY KEYCODE(KBLABEL("TAB")) TO SELF.
+APPLY (IF a THEN "x" ELSE "y") TO SELF.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (apply_statement
+    event: (function_call
+      function: (identifier)
+      (arguments
+        (argument
+          name: (function_call
+            function: (identifier)
+            (arguments
+              (argument
+                name: (string_literal)))))))
+    to: (widget
+      system_handle: (system_handle)))
+  (apply_statement
+    event: (parenthesized_expression
+      (conditional_expression
+        (identifier)
+        (string_literal)
+        (string_literal)))
+    to: (widget
+      system_handle: (system_handle))))
+
+================================================================================
+Array element as a prompt and THRU
+================================================================================
+
+NEXT-PROMPT a[1] WITH FRAME f.
+OUTPUT THRU VALUE(arg).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (next_prompt_statement
+    field: (array_access
+      array: (identifier)
+      index: (number_literal))
+    (frame_phrase
+      frame: (identifier)))
+  (output_statement
+    value: (identifier)))
+
+================================================================================
+FIX-CODEPAGE with NO-ERROR and a Windows path
+================================================================================
+
+FIX-CODEPAGE(c) = x NO-ERROR.
+OUTPUT TO c:\temp\out.txt.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (fix_codepage_statement
+    target: (identifier)
+    codepage: (identifier)
+    (no_error))
+  (output_statement
+    file: (opsys_file)))

@@ -161,7 +161,7 @@ export default ({ kw }) => ({
       seq(
         kw("PERSISTENT"),
         $._kw_run,
-        field("procedure", $.identifier),
+        field("procedure", choice($.identifier, $.procedure_name, alias($.__run_procedure_path, $.procedure_name))),
         optional($.__on_persistent_run_suffix),
         $._terminator,
       ),

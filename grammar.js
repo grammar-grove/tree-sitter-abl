@@ -62,9 +62,20 @@ export default grammar({
     $._block_end,
     $._include_string_literal,
   ],
-  extras: ($) => [/[\s\f\uFEFF\u2060\u200B]/, $.comment, $.argument_reference, $.constant, $._escape],
+  extras: ($) => [
+    /[\s\f\uFEFF\u2060\u200B]/,
+    $.comment,
+    $.argument_reference,
+    $.constant,
+    $._escape,
+    // AppBuilder region markers, which also stand inside statements.
+    $.analyze_suspend_preprocessor_directive,
+    $.analyze_resume_preprocessor_directive,
+  ],
   word: ($) => $.identifier,
   conflicts: ($) => [
+    // `FOR EACH x WITH STREAM-IO:` against a frame phrase with the same option.
+    [$.__for_with_stream_io_phrase, $.__frame_option],
     // f(A<B,C> BY-VALUE) can contain a generic type with a passing modifier
     // or two comparisons when BY-VALUE is an identifier. Keep both parses.
     [$.__argument_generic_type_prefix, $._qualified_identifier],
@@ -342,7 +353,17 @@ export default grammar({
         seq(kw("&GLOBAL-DEFINE", { offset: 5, precedence: "keyword" }), $.__define_preprocessor_body),
       scoped_define_preprocessor_directive: ($) =>
         seq(kw("&SCOPED-DEFINE", { offset: 5, precedence: "keyword" }), $.__define_preprocessor_body),
-      __define_preprocessor_body: ($) => seq(field("name", $.identifier), field("value", $.preprocessor_value)),
+      // A definition ends with its line: an empty one must not take the next line as its value.
+      __define_preprocessor_body: ($) =>
+        seq(
+          field("name", $.identifier),
+          choice(
+            field("value", alias($._define_preprocessor_value, $.preprocessor_value)),
+            token.immediate(prec(1, /\r?\n/)),
+            $._end_of_file,
+          ),
+        ),
+      _define_preprocessor_value: ($) => token(/[^\r\n][^\n]*(?:~\s*\n[^\n]+)*/),
       if_preprocessor_directive: ($) => seq($.__if_preprocessor_directive_prefix, kw("&ENDIF")),
       __if_preprocessor_directive_prefix: ($) =>
         seq(
@@ -395,14 +416,15 @@ export default grammar({
         seq(kw("&UNDEFINE", { precedence: "keyword" }), field("name", $.identifier)),
       // AppBuilder region markers carry optional metadata on the same line.
       analyze_suspend_preprocessor_directive: ($) =>
-        seq(
-          kw("&ANALYZE-SUSPEND", { precedence: "keyword" }),
-          optional(field("value", alias($._analyze_preprocessor_value, $.preprocessor_value))),
-        ),
+        seq(kw("&ANALYZE-SUSPEND", { precedence: "keyword" }), $.__analyze_end),
       analyze_resume_preprocessor_directive: ($) =>
-        seq(
-          kw("&ANALYZE-RESUME", { precedence: "keyword" }),
-          optional(field("value", alias($._analyze_preprocessor_value, $.preprocessor_value))),
+        seq(kw("&ANALYZE-RESUME", { precedence: "keyword" }), $.__analyze_end),
+      // As extras, the markers need a fixed end: the rest of the line, its break, or the end of the file.
+      __analyze_end: ($) =>
+        choice(
+          field("value", alias($._analyze_preprocessor_value, $.preprocessor_value)),
+          token.immediate(prec(1, /\r?\n/)),
+          $._end_of_file,
         ),
       _analyze_preprocessor_value: ($) => token.immediate(/[^\r\n]+(?:~[ \t]*\r?\n[^\r\n]+)*/),
       preprocessor_value: ($) => token(/[^\n]+(?:~\s*\n[^\n]+)*/),
@@ -487,7 +509,14 @@ export default grammar({
       boolean_literal: ($) => choice(kw("TRUE"), kw("FALSE"), kw("YES"), kw("NO")),
       procedure_name: ($) => /[A-Za-z0-9_\\/.-]+\.pl?/i,
       // Unquoted opsys-file paths, used only by INPUT FROM / OUTPUT TO targets.
-      opsys_file: ($) => token(/(?:\.{1,2})?\/[A-Za-z0-9_.\-/~]*[A-Za-z0-9_\-/]/),
+      opsys_file: ($) =>
+        token(
+          choice(
+            /(?:\.{1,2})?\/[A-Za-z0-9_.\-/~]*[A-Za-z0-9_\-/]/,
+            // A Windows path with a drive letter.
+            /[A-Za-z]:\\[A-Za-z0-9_.\-\\~]*[A-Za-z0-9_\-\\]/,
+          ),
+        ),
 
       ...keywordRules(ctx),
 

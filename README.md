@@ -19,8 +19,11 @@ The grammar parses source as written; it does not run the preprocessor. These gi
   in place of options, keywords or a record (`CREATE {1}.`, `FIND {&selector} {&record}.`, `IN {&frame}` in `ON`).
 - Comments built from preprocessor references, such as `/{&enabled}*/`.
 - Backslash-escaped quotes and tildes in strings, which only the Unix compiler accepts.
-- Statements and forms not covered yet: `VMS`, `IMPORT ... UNFORMATTED ^`, and `METHOD` in an include file outside a
-  class. Long option lists of legacy GUI and character-mode statements (`ADE`-era code) are covered only in part.
+- An include file named without an extension, as in ADM2's `{get Prop var}.`. Telling it from the other uses of `{`
+  takes a parser over GitHub's 100 MB file size limit.
+- Statements and forms not covered yet: `VMS`, `OS2`, string arguments after a `RUN` file name, and `METHOD` or
+  `DEFINE PROPERTY` in an include file outside a class. Long option lists of legacy GUI and character-mode statements
+  (`ADE`-era code) are covered only in part.
 
 The cases under `test/corpus/todo/` record the preprocessor and escape forms above.
 
@@ -44,7 +47,7 @@ mise run format
 ```
 
 `src/parser.c`, `src/grammar.json`, `src/node-types.json` and the scanner are committed, and CI fails when they are
-stale. The parser is about 90 MB, close to GitHub's 100 MB file size limit.
+stale. The parser is about 95 MB, close to GitHub's 100 MB file size limit.
 
 Change `grammar.js` or `grammar/` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
 pins commits by SHA.
