@@ -237,3 +237,34 @@ OUTPUT TO c:\temp\out.txt.
     (no_error))
   (output_statement
     file: (opsys_file)))
+
+================================================================================
+Comments after directives without a value are not part of them
+================================================================================
+
+&ANALYZE-RESUME
+
+/* a */
+&SCOPED-DEFINE b
+/* c */
+&GLOBAL-DEFINE d /* e */
+x = 1.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (analyze_resume_preprocessor_directive)
+  (comment
+    (block_comment))
+  (scoped_define_preprocessor_directive
+    name: (identifier))
+  (comment
+    (block_comment))
+  (global_define_preprocessor_directive
+    name: (identifier)
+    (comment
+      (block_comment)))
+  (assignment_statement
+    left: (identifier)
+    operator: (assignment_operator)
+    right: (number_literal)))

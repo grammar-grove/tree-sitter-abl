@@ -61,6 +61,7 @@ export default grammar({
     $._end_of_file,
     $._block_end,
     $._include_string_literal,
+    $._line_end,
   ],
   extras: ($) => [
     /[\s\f\uFEFF\u2060\u200B]/,
@@ -357,11 +358,7 @@ export default grammar({
       __define_preprocessor_body: ($) =>
         seq(
           field("name", $.identifier),
-          choice(
-            field("value", alias($._define_preprocessor_value, $.preprocessor_value)),
-            token.immediate(prec(1, /\r?\n/)),
-            $._end_of_file,
-          ),
+          choice(field("value", alias($._define_preprocessor_value, $.preprocessor_value)), $._line_end),
         ),
       _define_preprocessor_value: ($) => token(/[^\r\n][^\n]*(?:~\s*\n[^\n]+)*/),
       if_preprocessor_directive: ($) => seq($.__if_preprocessor_directive_prefix, kw("&ENDIF")),
@@ -419,13 +416,9 @@ export default grammar({
         seq(kw("&ANALYZE-SUSPEND", { precedence: "keyword" }), $.__analyze_end),
       analyze_resume_preprocessor_directive: ($) =>
         seq(kw("&ANALYZE-RESUME", { precedence: "keyword" }), $.__analyze_end),
-      // As extras, the markers need a fixed end: the rest of the line, its break, or the end of the file.
+      // As extras, the markers need a fixed end: the rest of the line, or its empty end.
       __analyze_end: ($) =>
-        choice(
-          field("value", alias($._analyze_preprocessor_value, $.preprocessor_value)),
-          token.immediate(prec(1, /\r?\n/)),
-          $._end_of_file,
-        ),
+        choice(field("value", alias($._analyze_preprocessor_value, $.preprocessor_value)), $._line_end),
       _analyze_preprocessor_value: ($) => token.immediate(/[^\r\n]+(?:~[ \t]*\r?\n[^\r\n]+)*/),
       preprocessor_value: ($) => token(/[^\n]+(?:~\s*\n[^\n]+)*/),
       __include_file_target: ($) => choice($.include_file_path, $.argument_reference),

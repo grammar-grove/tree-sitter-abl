@@ -19,7 +19,8 @@ enum TokenType {
   ESCAPE,
   END_OF_FILE,
   BLOCK_END,
-  INCLUDE_STRING_LITERAL
+  INCLUDE_STRING_LITERAL,
+  LINE_END
 };
 
 // The opening /* has already been consumed.
@@ -268,6 +269,17 @@ bool tree_sitter_abl_external_scanner_scan(
   const bool *valid_symbols
 ) {
   (void)payload;
+  // The zero-width end of a directive without a value. It is found here, before any other token is looked for,
+  // because looking for one skips the line break and would let the directive take what follows. Error recovery,
+  // which enables both macro body tokens, must not end directives.
+  if (valid_symbols[LINE_END] && !(valid_symbols[MACRO_EXTRA_PAYLOAD] && valid_symbols[MACRO_EXTRA_DEFAULT])) {
+    while (label_space(lexer->lookahead) && lexer->lookahead != '\n') lexer->advance(lexer, true);
+    if (lexer->lookahead == '\n' || lexer->eof(lexer)) {
+      lexer->mark_end(lexer);
+      lexer->result_symbol = LINE_END;
+      return true;
+    }
+  }
   if (valid_symbols[ESCAPE]) {
     while (label_space(lexer->lookahead)) lexer->advance(lexer, true);
     if (lexer->lookahead == '~' || lexer->lookahead == '\\') {
