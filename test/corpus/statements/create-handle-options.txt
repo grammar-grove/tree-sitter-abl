@@ -1,0 +1,79 @@
+================================================================================
+CREATE handle with NO-ERROR and pool expression
+================================================================================
+
+CREATE X-NODEREF hNode NO-ERROR.
+CREATE MENU-ITEM hItem IN WIDGET-POOL STRING(THIS-PROCEDURE)
+  ASSIGN LABEL = "Open".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    (identifier)
+    (no_error))
+  (create_widget_statement
+    (identifier)
+    (function_call
+      (identifier)
+      (arguments
+        (argument
+          (identifier))))
+    (assign_phrase
+      (assign_pair
+        (identifier)
+        (string_literal)))))
+
+================================================================================
+Widget pool given as an expression
+================================================================================
+
+CREATE WIDGET-POOL ("Pool" + cName) PERSISTENT NO-ERROR.
+CREATE TEMP-TABLE hTt IN WIDGET-POOL "p" NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    (parenthesized_expression
+      (binary_expression
+        (string_literal)
+        (identifier)))
+    (persistent)
+    (no_error))
+  (create_temp_table_statement
+    (identifier)
+    (in_widget_pool_phrase
+      (string_literal))
+    (no_error)))
+
+================================================================================
+Widget pool named by a function call
+================================================================================
+
+CREATE WIDGET-POOL STRING(THIS-PROCEDURE).
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    (function_call
+      (identifier)
+      (arguments
+        (argument
+          (identifier))))))
+
+================================================================================
+Widget pool named by a preprocessor reference
+================================================================================
+
+CREATE WIDGET-POOL {&POOL} PERSISTENT NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (create_statement
+    (preprocessor_name
+      (identifier))
+    (persistent)
+    (no_error)))

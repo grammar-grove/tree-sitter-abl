@@ -88,6 +88,7 @@ export default grammar({
     [$._expression, $.function_call],
     // INPUT starts either an argument direction or the screen-buffer INPUT function.
     [$.__input_expression_prefix, $.argument],
+    [$.__input_expression_prefix, $.__persistent_trigger_parameter_list],
     // `INPUT STREAM s` opens an INPUT statement, while `INPUT STREAM s:HANDLE`
     // can also begin an INPUT expression whose operand is a stream handle.
     [$.__input_expression_prefix, $._input_stream_prefix],

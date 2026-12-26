@@ -46,7 +46,7 @@ export default ({ kw }) => ({
       field(
         "pool",
         // oxlint-disable-next-line tree-sitter-optimize/shared-choice
-        choice($.identifier, $.string_literal),
+        choice($.identifier, $.string_literal, $.function_call, $.parenthesized_expression, $.preprocessor_name),
       ),
     ),
   _handle_in_widget_pool: ($) => seq(field("handle", $._identifier_or_array_access), optional($._in_widget_pool)),
@@ -113,6 +113,7 @@ export default ({ kw }) => ({
           seq(kw("ACCELERATOR"), field("accelerator", $.string_literal)),
           alias(kw("READ-ONLY"), $.read_only),
           alias(kw("TOGGLE-BOX"), $.toggle_box),
+          $.trigger_phrase,
         ),
       ),
     ),
@@ -299,7 +300,11 @@ export default ({ kw }) => ({
 
   _table_body: ($) =>
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
-    seq(field("name", $.identifier), optional(alias($._kw_no_undo, $.no_undo)), optional($._table_body_tail)),
+    seq(
+      field("name", $.identifier),
+      optional(choice(alias($._kw_no_undo, $.no_undo), alias(kw("UNDO"), $.undo))),
+      optional($._table_body_tail),
+    ),
   // oxlint-disable-next-line tree-sitter-optimize/body-extraction, tree-sitter-optimize/single-use-shared-choice-inline
   _table_body_tail: ($) =>
     choice(
@@ -342,7 +347,7 @@ export default ({ kw }) => ({
   // oxlint-disable-next-line tree-sitter-optimize/single-use-shared-choice-inline
   _table_field_type: ($) =>
     choice(
-      $._as_type_name_phrase,
+      seq($._kw_as, $._class_type),
       $.__temp_table_like_type_clause,
       seq($.__temp_table_extent_option, $.__temp_table_like_type_clause),
     ),

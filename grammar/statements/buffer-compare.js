@@ -16,7 +16,7 @@ export default ({ kw }) => ({
     choice(
       seq(
         // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-        choice(alias(kw("CASE-SENSITIVE"), $.case_sensitive), alias(kw("BINARY"), $.binary)),
+        choice(alias(kw("CASE-SENSITIVE", { offset: 8 }), $.case_sensitive), alias(kw("BINARY"), $.binary)),
         optional($.__buffer_compare_after_mode),
       ),
       $.__buffer_compare_after_mode,

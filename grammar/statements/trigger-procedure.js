@@ -8,16 +8,10 @@ export default ({ kw }) => ({
       $._kw_for,
       choice(
         // Simple events: CREATE, DELETE, FIND, REPLICATION-CREATE, etc.
-        seq(field("event", $.identifier), $._kw_of, field("object", $.identifier)),
+        seq(field("event", $.identifier), $._kw_of, $.__trigger_procedure_table_tail),
         // WRITE event with optional NEW and OLD buffers
         // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
-        seq(
-          $._kw_write,
-          $._kw_of,
-          field("object", $.identifier),
-          optional(seq($._kw_new, optional($._kw_buffer), field("new_buffer", $.identifier))),
-          optional($.__trigger_procedure_old_buffer),
-        ),
+        seq($._kw_write, $._kw_of, $.__trigger_procedure_table_tail),
         // ASSIGN event
         seq(
           $._kw_assign,
@@ -30,6 +24,14 @@ export default ({ kw }) => ({
           ),
         ),
       ),
+    ),
+
+  // REPLICATION-WRITE names OLD BUFFER like WRITE does.
+  __trigger_procedure_table_tail: ($) =>
+    seq(
+      field("object", choice($.identifier, $.qualified_name)),
+      optional(seq($._kw_new, optional($._kw_buffer), field("new_buffer", $.identifier))),
+      optional($.__trigger_procedure_old_buffer),
     ),
 
   // oxlint-disable-next-line tree-sitter-optimize/single-use-keyword-sequence, tree-sitter-optimize/single-use-sequence

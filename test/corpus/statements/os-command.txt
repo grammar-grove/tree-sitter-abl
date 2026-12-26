@@ -69,3 +69,16 @@ OS-COMMAND SILENT "ping" "localhost" /n 1.
     (string_literal)
     (string_literal)
     (number_literal)))
+
+================================================================================
+OS-COMMAND without a command
+================================================================================
+
+OS-COMMAND.
+OS-COMMAND SILENT.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (os_command_statement)
+  (os_command_statement))

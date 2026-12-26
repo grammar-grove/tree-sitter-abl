@@ -1,0 +1,22 @@
+================================================================================
+FOREIGN-KEY-HIDDEN ahead of NESTED
+================================================================================
+
+DEFINE DATASET dsOrder FOR ttOrder, ttLine
+  DATA-RELATION lines FOR ttOrder, ttLine RELATION-FIELDS(OrderNum,OrderNum) FOREIGN-KEY-HIDDEN NESTED.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (dataset_definition
+    (identifier)
+    (identifier)
+    (identifier)
+    (data_relation
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (foreign_key_hidden)
+      (nested))))

@@ -7,5 +7,6 @@ export default ({ kw }) => ({
       kw("TEMP-TABLE"),
       field("handle", $._identifier_or_access),
       optional(alias($._in_widget_pool, $.in_widget_pool_phrase)),
+      optional($.__no_error),
     ),
 });

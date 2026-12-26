@@ -1,0 +1,19 @@
+================================================================================
+ENUM member with a negative value
+================================================================================
+
+ENUM Status:
+  DEFINE ENUM Unknown = -1
+              Open.
+END ENUM.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (enum_statement
+    (identifier)
+    (member
+      (identifier)
+      (number_literal))
+    (member
+      (identifier))))

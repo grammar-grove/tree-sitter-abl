@@ -21,7 +21,10 @@ export default ({ kw }) => ({
   __var_extent_prefix: ($) => seq("[", optional($._extent_size)),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice, tree-sitter-optimize/optional-tail-choice-collapse
   __var_modifier: ($) =>
-    choice(seq($._member_access_modifier, optional($.__var_storage_modifier)), $.__var_storage_modifier),
+    choice(
+      seq($._member_access_modifier, optional($.__var_storage_modifier)),
+      seq($.__var_storage_modifier, optional($._member_access_modifier)),
+    ),
   // oxlint-disable-next-line tree-sitter-optimize/choice-subset
   __var_storage_modifier: ($) =>
     choice(

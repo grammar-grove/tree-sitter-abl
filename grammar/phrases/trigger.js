@@ -12,7 +12,8 @@ export default ({ kw }) => ({
       $.__trigger_action,
     ),
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice
-  __trigger_action: ($) => choice(alias(seq(kw("DO"), $.__trigger_body_tail), $.trigger_body), $.__persistent_trigger),
+  __trigger_action: ($) =>
+    choice(alias(seq(kw("DO"), $.__trigger_body_tail), $.trigger_body), $.__persistent_trigger, $.run_statement),
 
   // oxlint-disable-next-line tree-sitter-optimize/left-recursive-list
   __trigger_event_list: ($) => seq($._events, optional(seq(",", $.__trigger_event_list))),
@@ -68,5 +69,11 @@ export default ({ kw }) => ({
     ),
   // Keep a shared parameter-list reduction to limit action-table growth.
   // oxlint-disable-next-line tree-sitter-optimize/closing-delimiter-hoist, tree-sitter-optimize/multi-use-private-delimited-field-inline
-  __persistent_trigger_parameters: ($) => seq("(", field("parameters", $._expressions), ")"),
+  __persistent_trigger_parameters: ($) => seq("(", $.__persistent_trigger_parameter_list, ")"),
+  __persistent_trigger_parameter_list: ($) =>
+    seq(
+      optional($._kw_input),
+      field("parameters", $._expression),
+      optional(seq(",", $.__persistent_trigger_parameter_list)),
+    ),
 });

@@ -1,0 +1,18 @@
+================================================================================
+TEMP-TABLE with UNDO and a CLASS field
+================================================================================
+
+DEFINE TEMP-TABLE ttOrder UNDO
+  FIELD Buyer AS CLASS Sample.Customer.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (temp_table_definition
+    (identifier)
+    (undo)
+    (temp_table_field
+      (identifier)
+      (qualified_name
+        (identifier)
+        (identifier)))))

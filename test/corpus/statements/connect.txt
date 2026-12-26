@@ -78,3 +78,26 @@ CONNECT VALUE("-db D:\\garden\\data\\nursery -H potting-shed -S 4620") NO-ERROR.
         (argument
           name: (string_literal))))
     (no_error)))
+
+================================================================================
+CONNECT with VALUE options
+================================================================================
+
+CONNECT VALUE(cDb) -ld VALUE(cName) VALUE(cExtra) -1 NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (connect_statement
+    (function_call
+      (identifier)
+      (arguments
+        (argument
+          (identifier))))
+    (identifier)
+    (parenthesized_expression
+      (identifier))
+    (parenthesized_expression
+      (identifier))
+    (identifier)
+    (no_error)))

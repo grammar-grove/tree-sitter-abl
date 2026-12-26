@@ -3,6 +3,7 @@ export default ($) => [
   // Purpose: prefer function call when subscribe expression uses '('.
   // Example: SUBSCRIBE TO myFunc() IN publisher.
   [$.function_call, $._text_operand],
+  [$.function_call, $.__subscribe_handle],
   // Purpose: when SUBSCRIBE starts with PROCEDURE/PROC-like token, prefer subscribe body parse.
   // Example: SUBSCRIBE PROCEDURE hProc TO "evt" IN src.
   [$.__subscribe_prefix, $._qualified_identifier],

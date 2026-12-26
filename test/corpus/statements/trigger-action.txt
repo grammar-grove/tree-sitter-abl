@@ -1,0 +1,55 @@
+================================================================================
+Trigger phrase running a procedure
+================================================================================
+
+DEFINE BUTTON btnOpen TRIGGERS:
+  ON CHOOSE RUN openOrder.
+END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    (identifier)
+    (trigger_phrase
+      (identifier)
+      (run_statement
+        (identifier)))))
+
+================================================================================
+Trigger phrase on a menu item
+================================================================================
+
+DEFINE MENU mFile
+  MENU-ITEM miOpen LABEL "Open" TRIGGERS: ON CHOOSE PERSISTENT RUN openOrder. END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (menu_definition
+    (identifier)
+    (menu_item
+      (identifier)
+      (string_literal)
+      (trigger_phrase
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Persistent trigger with INPUT arguments
+================================================================================
+
+DEFINE BUTTON btnSave TRIGGERS:
+  ON CHOOSE PERSISTENT RUN saveOrder (INPUT "a", INPUT 2).
+END TRIGGERS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (button_definition
+    (identifier)
+    (trigger_phrase
+      (identifier)
+      (identifier)
+      (string_literal)
+      (number_literal))))

@@ -12,5 +12,5 @@ export default ($) => [
   // Purpose: keep CREATE handle forms ahead of DATA-SOURCE handle and DATASET expression prefixes.
   // Example: CREATE DATA-SOURCE hSource; CREATE DATASET hDataset.
   // Reference: CREATE statement handle forms.
-  [$.__create_handle_with_pool_body, $.__object_access_handle_type, $.dataset_reference],
+  [$.__create_handle_with_pool_no_error_body, $.__object_access_handle_type, $.dataset_reference],
 ];

@@ -4,7 +4,7 @@ export default ({ kw }) => ({
   __subscribe_prefix: ($) =>
     seq(
       kw("SUBSCRIBE"),
-      optional(seq($._kw_procedure, field("subscriber", $._text_operand))),
+      optional(seq($._kw_procedure, field("subscriber", $.__subscribe_handle))),
       optional($._kw_to),
       field("event", $._text_operand),
       $.__subscribe_publisher,
@@ -14,6 +14,7 @@ export default ({ kw }) => ({
   __subscribe_publisher: ($) =>
     // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
     choice(alias($.__subscribe_in_phrase, $.in_phrase), alias(kw("ANYWHERE"), $.anywhere)),
-  __subscribe_in_phrase: ($) => seq($._kw_in, field("publisher", $._text_operand)),
+  __subscribe_handle: ($) => choice($._text_operand, $.system_handle_identifier),
+  __subscribe_in_phrase: ($) => seq($._kw_in, field("publisher", $.__subscribe_handle)),
   __subscribe_run_procedure_phrase: ($) => seq(kw("RUN-PROCEDURE"), field("procedure", $._text_operand)),
 });

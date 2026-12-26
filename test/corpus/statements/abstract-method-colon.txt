@@ -1,0 +1,19 @@
+================================================================================
+Abstract method ending with a colon
+================================================================================
+
+CLASS Order ABSTRACT:
+  METHOD PUBLIC ABSTRACT CHARACTER GetName():
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (identifier)
+    (abstract)
+    (method_definition
+      (access_modifier)
+      (identifier)
+      (identifier)
+      (parameters))))

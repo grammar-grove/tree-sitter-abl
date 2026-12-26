@@ -88,7 +88,7 @@ export default ({ kw }) => ({
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence, tree-sitter-optimize/inline-keyword-owner
       seq(kw("MOUSE-POINTER"), field("mouse_pointer", $._expression)),
       // oxlint-disable-next-line tree-sitter-optimize/keyword-reuse, tree-sitter-optimize/inline-keyword-owner
-      seq(optional(alias(kw("NOT"), $.not)), alias(kw("CASE-SENSITIVE"), $.case_sensitive)),
+      seq(optional(alias(kw("NOT"), $.not)), alias(kw("CASE-SENSITIVE", { offset: 8 }), $.case_sensitive)),
       alias(kw("SERIALIZE-HIDDEN"), $.serialize_hidden),
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence, tree-sitter-optimize/inline-keyword-owner
       seq(kw("SERIALIZE-NAME"), field("serialize_name", $.string_literal)),

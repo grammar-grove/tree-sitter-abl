@@ -1063,3 +1063,16 @@ END CLASS.
         left: (identifier)
         operator: (assignment_operator)
         right: (identifier)))))
+
+================================================================================
+CLASS with a quoted name
+================================================================================
+
+CLASS "Sample.Order Tests.OrderTest":
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (string_literal)))

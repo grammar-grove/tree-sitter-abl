@@ -37,7 +37,7 @@ export default ({ kw }) => ({
       $._initial_phrase,
       $.view_as_phrase,
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
-      alias(seq(optional(kw("NOT")), kw("CASE-SENSITIVE")), $.case_sensitive),
+      alias(seq(optional(kw("NOT")), kw("CASE-SENSITIVE", { offset: 8 })), $.case_sensitive),
       alias($._kw_no_undo, $.no_undo),
       $.trigger_phrase,
     ),

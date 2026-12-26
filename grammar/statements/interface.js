@@ -40,6 +40,7 @@ export default ({ kw }) => ({
       $.message_preprocessor_directive,
       $.undefine_preprocessor_directive,
       $.include_file_reference,
+      $.annotation,
     ),
 
   __interface_temp_table: ($) =>

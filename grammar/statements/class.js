@@ -5,7 +5,7 @@ export default ({ kw }) => ({
   __class_prefix: ($) => seq(optional($.__class_options), $._kw_class, $.__class_body),
 
   __class_body: ($) =>
-    seq(field("name", $._type_name), optional($.__class_options), $.__class_definition_compound_body),
+    seq(field("name", $._type_or_string), optional($.__class_options), $.__class_definition_compound_body),
   __class_definition_compound_body: ($) =>
     seq($.__class_body_opener, $.__class_definition_items, optional($._kw_class)),
 
@@ -67,7 +67,7 @@ export default ({ kw }) => ({
         alias($.__class_method_body, $.body),
       ),
       // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction
-      seq($.__class_method_definition_prefix, kw("ABSTRACT"), $._method_header, $._terminator_dot),
+      seq($.__class_method_definition_prefix, kw("ABSTRACT"), $._method_header, $.__class_body_opener),
     ),
   // oxlint-disable-next-line tree-sitter-optimize/shared-choice
   __class_body_opener: ($) => choice(alias($._colon, ":"), $._terminator_dot),
@@ -246,7 +246,11 @@ export default ({ kw }) => ({
       ),
       // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction, tree-sitter-optimize/inline-keyword-owner, tree-sitter-optimize/standalone-flag-tail-inline
       $.__class_property_modifier_tail,
-      $._serialization_modifier,
+      seq(
+        $._serialization_modifier,
+        optional(alias(kw("OVERRIDE"), $.override_modifier)),
+        optional($._member_access_modifier),
+      ),
     ),
   __class_property_modifier_tail: ($) =>
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction

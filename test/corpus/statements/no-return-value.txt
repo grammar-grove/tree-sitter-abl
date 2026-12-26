@@ -1,0 +1,16 @@
+================================================================================
+NO-RETURN-VALUE method call
+================================================================================
+
+NO-RETURN-VALUE hTree:Refresh().
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (expression_statement
+    (no_return_value)
+    (function_call
+      (object_access
+        (identifier)
+        (identifier))
+      (arguments))))

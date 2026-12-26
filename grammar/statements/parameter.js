@@ -12,7 +12,12 @@ export default ({ kw }) => ({
           choice(
             $.__parameter_standard_body,
             seq($._kw_table, $._kw_for, field("table", $._qualified_identifier), optional($.__parameter_table_options)),
-            seq($._table_handle_value, optional($.__parameter_handle_options)),
+            seq(
+              $._kw_table_handle,
+              optional($._kw_for),
+              field("table_handle", $.identifier),
+              optional($.__parameter_handle_options),
+            ),
             seq(
               $._kw_dataset,
               $._kw_for,
@@ -46,7 +51,7 @@ export default ({ kw }) => ({
   // oxlint-disable-next-line tree-sitter-optimize/body-extraction
   __parameter_option: ($) =>
     choice(
-      alias(seq(optional(kw("NOT")), kw("CASE-SENSITIVE")), $.case_sensitive),
+      alias(seq(optional(kw("NOT")), kw("CASE-SENSITIVE", { offset: 8 })), $.case_sensitive),
       $._format_string,
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence, tree-sitter-optimize/inline-keyword-owner
       seq(kw("COLUMN-LABEL"), field("column_label", $.string_literal)),

@@ -1,0 +1,27 @@
+================================================================================
+Annotation on an interface method
+================================================================================
+
+INTERFACE IOrder:
+  @Since(rel='1.0').
+  METHOD PUBLIC INTEGER Count().
+END INTERFACE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (interface_definition
+    (identifier)
+    (interface_body_item
+      (annotation
+        (identifier)
+        (attributes
+          (attribute
+            (identifier)
+            (string_literal)))))
+    (interface_body_item
+      (method_definition
+        (access_modifier)
+        (identifier)
+        (identifier)
+        (parameters)))))

@@ -24,7 +24,6 @@ export default ({ kw }) => ({
         ),
         optional($.__no_error),
       ),
-      $.__create_handle_with_pool_body,
       $.__create_server,
     ),
   __create_buffer: ($) =>
@@ -48,12 +47,12 @@ export default ({ kw }) => ({
     choice($._identifier_or_access_or_call, $.string_literal, $.parenthesized_expression, $.conditional_expression),
   __create_handle_with_pool_no_error_body: ($) =>
     seq(
-      choice($._kw_call, $._kw_query, kw("SAX-READER"), kw("SAX-WRITER"), kw("SAX-ATTRIBUTES")),
-      $._handle_in_widget_pool,
-    ),
-  __create_handle_with_pool_body: ($) =>
-    seq(
       choice(
+        $._kw_call,
+        $._kw_query,
+        kw("SAX-READER"),
+        kw("SAX-WRITER"),
+        kw("SAX-ATTRIBUTES"),
         kw("CLIENT-PRINCIPAL"),
         $._kw_data_source,
         $._kw_dataset,
@@ -64,14 +63,23 @@ export default ({ kw }) => ({
       ),
       $._handle_in_widget_pool,
     ),
+  // PERSISTENT stands alone when a preprocessor reference names the pool.
   __create_widget_pool: ($) =>
     seq(
       kw("WIDGET-POOL"),
       optional(
-        seq(field("pool", $._identifier_or_string_literal_value), optional(alias(kw("PERSISTENT"), $.persistent))),
+        field(
+          "pool",
+          choice(
+            $._identifier_or_string_literal_value,
+            $.parenthesized_expression,
+            $.function_call,
+            $.preprocessor_name,
+          ),
+        ),
       ),
+      optional(alias(kw("PERSISTENT"), $.persistent)),
     ),
-  // oxlint-disable-next-line tree-sitter-optimize/single-use-keyword-sequence, tree-sitter-optimize/single-use-sequence
   __create_server: ($) => seq($._kw_server, field("handle", $._qualified_identifier), optional($.assign_phrase)),
   __create_database: ($) =>
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction

@@ -1,0 +1,14 @@
+================================================================================
+AVAILABL abbreviation
+================================================================================
+
+x = AVAILABL Customer.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (assignment_statement
+    (identifier)
+    (assignment_operator)
+    (available_expression
+      (identifier))))

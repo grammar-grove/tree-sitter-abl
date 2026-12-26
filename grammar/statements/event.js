@@ -17,7 +17,16 @@ export default ({ kw }) => ({
 
   // oxlint-disable-next-line tree-sitter-optimize/recursive-item-inline
   __event_parameter: ($) =>
-    seq(optional(field("direction", $._parameter_direction)), field("name", $.identifier), $._kw_as, $._class_type),
+    choice(
+      seq(
+        optional(field("direction", $._parameter_direction)),
+        field("name", $.identifier),
+        $._kw_as,
+        $._class_type,
+        optional(alias($._extent_phrase, $.extent_phrase)),
+      ),
+      seq(optional(field("direction", $._parameter_direction)), $._table_handle_value),
+    ),
   // oxlint-disable-next-line tree-sitter-optimize/body-extraction, tree-sitter-optimize/single-use-choice
   __event_modifier: ($) =>
     choice(

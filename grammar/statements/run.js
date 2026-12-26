@@ -34,6 +34,8 @@ export default ({ kw }) => ({
       alias(seq(kw("PERSISTENT", { offset: 7 }), optional($.__run_persistence_set_tail)), $.persistent),
       alias(seq(kw("SINGLE-RUN"), optional($.__run_persistence_set_tail)), $.single_run),
       alias(seq(kw("SINGLETON"), optional($.__run_persistence_set_tail)), $.singleton),
+      // A web service port type: RUN portType SET handle ON SERVER service.
+      $.__run_persistence_set_tail,
     ),
   __run_persistence_set_tail: ($) => seq($._kw_set, field("handle", $.__display_base_field)),
 
@@ -65,7 +67,9 @@ export default ({ kw }) => ({
   __run_member_name: ($) => token(/[A-Za-z0-9_\\/.-]+\.r/i),
 
   __run_in_phrase: ($) => seq($._kw_in, field("context", $.__run_context_value)),
-  __run_on_server: ($) => seq($._kw_on, $._kw_server, field("server", $._expression)),
+  __run_on_server: ($) =>
+    // Not a general expression: the parenthesis after the handle opens the RUN arguments.
+    seq($._kw_on, optional($._kw_server), field("server", choice($.__run_context_value, $.preprocessor_name))),
 
   __run_asynchronous: ($) =>
     // oxlint-disable-next-line tree-sitter-optimize/non-empty-tail-extraction

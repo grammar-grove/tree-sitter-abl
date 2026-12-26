@@ -18,7 +18,17 @@ export default ({ kw }) => ({
   __enum_member: ($) =>
     seq(
       field("name", $.identifier),
-      optional(seq("=", choice($.number_literal, $.__enum_member_value_head, $.null_literal))),
+      optional(
+        seq(
+          "=",
+          choice(
+            $.number_literal,
+            alias($._signed_number_literal, $.number_literal),
+            $.__enum_member_value_head,
+            $.null_literal,
+          ),
+        ),
+      ),
     ),
   __enum_members: ($) => prec.right(seq(alias($.__enum_member, $.member), optional($.__enum_members))),
 

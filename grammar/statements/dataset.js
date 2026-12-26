@@ -33,6 +33,12 @@ export default ({ kw }) => ({
     ),
   __dataset_data_relation_after_reposition: ($) =>
     choice(
+      // The compiler also takes FOREIGN-KEY-HIDDEN ahead of NESTED.
+      seq(
+        alias(kw("FOREIGN-KEY-HIDDEN"), $.foreign_key_hidden),
+        alias(kw("NESTED"), $.nested),
+        optional($.__dataset_not_active_recursive_tail),
+      ),
       seq(
         alias(kw("NESTED"), $.nested),
         optional(

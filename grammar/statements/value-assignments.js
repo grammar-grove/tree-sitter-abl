@@ -35,7 +35,9 @@ export default ({ kw }) => ({
             field("type", alias(kw("SUBSTRING"), $.identifier)),
             "(",
             field("string", $._expression),
-            $._comma_position_length,
+            ",",
+            field("position", $._expression),
+            optional(seq(",", field("length", $._expression), optional(seq(",", field("unit", $._expression))))),
             ")",
           ),
         ),
@@ -59,6 +61,7 @@ export default ({ kw }) => ({
           ),
         ),
         $._close_equals_value,
+        optional($.__no_error),
       ),
       seq(
         field("type", alias(kw("LENGTH"), $.identifier)),

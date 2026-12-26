@@ -1,0 +1,21 @@
+================================================================================
+Event signature with EXTENT and TABLE-HANDLE parameters
+================================================================================
+
+CLASS Order:
+  DEFINE PUBLIC EVENT Changed SIGNATURE VOID (keys AS CHARACTER EXTENT, TABLE-HANDLE hRows).
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (identifier)
+    (event_definition
+      (access_modifier)
+      (identifier)
+      (signature
+        (identifier)
+        (identifier)
+        (extent_phrase)
+        (identifier)))))

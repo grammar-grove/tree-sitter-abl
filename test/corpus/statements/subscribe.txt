@@ -86,3 +86,22 @@ SUBSCRIBE PROCEDURE hLamps TO "Bell" IN hTower.
     event: (string_literal)
     (in_phrase
       publisher: (identifier))))
+
+================================================================================
+SUBSCRIBE with system handles
+================================================================================
+
+SUBSCRIBE TO "orderSaved":U IN THIS-PROCEDURE.
+SUBSCRIBE PROCEDURE TARGET-PROCEDURE TO "orderSaved" ANYWHERE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (subscribe_statement
+    (string_literal)
+    (in_phrase
+      (identifier)))
+  (subscribe_statement
+    (identifier)
+    (string_literal)
+    (anywhere)))

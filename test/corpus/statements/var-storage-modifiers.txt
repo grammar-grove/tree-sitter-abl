@@ -52,3 +52,26 @@ END CLASS.
       (variable
         name: (identifier)
         initializer: (number_literal)))))
+
+================================================================================
+VAR with storage modifier before access modifier
+================================================================================
+
+VAR STATIC PRIVATE INTEGER iCount.
+VAR SERIALIZABLE PUBLIC CHARACTER cName.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (var_statement
+    (static_modifier)
+    (access_modifier)
+    (identifier)
+    (variable
+      (identifier)))
+  (var_statement
+    (serialization_modifier)
+    (access_modifier)
+    (identifier)
+    (variable
+      (identifier))))

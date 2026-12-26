@@ -16,6 +16,6 @@ export default ({ kw }) => ({
   __work_table_like_no_undo_tail: ($) =>
     choice(
       seq(alias($._like_phrase, $.like_phrase), optional(alias($._kw_no_undo, $.no_undo))),
-      alias($._kw_no_undo, $.no_undo),
+      seq(alias($._kw_no_undo, $.no_undo), optional(alias($._like_phrase, $.like_phrase))),
     ),
 });

@@ -1,0 +1,17 @@
+================================================================================
+WAIT-FOR with EXCLUSIVE-WEB-USER
+================================================================================
+
+WAIT-FOR "WEB-NOTIFY" OF DEFAULT-WINDOW PAUSE iWait EXCLUSIVE-WEB-USER.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (wait_for_statement
+    (of_phrase
+      (string_literal)
+      (widget_phrase
+        (system_handle)))
+    (pause_phrase
+      (identifier)
+      (exclusive_web_user))))

@@ -63,3 +63,36 @@ SUBSTRING("abc", 2, 1) = "d" NO-ERROR.
     length: (number_literal)
     value: (string_literal)
     (no_error)))
+
+================================================================================
+SUBSTRING assignment with a unit
+================================================================================
+
+SUBSTRING(cName, 1, 1, "CHARACTER") = "A".
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (value_assignment_statement
+    (identifier)
+    (identifier)
+    (number_literal)
+    (number_literal)
+    (string_literal)
+    (string_literal)))
+
+================================================================================
+ENTRY assignment with NO-ERROR
+================================================================================
+
+ENTRY(2, cList) = "b" NO-ERROR.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (value_assignment_statement
+    (identifier)
+    (number_literal)
+    (identifier)
+    (string_literal)
+    (no_error)))

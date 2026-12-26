@@ -99,7 +99,12 @@ export default ({ kw }) => ({
         optional($.__function_table_options),
       ),
       seq($._table_handle_value, optional($.__function_table_options)),
-      seq($._kw_dataset, $._kw_for, field("dataset", $._qualified_identifier), optional($.__function_table_options)),
+      seq(
+        $._kw_dataset,
+        optional($._kw_for),
+        field("dataset", $._qualified_identifier),
+        optional($.__function_table_options),
+      ),
       seq(
         // oxlint-disable-next-line tree-sitter-optimize/shared-valued-fragment
         $._kw_dataset_handle,

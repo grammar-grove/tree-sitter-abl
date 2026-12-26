@@ -1187,3 +1187,23 @@ FUNCTION tableFlagsForward RETURNS INTEGER (
         dataset_handle: (identifier)
         (bind)))
     (forward)))
+
+================================================================================
+FUNCTION with a DATASET parameter without FOR
+================================================================================
+
+FUNCTION countRows RETURNS INTEGER (INPUT DATASET dsOrder):
+  RETURN 0.
+END FUNCTION.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (function_definition
+    (identifier)
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)))
+    (return_statement
+      (number_literal))))

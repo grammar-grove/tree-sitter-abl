@@ -74,3 +74,32 @@ TRIGGER PROCEDURE FOR WRITE OF Grower NEW BUFFER currentRow OLD previousRow.
     object: (identifier)
     new_buffer: (identifier)
     old_buffer: (identifier)))
+
+================================================================================
+TRIGGER PROCEDURE with a qualified table
+================================================================================
+
+TRIGGER PROCEDURE FOR DELETE OF sports.Invoice.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (trigger_procedure_statement
+    (identifier)
+    (qualified_name
+      (identifier)
+      (identifier))))
+
+================================================================================
+TRIGGER PROCEDURE replication write with old buffer
+================================================================================
+
+TRIGGER PROCEDURE FOR REPLICATION-WRITE OF Invoice OLD BUFFER oldInvoice.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (trigger_procedure_statement
+    (identifier)
+    (identifier)
+    (identifier)))

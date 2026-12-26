@@ -1017,3 +1017,17 @@ DEFINE {&NEWGLOBAL} SHARED VARIABLE g-user AS CHARACTER.
     (scope_modifier)
     name: (identifier)
     type: (identifier)))
+
+================================================================================
+CASE-SENSITIVE abbreviated
+================================================================================
+
+DEFINE VARIABLE cCode AS CHARACTER NO-UNDO CASE-SENS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (variable_definition
+    (identifier)
+    (identifier)
+    (no_undo)))

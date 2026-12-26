@@ -15,7 +15,7 @@ export default ({ kw }) => ({
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
       seq($._kw_like, field("like", $.identifier)),
       alias(kw("NO-FILL"), $.no_fill),
-      seq(kw("EDGE-CHARS"), field("edge_chars", $._expression)),
+      seq(kw("EDGE-CHARS", { offset: 6 }), field("edge_chars", $._expression)),
       seq(kw("EDGE-PIXELS"), field("edge_pixels", $._expression)),
       // oxlint-disable-next-line tree-sitter-optimize/shared-sequence
       seq($._kw_dcolor, field("dcolor", $._expression)),

@@ -1,0 +1,40 @@
+================================================================================
+Serialization modifier before the access modifier of a property
+================================================================================
+
+CLASS Order:
+  DEFINE NON-SERIALIZABLE PUBLIC PROPERTY Total AS DECIMAL NO-UNDO GET. SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (identifier)
+    (property_definition
+      (serialization_modifier)
+      (access_modifier)
+      (identifier)
+      (identifier)
+      (no_undo))))
+
+================================================================================
+Serialization and OVERRIDE ahead of the access modifier
+================================================================================
+
+CLASS Order:
+  DEFINE NON-SERIALIZABLE OVERRIDE PUBLIC PROPERTY Code AS CHARACTER NO-UNDO GET. SET.
+END CLASS.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (class_definition
+    (identifier)
+    (property_definition
+      (serialization_modifier)
+      (override_modifier)
+      (access_modifier)
+      (identifier)
+      (identifier)
+      (no_undo))))

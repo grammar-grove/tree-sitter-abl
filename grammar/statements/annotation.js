@@ -3,10 +3,13 @@ export default () => ({
 
   __annotation_name: () => token(/[^0-9\s()=,\.][^\s()=,\.]*/),
   __annotation_qualified_name: () => token(/[^0-9\s()=,\.][^\s()=,\.]*(?:\.[^\s()=,\.]+)*/),
+  __annotation_file_target: () => token(/FILE/i),
   __annotation_body: ($) =>
     seq(
       "@",
       field("name", alias($.__annotation_qualified_name, $.identifier)),
+      // `@openapi.openedge.export FILE(...)`, as the REST annotations are written.
+      optional(alias($.__annotation_file_target, $.identifier)),
       optional(seq("(", optional(alias($.__annotation_attributes, $.attributes)), ")")),
     ),
   __annotation_attributes: ($) =>

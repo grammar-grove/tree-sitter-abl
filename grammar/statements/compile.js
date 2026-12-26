@@ -35,7 +35,7 @@ export default ({ kw }) => ({
       seq($._kw_min_size, optional(alias($._equals_value, $.min_size))),
       seq(kw("DEFAULT-UNTRANSLATABLE"), optional(alias($._equals_value, $.default_untranslatable))),
       seq(kw("LANGUAGES"), "(", field("languages", $._expression), ")"),
-      seq(kw("TEXT-SEG-GROW"), field("text_seg_grow", $._expression)),
+      seq(kw("TEXT-SEG-GROWTH", { offset: 13 }), optional("="), field("text_seg_grow", $._expression)),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
       alias(kw("ATTR-SPACE"), $.attr_space),
       // oxlint-disable-next-line tree-sitter-optimize/inline-keyword-owner
@@ -44,7 +44,7 @@ export default ({ kw }) => ({
       seq(kw("V6FRAME"), optional(alias($._equals_value, $.v6frame))),
       alias(kw("USE-REVVIDEO"), $.use_revvideo),
       alias(kw("USE-UNDERLINE"), $.use_underline),
-      alias(kw("GENERATE-MD5"), $.generate_md5),
+      seq(alias(kw("GENERATE-MD5"), $.generate_md5), optional(alias($._equals_value, $.generate_md5_value))),
     ),
 
   // oxlint-disable-next-line tree-sitter-optimize/single-use-choice, tree-sitter-optimize/single-use-field-choice

@@ -1,0 +1,14 @@
+================================================================================
+WORKFILE with NO-UNDO ahead of LIKE
+================================================================================
+
+DEFINE WORKFILE wOrder NO-UNDO LIKE Order.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (workfile_definition
+    (identifier)
+    (no_undo)
+    (like_phrase
+      (identifier))))

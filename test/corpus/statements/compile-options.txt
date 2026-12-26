@@ -1,0 +1,15 @@
+================================================================================
+COMPILE with GENERATE-MD5 value and TEXT-SEG-GROWTH
+================================================================================
+
+COMPILE VALUE(cFile) SAVE GENERATE-MD5 = lMd5 TEXT-SEG-GROWTH = iGrowth.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (compile_statement
+    (identifier)
+    (generate_md5)
+    (generate_md5_value
+      (identifier))
+    (identifier)))

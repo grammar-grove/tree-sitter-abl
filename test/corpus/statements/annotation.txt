@@ -172,3 +172,28 @@ ANNOTATION - reject dotted attribute names
 --------------------------------------------------------------------------------
 
 
+
+================================================================================
+Annotation with a FILE target
+================================================================================
+
+@openapi.openedge.export FILE(type="REST", useReturnValue="false").
+PROCEDURE getOrder:
+END PROCEDURE.
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (annotation
+    (identifier)
+    (identifier)
+    (attributes
+      (attribute
+        (identifier)
+        (string_literal))
+      (attribute
+        (identifier)
+        (string_literal))))
+  (procedure_definition
+    (identifier)
+    (body)))
